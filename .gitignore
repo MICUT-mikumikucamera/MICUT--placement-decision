@@ -1,0 +1,15 @@
+# secrets
+.env
+
+# dependencies / caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# large / licensed model assets
+model/
+*.blend1
+
+# generated outputs
+out/

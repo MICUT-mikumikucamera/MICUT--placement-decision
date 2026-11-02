@@ -1,0 +1,5 @@
+{
+  "version": "stand_rule_v0.2_allow_crop",
+  "allow_crop": true,
+  "min_visible_vertex_fraction": 0.0
+}

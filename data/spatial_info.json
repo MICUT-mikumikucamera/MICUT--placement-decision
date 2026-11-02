@@ -1,0 +1,236 @@
+{
+  "image": {
+    "file": "sample1.jpg",
+    "width": 768,
+    "height": 1024,
+    "original_size": [
+      4284,
+      5712
+    ],
+    "scale": 0.179272
+  },
+  "camera": {
+    "fx": 682.667,
+    "fy": 682.667,
+    "cx": 384.0,
+    "cy": 512.0,
+    "focal_35mm": 24.0
+  },
+  "depth": {
+    "kind": "metric",
+    "kind_note": "미터 단위 절대 거리 (상대 깊이 아님). 실측값으로 배율 보정됨",
+    "calibrated": true,
+    "calibration": {
+      "ref": "table=0.80",
+      "before_m": 0.833,
+      "depth_scale": 0.9604
+    },
+    "meaning": "카메라 정면 방향(z) 거리. 렌즈에서 점까지의 직선거리 아님",
+    "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+    "unit": "m",
+    "min": 1.136,
+    "max": 2.306,
+    "files": {
+      "depth.npy": "float32 m",
+      "depth_mm.png": "uint16 mm (값 / 1000 = m)"
+    }
+  },
+  "ground_plane": {
+    "normal_cam": [
+      -0.00757,
+      -0.71104,
+      -0.70311
+    ],
+    "d": 1.7117,
+    "camera_height_m": 1.712,
+    "inlier_ratio": 0.681,
+    "equation": "-0.0076x + -0.7110y + -0.7031z + 1.7117 = 0 (카메라 좌표)",
+    "camera_pitch_down_deg": 44.7,
+    "cam_to_world": {
+      "R": [
+        [
+          0.999971,
+          -0.005382,
+          -0.005322
+        ],
+        [
+          -0.007569,
+          -0.711037,
+          -0.703114
+        ],
+        [
+          0.0,
+          -0.703134,
+          0.711057
+        ]
+      ],
+      "t": [
+        0.0,
+        1.71169,
+        0.0
+      ],
+      "formula": "p_world = R @ p_cam + t,  p_cam = R.T @ (p_world - t)"
+    }
+  },
+  "world_frame": "단위 m, 바닥 Y=0, X 오른쪽, Y 위, Z 카메라 앞쪽 (Unity식). 원점 = 카메라 바로 아래 바닥",
+  "mask_png": "masks.png 픽셀값 = objects[].id, 0 = 미분류",
+  "objects": [
+    {
+      "id": 1,
+      "label": "wall",
+      "score": 0.447,
+      "bbox_2d": [
+        1.5,
+        1.0,
+        766.5,
+        650.7
+      ],
+      "mask_area_px": 376301,
+      "center_3d_cam": [
+        -0.035,
+        -0.787,
+        2.057
+      ],
+      "center_3d_world": [
+        -0.041,
+        0.835,
+        2.006
+      ],
+      "top_height_m": 1.343
+    },
+    {
+      "id": 2,
+      "label": "sofa",
+      "score": 0.513,
+      "bbox_2d": [
+        0.9,
+        151.3,
+        766.9,
+        652.7
+      ],
+      "mask_area_px": 268648,
+      "center_3d_cam": [
+        -0.028,
+        -0.543,
+        2.04
+      ],
+      "center_3d_world": [
+        -0.035,
+        0.631,
+        1.867
+      ],
+      "top_height_m": 1.014
+    },
+    {
+      "id": 3,
+      "label": "floor",
+      "score": 0.828,
+      "bbox_2d": [
+        1.2,
+        647.4,
+        766.7,
+        1022.6
+      ],
+      "mask_area_px": 242198,
+      "center_3d_cam": [
+        -0.008,
+        0.813,
+        1.62
+      ],
+      "center_3d_world": [
+        -0.021,
+        -0.004,
+        0.58
+      ],
+      "top_height_m": 0.025
+    },
+    {
+      "id": 4,
+      "label": "table",
+      "score": 0.723,
+      "bbox_2d": [
+        112.1,
+        377.0,
+        665.5,
+        905.2
+      ],
+      "mask_area_px": 116234,
+      "center_3d_cam": [
+        0.004,
+        0.022,
+        1.462
+      ],
+      "center_3d_world": [
+        -0.006,
+        0.744,
+        0.943
+      ],
+      "top_height_m": 0.8
+    }
+  ],
+  "candidates": {
+    "png": "candidates.png 픽셀값: 0 후보 아님, 1 바닥 후보, 2 이상 = seats[].id",
+    "rule": {
+      "flat_deg": 15,
+      "floor_tol_m": 0.05,
+      "seat_height_m": [
+        0.25,
+        0.9
+      ],
+      "seat_min_size_m": 0.2
+    },
+    "floor": {
+      "id": 1,
+      "pixel_area": 209914,
+      "x_range_m": [
+        -0.87,
+        0.83
+      ],
+      "z_range_m": [
+        0.32,
+        1.08
+      ]
+    },
+    "seats": [
+      {
+        "id": 2,
+        "height_m": 0.445,
+        "center_world": [
+          0.874,
+          0.445,
+          1.481
+        ],
+        "size_x_m": 0.467,
+        "size_z_m": 0.454,
+        "pixel_area": 12669,
+        "on_object": "sofa"
+      },
+      {
+        "id": 3,
+        "height_m": 0.488,
+        "center_world": [
+          -0.894,
+          0.488,
+          1.456
+        ],
+        "size_x_m": 0.429,
+        "size_z_m": 0.41,
+        "pixel_area": 11117,
+        "on_object": "sofa"
+      },
+      {
+        "id": 4,
+        "height_m": 0.746,
+        "center_world": [
+          -0.031,
+          0.746,
+          1.082
+        ],
+        "size_x_m": 0.752,
+        "size_z_m": 0.545,
+        "pixel_area": 59006,
+        "on_object": "table"
+      }
+    ]
+  }
+}
