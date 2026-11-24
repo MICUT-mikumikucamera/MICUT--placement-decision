@@ -168,14 +168,19 @@ def test_mesh_summary_has_no_coordinates_or_ids(mctx):
     assert c["id"] not in text
 
 
-def test_allow_crop_policy_keeps_cropped_as_warning(mctx):
-    from dataclasses import replace
-    crop = StandContext(mctx.scene, mctx.model, replace(mctx.policy, allow_crop=True), mctx.shape)
+def test_mesh_crop_uses_common_framing_policy(mctx, tmp_path):
+    """메시 모드 잘림: 전체 정점 비율 95% 미만이면 OUT_OF_FRAME, 이상이면 부위 확인 불가로 unknown (선택 제외).
+    이전 allow_crop 정책 키는 공통 정책으로 대체되어 거부한다."""
     a = np.array([-0.8, 0.0, 0.9])
-    strict, relaxed = mctx.evaluate("t", {}, a), crop.evaluate("t", {}, a)
-    assert strict["reasons"] == ["OUT_OF_FRAME"]
-    assert relaxed["status"] == "eligible" and "CROPPED_ALLOWED" in relaxed["warnings"]
-    fm = relaxed["checks"]["framing_mesh"]
+    c = mctx.evaluate("t", {}, a)
+    fm, fp = c["checks"]["framing_mesh"], c["checks"]["framing_policy"]
     assert fm["status"] == "cropped" and 0 < fm["visible_vertex_fraction"] < 1
-    strict2 = replace(mctx.policy, allow_crop=True, min_visible_vertex_fraction=0.5)
-    assert StandContext(mctx.scene, mctx.model, strict2, mctx.shape).evaluate("t", {}, a)["reasons"] == ["OUT_OF_FRAME"]
+    assert fp["stage"] == "predicted_reference_mesh" and fp["overall"]["unit"].startswith("vertex count")
+    if fm["visible_vertex_fraction"] < 0.95:
+        assert c["reasons"] == ["OUT_OF_FRAME"] and fp["verdict"] == "fail"
+    else:
+        assert c["status"] == "unknown" and "FRAMING_UNKNOWN" in c["unknown"]
+    p = tmp_path / "pol.json"
+    p.write_text('{"allow_crop": true}', encoding="utf-8")
+    with pytest.raises(ValueError, match="공통 화면 판정"):
+        StandPolicy.from_file(p)

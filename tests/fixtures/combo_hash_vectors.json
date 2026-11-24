@@ -1,0 +1,107 @@
+{
+  "rule": "micut.combo_canon/0.1 (proposal, not agreed)",
+  "excluded_top_level": [
+    "meta",
+    "camera",
+    "reference"
+  ],
+  "note": "제안 규칙의 테스트 벡터. 규칙이 합의되면 이 파일도 다시 만든다.",
+  "vectors": [
+    {
+      "name": "base_pretty",
+      "note": "포즈 쪽 v0.6.0 COL_V, 들여쓰기 2칸",
+      "json_text": "{\n  \"schema\": \"micut-pose-combo/0.6\",\n  \"base\": {\n    \"id\": \"B01\",\n    \"params\": {}\n  },\n  \"gaze\": {\n    \"target\": \"camera\"\n  },\n  \"expression\": {\n    \"id\": \"E01\"\n  },\n  \"meta\": {\n    \"id\": \"COL_V\",\n    \"name\": \"브이\",\n    \"status\": \"시각 검토용\",\n    \"notes\": \"기존 컬렉션 12종 · v0.6 파츠 조합\"\n  },\n  \"arms\": {\n    \"right\": {\n      \"id\": \"A03\",\n      \"params\": {}\n    }\n  },\n  \"wrists\": {\n    \"right\": {\n      \"id\": \"W01\",\n      \"params\": {\n        \"faceCamera\": 1\n      }\n    }\n  },\n  \"fingers\": {\n    \"right\": {\n      \"id\": \"H05\",\n      \"params\": {}\n    }\n  }\n}",
+      "expected_canonical": "{\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{}}},\"base\":{\"id\":\"B01\",\"params\":{}},\"expression\":{\"id\":\"E01\"},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{}}},\"gaze\":{\"target\":\"camera\"},\"schema\":\"micut-pose-combo/0.6\",\"wrists\":{\"right\":{\"id\":\"W01\",\"params\":{\"faceCamera\":1}}}}",
+      "expected_sha256": "c9c5d8798b4df28c1a914a74790c1e91344c827b549c07c6a34d8abef327cdb7",
+      "same_hash_as": null
+    },
+    {
+      "name": "reordered_minified_no_meta",
+      "note": "키 순서 반대·공백 없음·meta 없음 → 같은 해시",
+      "json_text": "{\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{}}},\"wrists\":{\"right\":{\"id\":\"W01\",\"params\":{\"faceCamera\":1}}},\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{}}},\"expression\":{\"id\":\"E01\"},\"gaze\":{\"target\":\"camera\"},\"base\":{\"id\":\"B01\",\"params\":{}},\"schema\":\"micut-pose-combo/0.6\"}",
+      "expected_canonical": "{\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{}}},\"base\":{\"id\":\"B01\",\"params\":{}},\"expression\":{\"id\":\"E01\"},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{}}},\"gaze\":{\"target\":\"camera\"},\"schema\":\"micut-pose-combo/0.6\",\"wrists\":{\"right\":{\"id\":\"W01\",\"params\":{\"faceCamera\":1}}}}",
+      "expected_sha256": "c9c5d8798b4df28c1a914a74790c1e91344c827b549c07c6a34d8abef327cdb7",
+      "same_hash_as": "base_pretty"
+    },
+    {
+      "name": "bom_crlf",
+      "note": "UTF-8 BOM + CRLF 줄바꿈 → 같은 해시",
+      "json_text": "﻿{\r\n  \"schema\": \"micut-pose-combo/0.6\",\r\n  \"base\": {\r\n    \"id\": \"B01\",\r\n    \"params\": {}\r\n  },\r\n  \"gaze\": {\r\n    \"target\": \"camera\"\r\n  },\r\n  \"expression\": {\r\n    \"id\": \"E01\"\r\n  },\r\n  \"meta\": {\r\n    \"id\": \"COL_V\",\r\n    \"name\": \"브이\",\r\n    \"status\": \"시각 검토용\",\r\n    \"notes\": \"기존 컬렉션 12종 · v0.6 파츠 조합\"\r\n  },\r\n  \"arms\": {\r\n    \"right\": {\r\n      \"id\": \"A03\",\r\n      \"params\": {}\r\n    }\r\n  },\r\n  \"wrists\": {\r\n    \"right\": {\r\n      \"id\": \"W01\",\r\n      \"params\": {\r\n        \"faceCamera\": 1\r\n      }\r\n    }\r\n  },\r\n  \"fingers\": {\r\n    \"right\": {\r\n      \"id\": \"H05\",\r\n      \"params\": {}\r\n    }\r\n  }\r\n}",
+      "expected_canonical": "{\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{}}},\"base\":{\"id\":\"B01\",\"params\":{}},\"expression\":{\"id\":\"E01\"},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{}}},\"gaze\":{\"target\":\"camera\"},\"schema\":\"micut-pose-combo/0.6\",\"wrists\":{\"right\":{\"id\":\"W01\",\"params\":{\"faceCamera\":1}}}}",
+      "expected_sha256": "c9c5d8798b4df28c1a914a74790c1e91344c827b549c07c6a34d8abef327cdb7",
+      "same_hash_as": "base_pretty"
+    },
+    {
+      "name": "camera_reference_meta_changed",
+      "note": "camera·reference 추가, meta 변경 → 같은 해시(제외 키)",
+      "json_text": "{\n    \"schema\": \"micut-pose-combo/0.6\",\n    \"base\": {\n        \"id\": \"B01\",\n        \"params\": {}\n    },\n    \"gaze\": {\n        \"target\": \"camera\"\n    },\n    \"expression\": {\n        \"id\": \"E01\"\n    },\n    \"meta\": {\n        \"id\": \"COL_V\",\n        \"name\": \"브이\",\n        \"status\": \"다른 검수 상태\",\n        \"notes\": \"기존 컬렉션 12종 · v0.6 파츠 조합\"\n    },\n    \"arms\": {\n        \"right\": {\n            \"id\": \"A03\",\n            \"params\": {}\n        }\n    },\n    \"wrists\": {\n        \"right\": {\n            \"id\": \"W01\",\n            \"params\": {\n                \"faceCamera\": 1\n            }\n        }\n    },\n    \"fingers\": {\n        \"right\": {\n            \"id\": \"H05\",\n            \"params\": {}\n        }\n    },\n    \"camera\": {\n        \"view\": \"front\",\n        \"position\": [\n            0,\n            0.95,\n            4\n        ]\n    },\n    \"reference\": {\n        \"title\": \"x\"\n    }\n}",
+      "expected_canonical": "{\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{}}},\"base\":{\"id\":\"B01\",\"params\":{}},\"expression\":{\"id\":\"E01\"},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{}}},\"gaze\":{\"target\":\"camera\"},\"schema\":\"micut-pose-combo/0.6\",\"wrists\":{\"right\":{\"id\":\"W01\",\"params\":{\"faceCamera\":1}}}}",
+      "expected_sha256": "c9c5d8798b4df28c1a914a74790c1e91344c827b549c07c6a34d8abef327cdb7",
+      "same_hash_as": "base_pretty"
+    },
+    {
+      "name": "ascii_escaped",
+      "note": "비ASCII 를 \\uXXXX 로 쓴 텍스트 → 같은 해시",
+      "json_text": "{\"schema\": \"micut-pose-combo/0.6\", \"base\": {\"id\": \"B01\", \"params\": {}}, \"gaze\": {\"target\": \"camera\"}, \"expression\": {\"id\": \"E01\"}, \"meta\": {\"id\": \"COL_V\", \"name\": \"\\ube0c\\uc774\", \"status\": \"\\uc2dc\\uac01 \\uac80\\ud1a0\\uc6a9\", \"notes\": \"\\uae30\\uc874 \\uceec\\ub809\\uc158 12\\uc885 \\u00b7 v0.6 \\ud30c\\uce20 \\uc870\\ud569\"}, \"arms\": {\"right\": {\"id\": \"A03\", \"params\": {}}}, \"wrists\": {\"right\": {\"id\": \"W01\", \"params\": {\"faceCamera\": 1}}}, \"fingers\": {\"right\": {\"id\": \"H05\", \"params\": {}}}}",
+      "expected_canonical": "{\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{}}},\"base\":{\"id\":\"B01\",\"params\":{}},\"expression\":{\"id\":\"E01\"},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{}}},\"gaze\":{\"target\":\"camera\"},\"schema\":\"micut-pose-combo/0.6\",\"wrists\":{\"right\":{\"id\":\"W01\",\"params\":{\"faceCamera\":1}}}}",
+      "expected_sha256": "c9c5d8798b4df28c1a914a74790c1e91344c827b549c07c6a34d8abef327cdb7",
+      "same_hash_as": "base_pretty"
+    },
+    {
+      "name": "numbers_written_differently",
+      "note": "-0.050, 1.0e-1, -2.0E1, 2.80e1 표기",
+      "json_text": "{\"schema\":\"micut-pose-combo/0.6\",\"base\":{\"id\":\"B01\",\"params\":{}},\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{\"up\":-0.050,\"side\":1.0e-1,\"elbow\":-2.0E1}}},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{\"vSpread\":2.80e1}}}}",
+      "expected_canonical": "{\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{\"elbow\":-20,\"side\":0.1,\"up\":-0.05}}},\"base\":{\"id\":\"B01\",\"params\":{}},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{\"vSpread\":28}}},\"schema\":\"micut-pose-combo/0.6\"}",
+      "expected_sha256": "ea4802d06461b895f24db4a1ddacd220610e838d3a25be0506c9aefd19f81a8b",
+      "same_hash_as": null
+    },
+    {
+      "name": "numbers_plain",
+      "note": "같은 값을 -0.05, 0.1, -20, 28 로 표기 → 같은 해시",
+      "json_text": "{\"fingers\":{\"right\":{\"params\":{\"vSpread\":28},\"id\":\"H05\"}},\"schema\":\"micut-pose-combo/0.6\",\"arms\":{\"right\":{\"params\":{\"elbow\":-20,\"side\":0.1,\"up\":-0.05},\"id\":\"A03\"}},\"base\":{\"params\":{},\"id\":\"B01\"}}",
+      "expected_canonical": "{\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{\"elbow\":-20,\"side\":0.1,\"up\":-0.05}}},\"base\":{\"id\":\"B01\",\"params\":{}},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{\"vSpread\":28}}},\"schema\":\"micut-pose-combo/0.6\"}",
+      "expected_sha256": "ea4802d06461b895f24db4a1ddacd220610e838d3a25be0506c9aefd19f81a8b",
+      "same_hash_as": "numbers_written_differently"
+    },
+    {
+      "name": "value_changed",
+      "note": "vSpread 28 → 28.5 → 다른 해시",
+      "json_text": "{\"fingers\": {\"right\": {\"params\": {\"vSpread\": 28.5}, \"id\": \"H05\"}}, \"schema\": \"micut-pose-combo/0.6\", \"arms\": {\"right\": {\"params\": {\"elbow\": -20, \"side\": 0.1, \"up\": -0.05}, \"id\": \"A03\"}}, \"base\": {\"params\": {}, \"id\": \"B01\"}}",
+      "expected_canonical": "{\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{\"elbow\":-20,\"side\":0.1,\"up\":-0.05}}},\"base\":{\"id\":\"B01\",\"params\":{}},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{\"vSpread\":28.5}}},\"schema\":\"micut-pose-combo/0.6\"}",
+      "expected_sha256": "ae0cf541eba85f8d6acfdea3ef5ab2dda920c96845903c40c08b3b1f0abe5251",
+      "same_hash_as": null
+    },
+    {
+      "name": "side_changed",
+      "note": "오른팔 → 왼팔 → 다른 해시",
+      "json_text": "{\"fingers\": {\"right\": {\"params\": {\"vSpread\": 28}, \"id\": \"H05\"}}, \"schema\": \"micut-pose-combo/0.6\", \"arms\": {\"left\": {\"params\": {\"elbow\": -20, \"side\": 0.1, \"up\": -0.05}, \"id\": \"A03\"}}, \"base\": {\"params\": {}, \"id\": \"B01\"}}",
+      "expected_canonical": "{\"arms\":{\"left\":{\"id\":\"A03\",\"params\":{\"elbow\":-20,\"side\":0.1,\"up\":-0.05}}},\"base\":{\"id\":\"B01\",\"params\":{}},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{\"vSpread\":28}}},\"schema\":\"micut-pose-combo/0.6\"}",
+      "expected_sha256": "8a8101d1f9bef8a88ed095dbb3dbd6cd69f9ff01d6ff131b1e77ff50ac3d29ad",
+      "same_hash_as": null
+    },
+    {
+      "name": "explicit_default_added",
+      "note": "기본값(T06=0)을 직접 적음 → 다른 해시 (한계: 같은 포즈여도 미검증으로 처리됨)",
+      "json_text": "{\"fingers\": {\"right\": {\"params\": {\"vSpread\": 28}, \"id\": \"H05\"}}, \"schema\": \"micut-pose-combo/0.6\", \"arms\": {\"right\": {\"params\": {\"elbow\": -20, \"side\": 0.1, \"up\": -0.05}, \"id\": \"A03\"}}, \"base\": {\"params\": {}, \"id\": \"B01\"}, \"torso\": {\"T06\": 0}}",
+      "expected_canonical": "{\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{\"elbow\":-20,\"side\":0.1,\"up\":-0.05}}},\"base\":{\"id\":\"B01\",\"params\":{}},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{\"vSpread\":28}}},\"schema\":\"micut-pose-combo/0.6\",\"torso\":{\"T06\":0}}",
+      "expected_sha256": "a63ae3fd6cd2fd84f5ccf9d5c1885bedcf50413fa50b7f0216af0a22c41ab653",
+      "same_hash_as": null
+    },
+    {
+      "name": "number_forms",
+      "note": "ECMAScript 숫자 표기 확인: 1e-7, 1.5e+21, 123456789012, -0→0, 0.000001, 1e+21, 100",
+      "json_text": "{\"schema\":\"micut-pose-combo/0.6\",\"base\":{\"id\":\"B01\",\"params\":{\"a\":1e-7,\"b\":1.5e21,\"c\":123456789012,\"d\":-0.0,\"e\":0.000001,\"f\":1e21,\"g\":100}}}",
+      "expected_canonical": "{\"base\":{\"id\":\"B01\",\"params\":{\"a\":1e-7,\"b\":1.5e+21,\"c\":123456789012,\"d\":0,\"e\":0.000001,\"f\":1e+21,\"g\":100}},\"schema\":\"micut-pose-combo/0.6\"}",
+      "expected_sha256": "69f6afc7f5fd8b0357e94d696f848790835630ffeb1342e64cc629345d256f7a",
+      "same_hash_as": null
+    },
+    {
+      "name": "v065_COL_V",
+      "note": "프리셋 저장소 v0.6.5 COL_V (base B02 등 변경) → v0.6.0 과 다른 해시",
+      "json_text": "{\n \"schema\": \"micut-pose-combo/0.6\",\n \"base\": {\n  \"id\": \"B02\",\n  \"params\": {\n   \"supportSide\": 1,\n   \"shift\": 0.03\n  }\n },\n \"head\": {\n  \"N02\": -8\n },\n \"expression\": {\n  \"id\": \"E11\"\n },\n \"coop\": {\n  \"id\": \"C07\",\n  \"params\": {\n   \"side\": 1\n  }\n },\n \"arms\": {\n  \"right\": {\n   \"id\": \"A03\",\n   \"params\": {\n    \"side\": 0.04,\n    \"fwd\": 0.05,\n    \"elbow\": -20\n   }\n  }\n },\n \"wrists\": {\n  \"right\": {\n   \"id\": \"W01\",\n   \"params\": {\n    \"faceCamera\": 1,\n    \"flex\": -20,\n    \"dev\": -8\n   }\n  }\n },\n \"fingers\": {\n  \"right\": {\n   \"id\": \"H05\",\n   \"params\": {\n    \"vSpread\": 28\n   }\n  }\n },\n \"gaze\": {\n  \"target\": \"camera\"\n },\n \"meta\": {\n  \"id\": \"COL_V\",\n  \"name\": \"브이\",\n  \"status\": \"시각 검토용\",\n  \"notes\": \"기존 컬렉션 12종 · v0.6 파츠 조합 · v0.6.4 정교화(2026-11-18)\",\n  \"remaining\": \"왼손 허리(C07) 추가, 오른손 브이 손목을 펴서 팔토시에 가리지 않게, 브이 벌림 28°. 공통: B02 한쪽 다리에 체중(3cm)·고개 갸웃·밝은 표정으로 차렷 자세의 경직 완화\"\n }\n}",
+      "expected_canonical": "{\"arms\":{\"right\":{\"id\":\"A03\",\"params\":{\"elbow\":-20,\"fwd\":0.05,\"side\":0.04}}},\"base\":{\"id\":\"B02\",\"params\":{\"shift\":0.03,\"supportSide\":1}},\"coop\":{\"id\":\"C07\",\"params\":{\"side\":1}},\"expression\":{\"id\":\"E11\"},\"fingers\":{\"right\":{\"id\":\"H05\",\"params\":{\"vSpread\":28}}},\"gaze\":{\"target\":\"camera\"},\"head\":{\"N02\":-8},\"schema\":\"micut-pose-combo/0.6\",\"wrists\":{\"right\":{\"id\":\"W01\",\"params\":{\"dev\":-8,\"faceCamera\":1,\"flex\":-20}}}}",
+      "expected_sha256": "1a68f7d441c78ea1be022e3d1f98352dd3a36953d8208cadcbf00144dada20ff",
+      "same_hash_as": null
+    }
+  ]
+}

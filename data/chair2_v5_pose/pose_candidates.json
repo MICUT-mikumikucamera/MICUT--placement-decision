@@ -1,0 +1,330 @@
+{
+  "schema_version": "micut.pose_candidates/0.2",
+  "job_id": "local_chair2_v5",
+  "preset_library_version": "0.6.0",
+  "model": "appearance-miku-vrm1",
+  "person": null,
+  "scene": {
+    "source": "geometry.v5",
+    "tags": [
+      "seat",
+      "wall"
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "c0",
+      "source": "song",
+      "relation": null,
+      "combo_ref": "MV09",
+      "combo": {
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "wall": true,
+        "legs": {
+          "left": {
+            "id": "L01",
+            "params": {
+              "footX": -0.012,
+              "footZ": 0.06
+            }
+          },
+          "right": {
+            "id": "L01",
+            "params": {
+              "footX": -0.012,
+              "footZ": 0.06
+            }
+          }
+        },
+        "torso": {
+          "T02": -0.03,
+          "T06": -4
+        },
+        "coop": {
+          "id": "C04",
+          "params": {
+            "gap": 0.05,
+            "height": 0.0
+          }
+        },
+        "fingers": {
+          "left": {
+            "id": "H01",
+            "params": {
+              "amount": 1.3
+            }
+          },
+          "right": {
+            "id": "H01",
+            "params": {
+              "amount": 1.3
+            }
+          }
+        },
+        "head": {
+          "N02": 6
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "MV09",
+          "name": "월드 이즈 마인 (메모 서기 변형)",
+          "status": "시각 검수 완료",
+          "notes": "벽 접촉 조건(wall) + 양손 가슴 앞 모으기(C04) + 덜 편 손(H01 1.3).",
+          "remaining": "메모의 '서서 기대는' 변형. 원본 이미지의 누운 자세는 구현하지 않음. 벽은 제작용 프록시이며 등-벽 접촉 메시 검증 아님."
+        },
+        "schema": "micut-pose-combo/0.6"
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ],
+        "wall": true,
+        "surface_ids": [
+          "wall_2"
+        ]
+      },
+      "preserve": [
+        {
+          "side": "both",
+          "part": "coop",
+          "gesture": "양손 가슴 앞 모으기"
+        }
+      ],
+      "collection_hint": null,
+      "score": 0.7,
+      "reason": "장면 태그 ['wall'] ↔ 노래 '월드 이즈 마인 (메모 서기 변형)'"
+    },
+    {
+      "candidate_id": "c1",
+      "source": "preset",
+      "relation": null,
+      "combo_ref": "COL_V",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_V",
+          "name": "브이",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "arms": {
+          "right": {
+            "id": "A03",
+            "params": {}
+          }
+        },
+        "wrists": {
+          "right": {
+            "id": "W01",
+            "params": {
+              "faceCamera": 1
+            }
+          }
+        },
+        "fingers": {
+          "right": {
+            "id": "H05",
+            "params": {}
+          }
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [],
+      "collection_hint": "COL_V",
+      "score": 0.4,
+      "reason": "저장 조합(기본 목록)"
+    },
+    {
+      "candidate_id": "c2",
+      "source": "preset",
+      "relation": null,
+      "combo_ref": "COL_WAVE",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_WAVE",
+          "name": "손 인사",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "arms": {
+          "right": {
+            "id": "A03",
+            "params": {
+              "up": 0.03,
+              "side": 0.04
+            }
+          }
+        },
+        "wrists": {
+          "right": {
+            "id": "W01",
+            "params": {
+              "faceCamera": 1
+            }
+          }
+        },
+        "fingers": {
+          "right": {
+            "id": "H03",
+            "params": {}
+          }
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [],
+      "collection_hint": "COL_WAVE",
+      "score": 0.4,
+      "reason": "저장 조합(기본 목록)"
+    },
+    {
+      "candidate_id": "c3",
+      "source": "preset",
+      "relation": null,
+      "combo_ref": "COL_HEART",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_HEART",
+          "name": "완전 하트",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "coop": {
+          "id": "C01",
+          "params": {}
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [
+        {
+          "side": "both",
+          "part": "coop",
+          "gesture": "완전 하트"
+        }
+      ],
+      "collection_hint": "COL_HEART",
+      "score": 0.4,
+      "reason": "저장 조합(기본 목록)"
+    },
+    {
+      "candidate_id": "c4",
+      "source": "preset",
+      "relation": null,
+      "combo_ref": "COL_MIKU",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_MIKU",
+          "name": "미쿠 양팔",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "arms": {
+          "left": {
+            "id": "A11",
+            "params": {
+              "up": 0.15
+            }
+          },
+          "right": {
+            "id": "A11",
+            "params": {
+              "up": 0.15
+            }
+          }
+        },
+        "wrists": {
+          "left": {
+            "id": "W01",
+            "params": {}
+          },
+          "right": {
+            "id": "W01",
+            "params": {}
+          }
+        },
+        "fingers": {
+          "left": {
+            "id": "H03",
+            "params": {}
+          },
+          "right": {
+            "id": "H03",
+            "params": {}
+          }
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [],
+      "collection_hint": "COL_MIKU",
+      "score": 0.4,
+      "reason": "저장 조합(기본 목록)"
+    }
+  ],
+  "failure": null
+}

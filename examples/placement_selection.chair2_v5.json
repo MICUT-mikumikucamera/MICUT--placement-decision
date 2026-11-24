@@ -1,0 +1,52 @@
+{
+  "schema": "micut.placement_selection/0.2 (proposal, not agreed)",
+  "status": "failed",
+  "job_id": "local_chair2_v5",
+  "render_request": {
+    "allowed": false,
+    "reason_code": "NO_VERIFIED_POSE_SOURCE",
+    "render_input": null
+  },
+  "placement": null,
+  "pose_candidate": null,
+  "error": {
+    "code": "NO_VERIFIED_POSE_SOURCE",
+    "kind": "unsupported",
+    "stage": "placement",
+    "message": "배치할 수 있는 포즈·위치 조합 없음",
+    "detail": {
+      "c0": {
+        "status": "unsupported",
+        "reasons": [
+          "UNSUPPORTED_REQUIREMENT"
+        ]
+      },
+      "c1": {
+        "status": "unsupported",
+        "reasons": [
+          "REGISTRY_COMBO_HASH_MISSING"
+        ]
+      },
+      "c2": {
+        "status": "unsupported",
+        "reasons": [
+          "REGISTRY_COMBO_HASH_MISSING"
+        ]
+      },
+      "c3": {
+        "status": "unsupported",
+        "reasons": [
+          "REGISTRY_COMBO_HASH_MISSING"
+        ]
+      },
+      "c4": {
+        "status": "unsupported",
+        "reasons": [
+          "REGISTRY_COMBO_HASH_MISSING"
+        ]
+      }
+    },
+    "be_error_code_proposal": "NO_VALID_PLACEMENT",
+    "kinds": "insufficient_info = 판단할 정보 없음 / unsupported = 배치 미구현 포즈 또는 검증된 포즈 출처 없음 / requirement_unmet = 요구 지지면이 관측되지 않음 / check_failed = 공간 검사 또는 렌더 입력 검사 실패 / input_mismatch = 입력 세트 불일치"
+  }
+}

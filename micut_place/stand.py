@@ -7,7 +7,11 @@
 - not_checked / unknown: 현재 데이터·모델로 확인 불가. 통과로 취급하지 않고 그대로 기록
 
 필수 조건(fail 이면 후보 제외): 화면 안 픽셀, 바닥 후보·floor 라벨, 제외 영역 밖, 바닥 높이 일치,
-(가정) 발 지지 영역 관측, 관측된 장애물이 외형 상자+여유 안에 없음, 확정 잘림 아님.
+(가정) 발 지지 영역 관측, 관측된 장애물이 외형 상자+여유 안에 없음, 화면 판정(framing.py) fail 아님.
+
+후보 status: eligible(필수 통과·판정 가능) / rejected(필수 실패) / unknown(실패는 없지만 화면 판정이 unknown:
+상자 possibly_cropped, 메시가 잘렸지만 95% 이상이라 부위 확인 불가 등). unknown 은 순위·선택에 넣지 않는다.
+렌더 보고서(--render-report)가 판정을 확정하면 그 결과로 다시 계산한다.
 """
 from __future__ import annotations
 
@@ -20,6 +24,7 @@ import numpy as np
 from micut_inspect import coords as C
 from micut_inspect.scene import Scene
 
+from . import framing as FR
 from .manifest import StandModel, box_corners_world, horizontal_frame
 from .shape import StandShape, hull_distance
 
@@ -44,10 +49,8 @@ class StandPolicy:
     # 메시(shape) 모드: 발바닥 아래 관측 바닥 높이 허용 (지면 접촉 근사), 장애물 최근접 거리 탐색 범위
     sole_floor_tol_m: float = 0.02
     gap_search_m: float = 0.30
-    # 잘림 허용(메시 모드만): 기본은 전신 필수. True 면 잘린 후보도 경고(CROPPED_ALLOWED)와 함께 남긴다.
-    # 상자 모드의 certainly_cropped 는 그대로 제외 (상자로는 보이는 비율을 알 수 없음)
-    allow_crop: bool = False
-    min_visible_vertex_fraction: float = 0.0
+    # 화면 잘림은 framing.py 공통 정책(얼굴·몸통·핵심 부위 + 전체 95%, 전신 우선)으로 판정한다.
+    # 이전 allow_crop / min_visible_vertex_fraction 정책은 이것으로 대체했다.
     exclude_pixel_rects: list = field(default_factory=list)   # [[u0, v0, u1, v1], ...] 반열림
     exclude_world_xz_circles: list = field(default_factory=list)  # [[x, z, radius], ...]
 
@@ -56,6 +59,9 @@ class StandPolicy:
         if path is None:
             return cls()
         data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
+        legacy = {"allow_crop", "min_visible_vertex_fraction"} & set(data)
+        if legacy:
+            raise ValueError(f"정책 키 {sorted(legacy)} 는 공통 화면 판정({FR.POLICY_VERSION})으로 대체됨. 키를 빼세요")
         unknown = set(data) - set(cls.__dataclass_fields__)
         if unknown:
             raise ValueError(f"알 수 없는 정책 키: {sorted(unknown)}")
@@ -100,6 +106,7 @@ class StandContext:
         raised = sub & (y > policy.ground_y_tol_m) & (y < top)
         low = sub & (((np.abs(y) <= policy.ground_y_tol_m) & not_floor_label) | (y < -policy.ground_y_tol_m))
         self.obstacle_pts, self.obstacle_labels = self.world[raised], scene.objects_mask[raised]
+        self.obstacle_cands = scene.cand_mask[raised]
         self.suspicious_pts, self.suspicious_labels = self.world[low], scene.objects_mask[low]
 
     # ------------------------------------------------------------------
@@ -183,15 +190,14 @@ class StandContext:
         if chk["observed_obstacles"]["status"] == "fail":
             fail("OBSTACLE_IN_ENVELOPE")
         chk["framing_box"] = self._framing(a, f)
-        if self.shape is None and chk["framing_box"]["status"] == "certainly_cropped":
-            fail("OUT_OF_FRAME")  # 메시 모드는 정확한 framing_mesh 로만 판정
+        # 공통 화면 판정 (framing.py). 기준 포즈(stand_default)는 손짓이 없어 핵심 부위 = 얼굴·몸통뿐.
+        # 메시 모드는 정점 비율, 상자 모드는 상자 투영으로 예측한다 (렌더 전 예측).
         if self.shape is not None:
             chk["framing_mesh"] = fm = self._framing_mesh(a, f)
-            if fm["status"] == "cropped":
-                if pol.allow_crop and fm.get("visible_vertex_fraction", 0) >= pol.min_visible_vertex_fraction:
-                    res["warnings"].append("CROPPED_ALLOWED")
-                else:
-                    fail("OUT_OF_FRAME")
+            chk["framing_policy"] = FR.from_mesh(fm, [], stage="predicted_reference_mesh")
+        else:
+            chk["framing_policy"] = FR.from_box(chk["framing_box"], [], stage="predicted_reference_box")
+        self._apply_framing_verdict(res, chk["framing_policy"])
         chk["screen"] = self._screen_stats(a, f, chk.get("framing_mesh", chk["framing_box"]))
 
         if self.shape is None:
@@ -229,23 +235,47 @@ class StandContext:
         chk["render_framing"] = {"status": "not_checked"}
         return self._finish(res)
 
-    def _finish(self, res: dict) -> dict:
+    @staticmethod
+    def _apply_framing_verdict(res: dict, v: dict) -> None:
+        """화면 판정 결과를 사유에 반영: fail → OUT_OF_FRAME, unknown → unknown 목록 (선택 제외)."""
+        res["reasons"] = [r for r in res["reasons"] if r != "OUT_OF_FRAME"]
+        res["unknown"] = [u for u in res.get("unknown", []) if u != "FRAMING_UNKNOWN"]
+        if v["verdict"] == "fail":
+            res["reasons"].append("OUT_OF_FRAME")
+        elif v["verdict"] == "unknown":
+            res["unknown"].append("FRAMING_UNKNOWN")
+
+    @staticmethod
+    def _finish(res: dict) -> dict:
         res["reasons"] = sorted(set(res["reasons"]))
-        res["status"] = "rejected" if res["reasons"] else "eligible"
+        res["unknown"] = sorted(set(res.get("unknown", [])))
+        res["status"] = "rejected" if res["reasons"] else ("unknown" if res["unknown"] else "eligible")
         return res
 
+    @classmethod
+    def apply_render_framing(cls, res: dict, rendered: dict) -> dict:
+        """렌더 보고서 판정으로 화면 판정을 확정한다. 예측(framing_policy)은 그대로 두고 render_framing 에 기록."""
+        res["checks"]["render_framing"] = rendered
+        cls._apply_framing_verdict(res, rendered)
+        return cls._finish(res)
+
     # ------------------------------------------------------------------
-    def _support(self, a, f) -> dict:
-        """가정한 발바닥 직사각형의 표본점이 모두 관측된 허용 바닥 위인지. 물리 지지 보증 아님."""
+    def _support(self, a, f, feet_local=None, feet_from: str | None = None) -> dict:
+        """가정한 발바닥 직사각형의 표본점이 모두 관측된 허용 바닥 위인지. 물리 지지 보증 아님.
+        feet_local: [[x(오른쪽), z(앞)], ...] 포즈별 발 접촉점 (좌우 확정). 없으면 manifest 오프셋(좌우 부호 미확정)."""
         pol, model = self.policy, self.model
         _, r = horizontal_frame(f)
-        offs = model.foot_offsets_local or [[0.0, 0.0]]
+        if feet_local is not None:
+            offs, signed = [[float(x), float(z)] for x, z in feet_local], True
+        else:
+            offs, signed = model.foot_offsets_local or [[0.0, 0.0]], False
         n = pol.support_samples_per_axis
         lat = np.linspace(-pol.assumed_sole_width_m / 2, pol.assumed_sole_width_m / 2, n)
         fwd = np.linspace(-pol.assumed_sole_length_m / 2, pol.assumed_sole_length_m / 2, n)
         pts = []
         for lateral, forward in offs:
-            for sign in ((-1, 1) if lateral > 1e-6 else (1,)):  # 좌우 부호 미확정 → 양쪽
+            signs = (1,) if signed or lateral <= 1e-6 else (-1, 1)  # 좌우 부호 미확정 → 양쪽
+            for sign in signs:
                 for dl in lat:
                     for df in fwd:
                         pts.append(a + (sign * lateral + dl) * r + (forward + df) * f)
@@ -264,8 +294,8 @@ class StandContext:
             o = self.world[vi, ui]
             if np.hypot(o[0] - p[0], o[2] - p[2]) > self.policy.ground_xz_tol_m:
                 bad += 1  # 다른 표면이 앞을 가려 실제 바닥점이 관측되지 않음
-        # 발 영역(양발 직사각형 합집합) 주변의 바닥 높이 의심 점 (받침·미분류·바닥 아래 반사)
-        half_lat = max((o[0] for o in offs), default=0.0) + pol.assumed_sole_width_m / 2
+        # 발 영역(양발 직사각형 합집합을 감싸는 좌우 대칭 직사각형) 주변의 바닥 높이 의심 점 (받침·미분류·바닥 아래 반사)
+        half_lat = max((abs(o[0]) for o in offs), default=0.0) + pol.assumed_sole_width_m / 2
         fwd_lo = min(o[1] for o in offs) - pol.assumed_sole_length_m / 2
         fwd_hi = max(o[1] for o in offs) + pol.assumed_sole_length_m / 2
         d = self.suspicious_pts - a
@@ -280,20 +310,24 @@ class StandContext:
                 "nearest_suspicious_gap_m": round(float(gap.min()), 3) if len(gap) else None,
                 "feet_clearance_m": pol.feet_clearance_m,
                 "assumption": {"sole_length_m": pol.assumed_sole_length_m, "sole_width_m": pol.assumed_sole_width_m,
-                               "foot_offsets_from": "manifest foot_contact_points (스냅샷 역산, 접촉점)"},
+                               "foot_offsets_from": feet_from or "manifest foot_contact_points (스냅샷 역산, 접촉점)",
+                               "foot_offsets_local_xz": [[round(x, 4), round(z, 4)] for x, z in offs]},
                 "note": "관측 바닥 표본·받침/미분류 여유 검사. 발바닥 실제 면적·접지·IK 미검증, "
                         "마스크로 잡히지 않은 반사 받침은 제거 보장 못함"}
 
-    def _obstacles(self, a, f) -> dict:
+    def _obstacles(self, a, f, lo=None, hi=None, envelope: str | None = None) -> dict:
         """관측된 비바닥 점이 외형 상자 수평 범위+여유 안(높이 0~키+여유)에 있는지.
-        카메라 앞쪽에서 가리기만 하는 물체는 상자 밖이므로 충돌로 세지 않는다."""
+        카메라 앞쪽에서 가리기만 하는 물체는 상자 밖이므로 충돌로 세지 않는다.
+        lo/hi: 포즈별 외형 상자 (없으면 기준 포즈 manifest 상자)."""
         model, pol = self.model, self.policy
+        lo = model.local_min if lo is None else np.asarray(lo, float)
+        hi = model.local_max if hi is None else np.asarray(hi, float)
         _, r = horizontal_frame(f)
         d = self.obstacle_pts - a
         lx, lz = d @ r, d @ f
         c = pol.obstacle_clearance_m
-        dx = np.maximum(np.maximum(model.local_min[0] - lx, lx - model.local_max[0]), 0)
-        dz = np.maximum(np.maximum(model.local_min[2] - lz, lz - model.local_max[2]), 0)
+        dx = np.maximum(np.maximum(lo[0] - lx, lx - hi[0]), 0)
+        dz = np.maximum(np.maximum(lo[2] - lz, lz - hi[2]), 0)
         dist = np.hypot(dx, dz)
         inside = dist <= c
         labels = {}
@@ -302,7 +336,7 @@ class StandContext:
         nearest = float(dist.min()) if len(dist) else float("inf")
         return {"status": "fail" if inside.any() else "pass", "points_in_envelope": int(inside.sum()),
                 "labels_in_envelope": labels, "nearest_obstacle_gap_m": round(nearest, 3),
-                "clearance_m": c, "envelope": "appearance box (hair/costume/hands) footprint",
+                "clearance_m": c, "envelope": envelope or "appearance box (hair/costume/hands) footprint",
                 "note": "관측된 앞면 점만 검사. 가려진 구조는 unobserved_collision 참고"}
 
     # ------------------------------------------------------------------ 메시(shape) 모드
@@ -354,20 +388,25 @@ class StandContext:
                 "sole_source": "mesh foot-group vertices (렌더러 sole_anchor 와 같은 규칙)",
                 "note": "관측 바닥 표본·받침/미분류 여유 검사. 마스크로 잡히지 않은 반사 받침은 제거 보장 못함"}
 
-    def _obstacles_mesh(self, a, f, box: dict) -> dict:
-        """관측된 높은 점이 외형 메시의 높이 띠별 볼록 껍질 + 여유 안에 있는지."""
-        sh, pol, model = self.shape, self.policy, self.model
+    def _obstacles_mesh(self, a, f, box: dict | None, exclude=None, clearance: float | None = None) -> dict:
+        """관측된 높은 점이 외형 메시의 높이 띠별 볼록 껍질 + 여유 안에 있는지.
+        exclude: obstacle_pts 와 같은 길이의 bool. 지지면(앉는 좌판)처럼 닿아도 되는 점을 뺀다."""
+        sh, pol = self.shape, self.policy
+        clearance = pol.obstacle_clearance_m if clearance is None else clearance
         lx, ly, lz = self._local(self.obstacle_pts, a, f)
         reach = pol.gap_search_m
-        m = ((lx > model.local_min[0] - reach) & (lx < model.local_max[0] + reach)
-             & (lz > model.local_min[2] - reach) & (lz < model.local_max[2] + reach))
+        lo, hi = sh.vertices.min(0), sh.vertices.max(0)
+        m = ((lx > lo[0] - reach) & (lx < hi[0] + reach) & (lz > lo[2] - reach) & (lz < hi[2] + reach)
+             & (ly > lo[1] - reach) & (ly < hi[1] + reach))
+        if exclude is not None:
+            m &= ~exclude
         dist = np.full(len(lx), np.inf)
         idx = np.flatnonzero(m)
         bands = sh.band_index(ly[idx])
         for b in np.unique(bands):
             sel = idx[bands == b]
             dist[sel] = hull_distance(sh.hulls[b], np.column_stack([lx[sel], lz[sel]]))
-        inside = dist <= pol.obstacle_clearance_m
+        inside = dist <= clearance
         labels = {self.scene.object_label(int(i)): int((self.obstacle_labels[inside] == i).sum())
                   for i in np.unique(self.obstacle_labels[inside])}
         nearest = float(dist.min()) if len(dist) else np.inf
@@ -375,11 +414,12 @@ class StandContext:
                "labels_in_envelope": labels,
                "nearest_obstacle_gap_m": round(nearest, 3) if np.isfinite(nearest) else reach,
                "nearest_gap_is_lower_bound": not np.isfinite(nearest),
-               "clearance_m": pol.obstacle_clearance_m,
+               "clearance_m": clearance,
                "envelope": f"mesh convex hull per {sh.band_h} m height band (hair/costume/hands 포함)",
-               "box_envelope_result": {k: box[k] for k in ("status", "points_in_envelope", "labels_in_envelope",
-                                                            "nearest_obstacle_gap_m")},
                "note": "관측된 앞면 점만 검사. 가려진 구조는 unobserved_collision 참고"}
+        if box is not None:
+            out["box_envelope_result"] = {k: box[k] for k in ("status", "points_in_envelope", "labels_in_envelope",
+                                                               "nearest_obstacle_gap_m")}
         if inside.any():
             out["hit_height_range_m"] = [round(float(ly[inside].min()), 3), round(float(ly[inside].max()), 3)]
         return out
@@ -401,7 +441,7 @@ class StandContext:
         out["overflow_px"] = round(float(max(0.0, *(-v for v in margins.values()))), 1)
         out["status"] = "in_frame" if all(v >= 0 for v in margins.values()) else "cropped"
         vis = (uv[:, 0] >= 0) & (uv[:, 0] <= w) & (uv[:, 1] >= 0) & (uv[:, 1] <= h)
-        head = self.shape.vertices[:, 1] >= self.model.height_m - 0.25
+        head = self.shape.vertices[:, 1] >= self.shape.vertices[:, 1].max() - 0.25
         out["visible_vertex_fraction"] = round(float(vis.mean()), 4)
         out["head_visible_fraction"] = round(float(vis[head].mean()), 4)
         return out
@@ -439,7 +479,7 @@ class StandContext:
 
         def labels(mask):
             return {sc.object_label(int(i)): int(((lab == i) & mask).sum()) for i in np.unique(lab[mask]) if i >= 0}
-        head = sh.vertices[:, 1] >= self.model.height_m - 0.25
+        head = sh.vertices[:, 1] >= sh.vertices[:, 1].max() - 0.25
         above_feet = sh.vertices[:, 1] > 0.05
         return {"status": "measured", "fractions": frac,
                 "hidden_by": labels(cls == "hidden"),
@@ -459,37 +499,7 @@ class StandContext:
                         "바닥이 tol 이상 기울거나 울퉁불퉁하면 뜨거나 묻힘"}
 
     def _framing(self, a, f) -> dict:
-        w, h = self.scene.size
-        corners = box_corners_world(self.model, a, f)
-        cam = C.world_to_camera(corners, self.scene.R, self.scene.t)
-        out = {"method": "manifest appearance box projection (보수적 근사, 렌더 정점 bbox 아님)"}
-        if np.any(cam[:, 2] <= 0):
-            out.update(status="possibly_cropped", corners_behind_camera=int((cam[:, 2] <= 0).sum()))
-            return out
-        uv = C.camera_to_image(cam, self.scene.K)
-        lo, hi = uv.min(0), uv.max(0)
-        margins = {"left": lo[0], "right": w - hi[0], "top": lo[1], "bottom": h - hi[1]}
-        out["bbox_px"] = {"min": lo.round(2).tolist(), "max": hi.round(2).tolist()}
-        out["margins_px"] = {k: round(float(v), 1) for k, v in margins.items()}
-        out["overflow_px"] = round(float(max(0.0, *(-v for v in margins.values()))), 1)
-        if all(v >= 0 for v in margins.values()):
-            out["status"] = "guaranteed_in_frame"
-            return out
-        # 정점 AABB 이므로 메시는 상자의 각 면에 닿는다. 한 면이 통째로 화면 밖이면 잘림 확정.
-        idx = np.array(list(np.ndindex(2, 2, 2)))
-        cut = []
-        for axis, side in _FACES:
-            if axis == 0 and not self.model.x_symmetric:
-                continue
-            if axis == 2 and self.model.front_check != "verified_against_manifest_snapshot":
-                continue
-            fu, fv = uv[idx[:, axis] == side].T
-            if (fu < 0).all() or (fu > w).all() or (fv < 0).all() or (fv > h).all():
-                cut.append(f"{'xyz'[axis]}_{'max' if side else 'min'}")
-        out["status"] = "certainly_cropped" if cut else "possibly_cropped"
-        if cut:
-            out["faces_fully_outside"] = cut
-        return out
+        return box_framing(self.scene, self.model, a, f)
 
     def _screen_stats(self, a, f, framing) -> dict:
         """Jev·규칙 요약용 화면 통계. 모두 2D 근사이며 충돌·가림 판정이 아니다."""
@@ -515,6 +525,42 @@ class StandContext:
 
 
 # ----------------------------------------------------------------------
+def box_framing(scene, model: StandModel, a, f, method: str | None = None) -> dict:
+    """외형 상자(model.local_min/max) 8 꼭짓점 투영 화면 판정. StandContext._framing 과 포즈별 상자가 같이 쓴다.
+    상자는 정점 AABB 라 bbox 는 실제 정점 bbox 를 감싼다(같거나 큼)."""
+    w, h = scene.size
+    corners = box_corners_world(model, a, f)
+    cam = C.world_to_camera(corners, scene.R, scene.t)
+    out = {"method": method or "manifest appearance box projection (보수적 근사, 렌더 정점 bbox 아님)"}
+    if np.any(cam[:, 2] <= 0):
+        out.update(status="possibly_cropped", corners_behind_camera=int((cam[:, 2] <= 0).sum()))
+        return out
+    uv = C.camera_to_image(cam, scene.K)
+    lo, hi = uv.min(0), uv.max(0)
+    margins = {"left": lo[0], "right": w - hi[0], "top": lo[1], "bottom": h - hi[1]}
+    out["bbox_px"] = {"min": lo.round(2).tolist(), "max": hi.round(2).tolist()}
+    out["margins_px"] = {k: round(float(v), 1) for k, v in margins.items()}
+    out["overflow_px"] = round(float(max(0.0, *(-v for v in margins.values()))), 1)
+    if all(v >= 0 for v in margins.values()):
+        out["status"] = "guaranteed_in_frame"
+        return out
+    # 정점 AABB 이므로 메시는 상자의 각 면에 닿는다. 한 면이 통째로 화면 밖이면 잘림 확정.
+    idx = np.array(list(np.ndindex(2, 2, 2)))
+    cut = []
+    for axis, side in _FACES:
+        if axis == 0 and not model.x_symmetric:
+            continue
+        if axis == 2 and model.front_check != "verified_against_manifest_snapshot":
+            continue
+        fu, fv = uv[idx[:, axis] == side].T
+        if (fu < 0).all() or (fu > w).all() or (fv < 0).all() or (fv > h).all():
+            cut.append(f"{'xyz'[axis]}_{'max' if side else 'min'}")
+    out["status"] = "certainly_cropped" if cut else "possibly_cropped"
+    if cut:
+        out["faces_fully_outside"] = cut
+    return out
+
+
 def grid_candidates(ctx: StandContext) -> list[dict]:
     """허용 바닥 점의 월드 XZ 범위 안에서 격자점을 결정적으로 만든다.
     격자는 원점 기준 정수 배수(step)라 입력 순서와 무관하다. ID 는 격자 인덱스(cm)로 정한다."""

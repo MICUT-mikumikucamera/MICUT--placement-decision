@@ -1,0 +1,100 @@
+{
+  "_note": "chair2 (data/chair2_v5) 진단·재현용 위치 목록. 일반 배치 규칙이 아니다. 좌표는 geometry_world 격자 후보 ID (x, z cm).",
+  "scale_note": "bench=0.47 m 는 실측이 아닌 가정값 (data/chair2_v5/PROVENANCE.txt). spatial_info 의 calibrated 표시만으로 실측 보정이라 하지 않는다",
+  "poses": [
+    "c1",
+    "c2",
+    "c3",
+    "c4"
+  ],
+  "cases": [
+    {
+      "label": "A",
+      "spatial_id": "stand_c1_x+000_z+160",
+      "role": "mid",
+      "note": "벤치 바로 앞. 상자 검사는 벤치로 탈락, 기준 포즈 메시 통과. 포즈별 렌더 우선 확인"
+    },
+    {
+      "label": "M2",
+      "spatial_id": "stand_c1_x+000_z+170",
+      "role": "mid",
+      "note": "기준 메시 통과 12곳 중 벤치에 가장 가까운 곳 (추가 대표 위치)",
+      "poses": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "label": "M3",
+      "spatial_id": "stand_c1_x+020_z+150",
+      "role": "mid",
+      "note": "기준 메시 통과 12곳 중 오른쪽 (COL_MIKU 포즈별 검사 1순위, 추가 대표 위치)",
+      "poses": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "label": "N_OLD",
+      "spatial_id": "stand_c1_x+000_z+120",
+      "role": "baseline_near",
+      "note": "기존 상자 모드 근거리 선택 위치 (COL_V 1순위였던 곳, 카메라 수평 약 1.2 m)"
+    },
+    {
+      "label": "F_OLD",
+      "spatial_id": "stand_c1_x-150_z+320",
+      "role": "baseline_far",
+      "note": "기존 상자 모드 원거리 선택 위치 (카메라 수평 약 3.5 m)"
+    },
+    {
+      "label": "SEL",
+      "spatial_id": "stand_c1_x+000_z+130",
+      "role": "selected",
+      "note": "파이프라인 선택 결과 (실제 변환 포즈, 포즈별 검사 + Jev 선택 c4). 다른 포즈도 같은 위치에서 비교"
+    },
+    {
+      "label": "F_NEW",
+      "spatial_id": "stand_c1_x-100_z+340",
+      "role": "far_pose_checked",
+      "note": "포즈별 검사에서 통과한 원거리 위치 (두 포즈 선택지에 포함, 약 3.4 m)",
+      "poses": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "label": "B",
+      "spatial_id": "stand_c1_x+070_z+150",
+      "role": "experiment",
+      "note": "랙 받침대가 상자 뒤쪽에 걸림. 실제 장애물·화면 조건 확인용 실험 렌더 (선택 후보 아님)",
+      "poses": [
+        "c1",
+        "c4"
+      ]
+    },
+    {
+      "label": "D",
+      "spatial_id": "stand_c1_x-130_z+220",
+      "role": "experiment",
+      "note": "바닥 바벨이 상자 뒤쪽에 걸림. 실제 바벨과 포즈 관계·화면 확인용 실험 렌더 (선택 후보 아님)",
+      "poses": [
+        "c1",
+        "c4"
+      ]
+    }
+  ],
+  "not_rendered": [
+    {
+      "label": "C",
+      "spatial_id": "stand_c1_x+080_z+240",
+      "reason": "라벨 없는 바닥판 띠·발 표본 경계. 지지 검사 실패를 유지하고 기하 담당 확인 전 렌더로 통과시키지 않음"
+    },
+    {
+      "label": "E",
+      "spatial_id": "stand_c1_x-080_z+270",
+      "reason": "실제 바닥 바벨 위 (지지·의심 점·장애물·바닥 높이 사유). 부적합 사례로 유지"
+    }
+  ],
+  "pose_source_origin": "presets/tools/combo-to-pose 변환기 출력 (원본 후보 0.6.0 combo 그대로 변환, presets 데이터 0.6.5). pose_id gen_<cid> 는 임시 규칙",
+  "pose_note": "c1 브이(한 손, 팔 올림), c4 미쿠 양팔(수평으로 벌림) 은 모든 위치. c2 손 인사·c3 하트는 A·SEL·N_OLD·F_OLD 만 (외형 차이 확인, 렌더 수 제한)"
+}

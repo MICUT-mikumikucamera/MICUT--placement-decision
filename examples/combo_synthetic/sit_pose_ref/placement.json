@@ -1,0 +1,28 @@
+{
+  "coordinate_frame": "geometry_world",
+  "unit": "m",
+  "action": "sit",
+  "pose_id": "gen_c5",
+  "anchor_type": "pelvis_seat_contact",
+  "anchor_position": [
+    -0.47,
+    0.4231,
+    1.8178
+  ],
+  "facing_rule": "world_direction",
+  "facing_direction": [
+    0.5556,
+    0.0,
+    -0.8314
+  ],
+  "support_candidate_id": 5,
+  "selection": "rule",
+  "pose_ref": "poses_runtime/gen_c5.json",
+  "preserve": [
+    {
+      "side": "left",
+      "part": "fingers",
+      "gesture": "peace"
+    }
+  ]
+}

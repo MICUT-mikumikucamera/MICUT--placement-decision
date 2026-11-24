@@ -1,0 +1,5 @@
+geometry.v5 output of depth/pipeline.py for data/chair2.jpg (2026-11-19, generated for placement testing).
+Command (run from an empty working dir; pipeline writes ./out/<stem>/):
+  HF_HUB_OFFLINE=1 uv run --no-project --python 3.12 --with-requirements depth/requirements.txt \
+    python depth/pipeline.py data/chair2.jpg --labels "floor,bench,mirror,window,wall,rack" --ref "bench=0.47"
+Scale reference bench=0.47 m is an assumption (README), not a measured value.

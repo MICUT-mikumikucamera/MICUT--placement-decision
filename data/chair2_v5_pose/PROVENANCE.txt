@@ -1,0 +1,5 @@
+micut.pose_candidates/0.2 for data/chair2.jpg, produced by the pose side's generator (human/candidates.py, local
+snapshot of MICUT-human) on the geometry in data/chair2_v5 (2026-11-19):
+  cd human && python candidates.py <out> --geo ../data/chair2_v5 --solo --job-id local_chair2_v5
+Solo mode only: MediaPipe model files (human/models/*.task) are not in this checkout, so person-follow
+candidates (source=human) could not be generated for this photo.

@@ -35,6 +35,8 @@ def input_identity(scene: Scene, model: StandModel) -> dict:
 
 
 def render_placement(candidate: dict) -> dict:
+    if "render_placement" in candidate:  # 착석 등 후보가 직접 만든 계약 입력
+        return candidate["render_placement"]
     a = candidate["anchor_world_m"]
     if abs(a[1]) > 1e-9:
         raise ValueError("서기 anchor 는 Y=0 이어야 함")
@@ -90,9 +92,13 @@ def load_render_report(path: Path) -> dict:
     proj = r.get("projection")
     if not isinstance(proj, dict) or "fully_in_frame" not in proj:
         raise ValueError(f"{path}: projection.fully_in_frame 없음")
+    # 같은 렌더의 model_manifest.json (몸 캡슐: 부위 잘림 판정용). 없으면 부위 판정은 unknown 이 된다.
+    man_f = Path(path).with_name("model_manifest.json")
+    manifest = json.loads(man_f.read_text(encoding="utf-8-sig")) if man_f.is_file() else None
     return {"path": str(path), "status": r.get("status"), "fully_in_frame": bool(proj["fully_in_frame"]),
             "bbox_px": proj.get("bbox_px"), "anchor_position": r.get("anchor_position"),
-            "facing_direction_geometry": r.get("facing_direction_geometry")}
+            "facing_direction_geometry": r.get("facing_direction_geometry"),
+            "raw": r, "manifest": manifest, "manifest_path": str(man_f) if manifest else None}
 
 
 def compare_with_render(candidate: dict, report: dict) -> dict:

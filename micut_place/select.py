@@ -1,8 +1,8 @@
 """결정적 규칙 순위 (Jev 폴백·비교 기준선).
 
 필수 조건을 통과한 eligible 후보만 받는다. 순위 키(앞이 우선):
-1. 화면 판정: 메시 모드면 정점 투영(in_frame), 아니면 외형 상자 (guaranteed_in_frame < possibly_cropped)
-   (잘림 허용 정책일 때 cropped 는 마지막 단계)
+1. 공통 화면 판정(framing.py) 단계: 전신 프레임 안(full_body) < 조건을 만족한 부분 잘림(partial).
+   렌더 보고서로 확정된 판정(render_framing)이 있으면 그것, 없으면 예측(framing_policy)
 2. 화면 안 정점 비율 (클수록, 1% 단위. 상자 모드는 1)
    화면 밖 초과 px (작을수록)
 3. 높은 장애물까지 수평 여유 (클수록, cm 반올림)
@@ -13,8 +13,15 @@
 """
 from __future__ import annotations
 
-RANK_VERSION = "stand_rank_v0.2"
-_TIER = {"in_frame": 0, "guaranteed_in_frame": 0, "possibly_cropped": 1, "cropped": 2}
+from . import framing as FR
+
+RANK_VERSION = "stand_rank_v0.3"
+
+
+def framing_effective(checks: dict) -> dict | None:
+    """렌더 보고서 판정이 있으면 그것, 없으면 렌더 전 예측."""
+    rf = checks.get("render_framing") or {}
+    return rf if "verdict" in rf else checks.get("framing_policy")
 
 
 def rank_key(c: dict, image_width: int):
@@ -24,7 +31,7 @@ def rank_key(c: dict, image_width: int):
     obst = c["checks"]["observed_obstacles"]["nearest_obstacle_gap_m"]
     susp = c["checks"]["support"].get("nearest_suspicious_gap_m")
     u = c.get("anchor_image_coord", [image_width / 2])[0]
-    return (_TIER.get(fb["status"], 9),
+    return (FR.tier_rank(framing_effective(c["checks"])),
             -round(fb.get("visible_vertex_fraction", 1.0), 2),
             round(fb.get("overflow_px", 1e9), 1),
             -round(min(obst, 99.0), 2),

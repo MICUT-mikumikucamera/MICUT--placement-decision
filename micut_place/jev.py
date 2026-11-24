@@ -132,9 +132,10 @@ def summarize(c: dict) -> str:
     return "; ".join(parts)
 
 
-def build_payload(state: str, options: dict[str, str], cfg: JevConfig) -> dict:
+def build_payload(state: str, options: dict[str, str], cfg: JevConfig, instructions: str = INSTRUCTIONS,
+                  qid: str = QUESTION_ID) -> dict:
     return {"state": state, "model": cfg.model,
-            "questions": {QUESTION_ID: {"type": "choice", "instructions": INSTRUCTIONS, "criteria": options}}}
+            "questions": {qid: {"type": "choice", "instructions": instructions, "criteria": options}}}
 
 
 def parse_choice(resp, keys: list[str], qid: str = QUESTION_ID) -> dict:
@@ -164,13 +165,14 @@ def parse_choice(resp, keys: list[str], qid: str = QUESTION_ID) -> dict:
 
 
 def choose(ranked: list[dict], state: str, cfg: JevConfig, transport: Transport | None,
-           transport_kind: str) -> dict:
+           transport_kind: str, summarize_fn: Callable[[dict], str] | None = None,
+           instructions: str = INSTRUCTIONS, qid: str = QUESTION_ID, rank_version: str = RANK_VERSION) -> dict:
     """ranked: 규칙 순위로 정렬된 eligible 후보. 반환: 선택 결과와 기록.
 
     선택지 집합 = ranked 상위 max_options 개. 폴백도 같은 집합의 규칙 1순위를 고른다.
     """
     rec: dict = {"config": {k: v for k, v in asdict(cfg).items()}, "transport": transport_kind,
-                 "rank_version": RANK_VERSION}
+                 "rank_version": rank_version}
     if not ranked:
         return {"status": "no_valid_candidate", "reason_codes": ["NO_VALID_CANDIDATE"], "source": None,
                 "candidate": None, "jev": {**rec, "called": False, "skip_reason": "NO_VALID_CANDIDATE"}}
@@ -179,7 +181,7 @@ def choose(ranked: list[dict], state: str, cfg: JevConfig, transport: Transport 
     rec["options_sent"] = n
     rec["options_truncated"] = len(ranked) - n
     if len(ranked) > n:
-        rec["truncation_rule"] = f"규칙 순위 상위 {n}개만 전송 ({RANK_VERSION})"
+        rec["truncation_rule"] = f"규칙 순위 상위 {n}개만 전송 ({rank_version})"
 
     def result(source, cand, reasons, **extra):
         return {"status": "selected", "source": source, "candidate": cand, "reason_codes": reasons,
@@ -189,11 +191,12 @@ def choose(ranked: list[dict], state: str, cfg: JevConfig, transport: Transport 
         return result("rule", options[0], [], called=False, skip_reason="SINGLE_CANDIDATE")
     if transport is None:
         return result("rule_fallback", options[0], ["NO_API_KEY"], called=False,
-                      fallback_reason="NO_API_KEY", fallback_rule=RANK_VERSION)
+                      fallback_reason="NO_API_KEY", fallback_rule=rank_version)
 
     keys = option_keys(n)
     key_map = dict(zip(keys, options))
-    payload = build_payload(state, {k: summarize(c) for k, c in key_map.items()}, cfg)
+    summ = summarize_fn or summarize
+    payload = build_payload(state, {k: summ(c) for k, c in key_map.items()}, cfg, instructions, qid)
     rec["request"] = payload
     rec["key_to_candidate_id"] = {k: c["id"] for k, c in key_map.items()}
     err, resp, t0 = None, None, time.monotonic()
@@ -212,21 +215,21 @@ def choose(ranked: list[dict], state: str, cfg: JevConfig, transport: Transport 
     if err is None:
         rec["response"] = resp
         try:
-            parsed = parse_choice(resp, keys)
+            parsed = parse_choice(resp, keys, qid)
         except JevError as e:
             err = e
     if err is not None:
         return result("rule_fallback", options[0], [err.code], fallback_reason=err.code,
-                      fallback_detail=str(err), fallback_rule=RANK_VERSION)
+                      fallback_detail=str(err), fallback_rule=rank_version)
     rec["answer"] = parsed
     if cfg.min_confidence is not None and parsed["confidence"] < cfg.min_confidence:
         return result("rule_fallback", options[0], ["LOW_CONFIDENCE"], fallback_reason="LOW_CONFIDENCE",
-                      fallback_rule=RANK_VERSION)
+                      fallback_rule=rank_version)
     chosen = key_map[parsed["choice"]]
     # 사후 확인: Jev 선택은 코드가 검사한 eligible 집합 안의 원본 후보로만 매핑된다
     if chosen["status"] != "eligible":
         return result("rule_fallback", options[0], ["POST_CHECK_FAILED"], fallback_reason="POST_CHECK_FAILED",
-                      fallback_rule=RANK_VERSION)
+                      fallback_rule=rank_version)
     rec["rule_choice_same_set"] = options[0]["id"]
     rec["note"] = "Jev 확률·confidence 는 구도 선호 신호이며 접촉·충돌 안전성 근거가 아님"
     return result("jev", chosen, [])

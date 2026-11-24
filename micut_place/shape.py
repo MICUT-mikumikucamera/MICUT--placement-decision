@@ -30,9 +30,10 @@ class StandShape:
     samples: np.ndarray           # (K,3) 삼각형 조밀화 표면 표본
     sole_xz: np.ndarray           # (S,2) 발바닥 표본 (2cm 격자로 중복 제거)
     band_h: float
-    hulls: list = field(default_factory=list)  # 띠 k: y∈[k*h,(k+1)*h] 의 볼록 껍질 (m,2) CCW, 없으면 None
+    hulls: list = field(default_factory=list)  # 띠 k: y∈[y0+k*h, y0+(k+1)*h] 의 볼록 껍질 (m,2) CCW, 없으면 None
     sample_spacing_m: float = 0.02
     notes: list = field(default_factory=list)
+    band_y0: float = 0.0          # 첫 띠의 아래 경계 (서기 0, 앉기는 발 높이 = 음수)
 
     def to_world(self, local, anchor, facing) -> np.ndarray:
         f, r = horizontal_frame(facing)
@@ -41,7 +42,7 @@ class StandShape:
                 + local[..., 2:3] * f)
 
     def band_index(self, y) -> np.ndarray:
-        return np.clip(np.floor(np.asarray(y) / self.band_h).astype(int), 0, len(self.hulls) - 1)
+        return np.clip(np.floor((np.asarray(y) - self.band_y0) / self.band_h).astype(int), 0, len(self.hulls) - 1)
 
 
 def convex_hull(pts: np.ndarray) -> np.ndarray | None:
@@ -93,33 +94,60 @@ def _densify(v: np.ndarray, faces: np.ndarray, spacing: float) -> np.ndarray:
     return np.concatenate(out)
 
 
-def load_stand_shape(path: str | Path, model: StandModel, band_h: float = 0.05, spacing: float = 0.02,
-                     foot_weight_threshold: float = 0.25) -> StandShape:
-    path = Path(path)
-    raw = path.read_bytes()
+def _read_npz(path: Path):
     with np.load(path) as d:
         v, faces, fw = d["local_vertices"].astype(float), d["faces"], d["foot_weight"]
     if len(fw) != len(v) or faces.max() >= len(v):
         raise ManifestError("SHAPE_INVALID: 정점·면·가중치 개수 불일치")
+    return v, faces, fw
+
+
+def _build(path: Path, v, faces, fw, band_h, spacing, foot_weight_threshold) -> StandShape:
+    samples = _densify(v, faces, spacing)
+    feet = v[fw >= foot_weight_threshold]
+    if len(feet) == 0:
+        raise ManifestError("SHAPE_NO_SOLE: 발 vertex group 가중치 정점 없음")
+    # 렌더러 sole_anchor 와 같은 규칙: 발 정점 중 가장 낮은 높이에서 1.2cm 이내
+    sole = feet[feet[:, 1] <= feet[:, 1].min() + SOLE_BAND_M]
+    sole_xz = np.unique(np.round(sole[:, [0, 2]] / 0.02) * 0.02, axis=0)
+    y0 = float(np.floor(v[:, 1].min() / band_h) * band_h)
+    n_band = int(np.ceil((v[:, 1].max() - y0) / band_h))
+    hulls = []
+    for k in range(n_band):
+        # 띠 경계를 넘는 삼각형을 놓치지 않도록 반 띠씩 넓혀서 껍질을 만든다
+        lo_y = y0 + (k - 0.5) * band_h
+        m = (samples[:, 1] >= lo_y) & (samples[:, 1] <= lo_y + 2 * band_h)
+        hulls.append(convex_hull(samples[m][:, [0, 2]]) if m.any() else None)
+    return StandShape(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest(), vertices=v, faces=faces,
+                      samples=samples, sole_xz=sole_xz, band_h=band_h, hulls=hulls, sample_spacing_m=spacing,
+                      band_y0=y0,
+                      notes=[f"vertices {len(v)}, triangles {len(faces)}, surface samples {len(samples)}",
+                             f"sole samples {len(sole_xz)} (foot weight >= {foot_weight_threshold}, "
+                             f"lowest foot y {sole[:, 1].min():+.3f} m + {SOLE_BAND_M} m)",
+                             f"collision: convex hull per {band_h} m height band (fills gaps between legs/arms)"])
+
+
+def load_stand_shape(path: str | Path, model: StandModel, band_h: float = 0.05, spacing: float = 0.02,
+                     foot_weight_threshold: float = 0.25) -> StandShape:
+    path = Path(path)
+    v, faces, fw = _read_npz(path)
     # manifest 외형 경계와 같은 모델·포즈인지 확인 (배율 재적용 금지 → 그대로 같아야 함)
     lo, hi = v.min(0), v.max(0)
     if not (np.allclose(lo, model.local_min, atol=1e-4) and np.allclose(hi, model.local_max, atol=1e-4)):
         raise ManifestError(f"SHAPE_MANIFEST_MISMATCH: shape bounds {lo.round(4)}~{hi.round(4)} != manifest "
                             f"{np.round(model.local_min, 4)}~{np.round(model.local_max, 4)}")
-    samples = _densify(v, faces, spacing)
-    sole = v[(fw >= foot_weight_threshold) & (v[:, 1] <= SOLE_BAND_M)]
-    if len(sole) == 0:
-        raise ManifestError("SHAPE_NO_SOLE: 발 vertex group 가중치 정점이 바닥 근처에 없음")
-    sole_xz = np.unique(np.round(sole[:, [0, 2]] / 0.02) * 0.02, axis=0)
-    n_band = int(np.ceil(model.height_m / band_h))
-    hulls = []
-    for k in range(n_band):
-        # 띠 경계를 넘는 삼각형을 놓치지 않도록 반 띠씩 넓혀서 껍질을 만든다
-        m = (samples[:, 1] >= (k - 0.5) * band_h) & (samples[:, 1] <= (k + 1.5) * band_h)
-        hulls.append(convex_hull(samples[m][:, [0, 2]]) if m.any() else None)
-    return StandShape(path=str(path), sha256=hashlib.sha256(raw).hexdigest(), vertices=v, faces=faces,
-                      samples=samples,
-                      sole_xz=sole_xz, band_h=band_h, hulls=hulls, sample_spacing_m=spacing,
-                      notes=[f"vertices {len(v)}, triangles {len(faces)}, surface samples {len(samples)}",
-                             f"sole samples {len(sole_xz)} (foot weight >= {foot_weight_threshold}, y <= {SOLE_BAND_M} m)",
-                             f"collision: convex hull per {band_h} m height band (fills gaps between legs/arms)"])
+    sh = _build(path, v, faces, fw, band_h, spacing, foot_weight_threshold)
+    if abs(v[fw >= foot_weight_threshold][:, 1].min()) > 1e-3:
+        raise ManifestError("SHAPE_NO_SOLE: 서기 메시의 발바닥이 anchor 높이(0)에 없음")
+    return sh
+
+
+def load_pose_shape(path: str | Path, render_manifest: dict, band_h: float = 0.05, spacing: float = 0.02,
+                    foot_weight_threshold: float = 0.25) -> StandShape:
+    """렌더러 --export-shape 결과(포즈 무관). 같은 렌더의 model_manifest.json 경계와 일치해야 한다."""
+    path = Path(path)
+    v, faces, fw = _read_npz(path)
+    nb = render_manifest.get("normalized_local_bounds_m")
+    if nb is None or not (np.allclose(v.min(0), nb["min"], atol=1e-3) and np.allclose(v.max(0), nb["max"], atol=1e-3)):
+        raise ManifestError("SHAPE_MANIFEST_MISMATCH: shape 와 렌더 manifest 의 경계가 다름")
+    return _build(path, v, faces, fw, band_h, spacing, foot_weight_threshold)

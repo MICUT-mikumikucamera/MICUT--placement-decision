@@ -67,7 +67,11 @@ def scene_state(scene, model, mesh: bool = False) -> str:
                "exact character silhouette."))
 
 
-def _apply_render_reports(cands: dict, reports: list) -> dict:
+def _apply_render_reports(cands: dict, reports: list, scene) -> dict:
+    """렌더 보고서로 화면 판정을 확정한다 (공통 정책 framing.py). 예측은 framing_policy 에 그대로 남는다.
+    기준 포즈(stand_default) 렌더 기준이라 핵심 부위 = 얼굴·몸통."""
+    from . import framing as FR
+    from .stand import StandContext
     out = {}
     for cid, path in reports:
         if cid not in cands:
@@ -75,11 +79,10 @@ def _apply_render_reports(cands: dict, reports: list) -> dict:
         rep = load_render_report(path)
         c = cands[cid]
         cmp = compare_with_render(c, rep)
-        c["checks"]["render_framing"] = {"status": "in_frame" if rep["fully_in_frame"] else "cropped",
-                                         "source": rep["path"], "comparison": cmp}
-        if not rep["fully_in_frame"] and "OUT_OF_FRAME" not in c["reasons"]:
-            c["reasons"] = sorted(set(c["reasons"]) | {"OUT_OF_FRAME"})
-            c["status"] = "rejected"
+        rendered = FR.from_render(rep["raw"], rep["manifest"], scene, [])
+        rendered.update(status="in_frame" if rep["fully_in_frame"] else "cropped", source=rep["path"],
+                        manifest=rep["manifest_path"], comparison=cmp)
+        StandContext.apply_render_framing(c, rendered)
         out[cid] = cmp
     return out
 
@@ -92,6 +95,284 @@ def _mock_transport(path: Path):
             raise J.JevError(data["__raise__"], "mock")
         return data
     return send
+
+
+def run_sit(args) -> int:
+    from micut_ik.contracts import pose_registry
+    from . import sit as S
+    from .shape import load_pose_shape
+    if args.out.resolve() == args.input_dir.resolve():
+        print("ERROR --out 은 입력 폴더와 달라야 합니다", file=sys.stderr)
+        return 2
+    try:
+        scene = load_scene(args.input_dir, args.image)
+        model = load_stand_model(args.manifest)
+        pose_info, shape = None, None
+        if args.shape:
+            if not args.shape_manifest:
+                raise ManifestError("--shape 에는 --shape-manifest 가 필요")
+            man = json.loads(args.shape_manifest.read_text(encoding="utf-8"))
+            if man.get("anchor_type") != "pelvis_seat_contact":
+                raise ManifestError(f"shape manifest 가 착석 포즈가 아님: {man.get('pose_id')}")
+            shape = load_pose_shape(args.shape, man)
+            pose_info = S.PoseShapeInfo.from_manifest(man)
+    except (InputError, ManifestError) as e:
+        print(f"ERROR {e}", file=sys.stderr)
+        return 2
+    poses = pose_registry()
+    policy = S.SitPolicy.from_file(args.policy, poses["sit_default"])
+    ctx = StandContext(scene, model, StandPolicy(), shape)
+    sctx = S.SitContext(ctx, policy, pose_info)
+    cands, seats = S.sit_candidates(sctx, set(args.seat) if args.seat else None)
+    ident = input_identity(scene, model)
+    if shape is not None:
+        ident["pose_shape"] = {"path": shape.path, "sha256": shape.sha256, "manifest": str(args.shape_manifest),
+                               "support_height_m": pose_info.support_height_m, "notes": shape.notes}
+    ranked = S.rank([c for c in cands if c["status"] == "eligible"], scene.size[0])
+    if args.selector == "rule" or shape is None:
+        sel = ({"status": "selected", "source": "rule", "candidate": ranked[0], "reason_codes": [],
+                "jev": {"called": False, "skip_reason": "SELECTOR_RULE" if shape is not None else "NO_SHAPE"}}
+               if ranked else {"status": "no_valid_candidate", "source": None, "candidate": None,
+                               "reason_codes": ["NO_VALID_CANDIDATE"]})
+    else:
+        cfg = J.JevConfig(model=args.jev_model, timeout_s=args.jev_timeout, max_options=args.jev_max_options,
+                          min_confidence=args.jev_min_confidence)
+        transport, kind = ((_mock_transport(args.jev_mock), "mock") if args.jev_mock
+                           else J.transport_from_env(cfg, args.jev_key_file))
+        state = scene_state(scene, model, True).replace("one standing figure", "one seated figure (sit_default)")
+        sel = J.choose(ranked, state, cfg, transport, kind, S.summarize, S.SIT_INSTRUCTIONS, "sit_position",
+                       S.SIT_RANK_VERSION)
+    cand = sel.get("candidate")
+    sel["candidate_id"] = cand["id"] if cand else None
+    sel.update(action="sit", pose_id=policy.pose_id, facing_rule="world_direction")
+    decision = {"schema": DECISION_SCHEMA, "mode": "sit", "input": ident, "input_issues": [vars(i) for i in scene.issues],
+                "check_mode": "mesh" if shape is not None else "geometry_only (렌더 메시 전)",
+                "policy": S.policy_dict(policy), "rank_version": S.SIT_RANK_VERSION, "seats": seats,
+                "candidate_summary": {
+                    "generated": len(cands), "eligible": len(ranked),
+                    "rejection_reason_counts": dict(Counter(r for x in cands for r in x["reasons"]).most_common()),
+                    "rule_ranking": [x["id"] for x in ranked]},
+                "selection": sel}
+    if shape is None and ranked:
+        decision["next_step"] = ("렌더러로 이 후보의 포즈 메시를 내보낸 뒤 --shape/--shape-manifest 로 다시 실행 "
+                                 "(render_input/placement.json + render_stand.py --inspect-only --export-shape)")
+    written = write_outputs(args.out, scene, model, decision, cands)
+    print(f"selection: {sel['status']} source={sel.get('source')} candidate={sel['candidate_id']}")
+    if "jev" in sel:
+        jj = sel["jev"]
+        print(f"jev: transport={jj.get('transport')} called={jj.get('called')} "
+              f"fallback={jj.get('fallback_reason')} skip={jj.get('skip_reason')}")
+    cs = decision["candidate_summary"]
+    print(f"seats: {[ (x['seat_id'], x['height_m']) for x in seats]}")
+    print(f"candidates: generated={cs['generated']} eligible={cs['eligible']} reasons={cs['rejection_reason_counts']}")
+    for k, p in written.items():
+        print(f"wrote {k}: {p}")
+    return 0 if sel["status"] == "selected" else 1
+
+
+def _export_view_options(args, options, scene, ctx, pose, pose_meta, CB, PS) -> list[dict]:
+    """비교 실험용: 선택지마다 options/<순번>_<포즈>_<위치>/ 에 결과와 render_input 을 쓰고 IK 렌더 전 검사를 한다."""
+    import shutil
+    root = args.out / "options"
+    if root.exists():
+        shutil.rmtree(root)
+    rows = []
+    for k, c in enumerate(options, 1):
+        d = root / f"{k:02d}_{c['class']['candidate_id']}_{c['spatial']['id']}"
+        doc = CB.selection_output({"source": "option_export", "candidate": c}, scene, ctx.floor_cand_id, pose,
+                                  pose_meta)
+        req = PS.render_request_doc(c, doc["placement"], doc["placement_frame"]["facing_rule"])
+        chk = PS.write_render_input(d, scene.input_dir, req, c["class"]["pose_source"], args.pose_registry)
+        if chk["status"] == "pass":
+            CB.open_render_request(doc, req, chk)
+        else:
+            doc["render_request"] = {"allowed": False, "reason_code": "RENDER_INPUT_CHECK_FAILED", "check": chk}
+        doc["status"] = "option_export (비교용, 선택 결과 아님)"
+        (d / "placement_selection.json").write_text(json.dumps(doc, ensure_ascii=False, indent=2), encoding="utf-8")
+        rows.append({"rank": k, "combo_id": c["id"], "dir": str(d), "render_input_check": chk["status"],
+                     "score": c["score"]["total"]})
+    return rows
+
+
+def run_combo(args) -> int:
+    """포즈 후보(micut.pose_candidates/0.2) × geometry.v5 → 조합 선택. 출력은 제안 형식 (combo.py 참고)."""
+    import copy
+
+    from micut_ik.contracts import pose_registry
+    from . import combo as CB
+    from . import pose_source as PS
+    from . import sit as S
+    from .shape import load_pose_shape
+
+    if args.out.resolve() == args.input_dir.resolve():
+        print("ERROR --out 은 입력 폴더와 달라야 합니다", file=sys.stderr)
+        return 2
+    args.out.mkdir(parents=True, exist_ok=True)
+    for stale in ("placement_selection.json", "decision.json", "candidates.json"):
+        (args.out / stale).unlink(missing_ok=True)
+    # 이전 실행(stand/sit/combo)의 렌더 입력이 남아 이번 결과와 섞여 렌더되지 않게 지운다
+    removed_render_input = PS.remove_render_input(args.out)
+    if (args.out / "options").is_dir():  # 이전 실험의 선택지별 렌더 입력
+        import shutil
+        shutil.rmtree(args.out / "options")
+        removed_render_input.append(str(args.out / "options"))
+    for f in removed_render_input:
+        print(f"removed stale {f}")
+    try:
+        registry = pose_registry(args.pose_registry)
+        scene = load_scene(args.input_dir, args.image)
+        geo = CB.geometry_summary(scene)
+        validity = CB.apply_depth_validity(scene)
+        model = load_stand_model(args.manifest)
+        pose = CB.load_pose_candidates(args.pose_candidates)
+        lib = CB.load_library(args.preset_library)
+        stand_shape = load_stand_shape(args.stand_shape, model) if args.stand_shape else None
+        sit_shape, sit_info = None, None
+        if args.sit_shape:
+            if not args.sit_shape_manifest:
+                raise ManifestError("--sit-shape 에는 --sit-shape-manifest 가 필요")
+            man = json.loads(args.sit_shape_manifest.read_text(encoding="utf-8"))
+            if man.get("anchor_type") != "pelvis_seat_contact":
+                raise ManifestError(f"sit shape manifest 가 착석 포즈가 아님: {man.get('pose_id')}")
+            sit_shape, sit_info = load_pose_shape(args.sit_shape, man), S.PoseShapeInfo.from_manifest(man)
+    except (InputError, ManifestError, CB.ComboInputError) as e:
+        print(f"ERROR {e}", file=sys.stderr)
+        return 2
+    pose_orig = copy.deepcopy(pose)
+    pose_meta = {"path": str(args.pose_candidates), "sha256": CB.sha256(args.pose_candidates),
+                 "schema_version": pose["schema_version"], "job_id": pose.get("job_id"),
+                 "preset_library_version": pose.get("preset_library_version"), "model": pose.get("model"),
+                 "person": pose.get("person"), "scene": pose.get("scene")}
+    lib_ok = (pose.get("preset_library_version") == lib.get("version") and pose.get("model") == lib.get("model"))
+    ident = input_identity(scene, model)
+    ident.update(pose_candidates=pose_meta,
+                 preset_library={"path": str(args.preset_library), "sha256": CB.sha256(args.preset_library),
+                                 "version": lib.get("version"), "model": lib.get("model"),
+                                 "matches_pose_candidates": lib_ok})
+    decision = {"schema": CB.DECISION_SCHEMA, "mode": "combo", "input": ident,
+                "input_issues": [vars(i) for i in scene.issues], "geometry_v5": geo, "depth_validity": validity,
+                "rank_version": CB.COMBO_RANK_VERSION, "removed_stale_render_input": removed_render_input}
+
+    def finish(out_doc, cands, code):
+        bad = CB.render_guard_violations(out_doc, args.out)
+        if bad:  # 내부 오류: 검증되지 않은 렌더 요청은 쓰지 않는다
+            PS.remove_render_input(args.out)
+            print("ERROR combo 렌더 요청 검사 실패: " + "; ".join(bad), file=sys.stderr)
+            return 3
+        decision["result"] = out_doc
+        (args.out / "placement_selection.json").write_text(json.dumps(out_doc, ensure_ascii=False, indent=2),
+                                                           encoding="utf-8")
+        (args.out / "decision.json").write_text(json.dumps(decision, ensure_ascii=False, indent=2, default=str),
+                                                encoding="utf-8")
+        (args.out / "candidates.json").write_text(json.dumps(cands, ensure_ascii=False, indent=2), encoding="utf-8")
+        assert pose == pose_orig, "포즈 후보 입력이 변경됨"
+        err = out_doc.get("error") or {}
+        print(f"status: {out_doc['status']} " + (f"error={err.get('code')} kind={err.get('kind')}" if err else
+              f"pose={out_doc['pose_candidate']['candidate_id']} action={out_doc['placement']['action']} "
+              f"spatial={out_doc['placement_frame']['spatial_candidate_id']} selection={out_doc['placement']['selection']}"))
+        for k in ("placement_selection.json", "decision.json", "candidates.json"):
+            print(f"wrote {args.out / k}")
+        if (out_doc.get("render_request") or {}).get("allowed"):
+            print(f"wrote {args.out / 'render_input' / 'placement.json'} (IK 렌더 전 검사 통과, 렌더는 실행 안 함)")
+        return code
+
+    decision["pairing"] = pairing = CB.check_pairing(pose, scene, args.job_id)
+    if pairing["status"] == "mismatch":
+        return finish(CB.failure_output("INPUT_MISMATCH", "input_mismatch", "기하와 포즈 후보가 같은 사진·작업이 아님",
+                                        pairing["conflicts"], pose), [], 1)
+    if not pose["candidates"]:
+        return finish(CB.failure_output("NO_POSE_CANDIDATES", "insufficient_info", "포즈 후보 없음",
+                                        pose.get("failure"), pose), [], 1)
+    classes = [CB.classify(c, lib, lib_ok) for c in pose["candidates"]]
+    decision["pose_classification"] = classes
+    ids = [c["candidate_id"] for c in classes]
+    if len(set(ids)) != len(ids):
+        print("ERROR candidate_id 중복", file=sys.stderr)
+        return 2
+    # 포즈 출처: pose_ref 또는 combo 해시가 같은 등록 포즈. 없으면 미지원(다른 포즈로 대체하지 않음)
+    decision["pose_sources"] = sources = PS.resolve_sources(pose, args.pose_candidates, classes, registry,
+                                                            args.pose_registry)
+    PS.apply_sources(classes, sources)
+    supported = [c for c in classes if c["status"] == "supported"]
+    try:
+        ctx = StandContext(scene, model, StandPolicy(), stand_shape) if supported else None
+    except ValueError as e:  # NO_FLOOR
+        decision["per_pose"] = {c["candidate_id"]: {"status": "not_evaluated"} for c in classes}
+        return finish(CB.failure_output("FLOOR_NOT_FOUND", "insufficient_info", "바닥 후보를 하나로 정할 수 없음",
+                                        str(e), pose), [], 1)
+    pools = {}
+    if any(c["action"] == "stand" for c in supported):
+        pools["stand"] = CB.stand_pool(ctx)
+    sit_ctx = None
+    for rng in sorted({tuple(c["seat_height_m"]) for c in supported if c["action"] == "sit"}):
+        if sit_ctx is None:
+            sit_ctx = ctx if stand_shape is None and sit_shape is None else StandContext(scene, model, StandPolicy(),
+                                                                                         sit_shape)
+        pools[("sit", rng)] = CB.sit_pool(sit_ctx, rng, sit_info)
+    decision["spatial_pools"] = {CB._pool_key(k): {kk: v for kk, v in p.items() if kk not in ("candidates", "ranked")}
+                                 for k, p in pools.items()}
+    all_spatial = [c for p in pools.values() for c in p["candidates"]]
+    combos, per_pose = CB.build_combos(pose, classes, pools)
+    decision["combo_ranking"] = [{"id": c["id"], "rank_key": list(CB.combo_rank_key(c))} for c in combos]
+    view = args.positions_per_pose > 1 or args.pose_bounds is not None or args.pose_checks
+    max_options = args.jev_max_options
+    if view:  # 포즈 × 위치 (실험): 기존 1위치 순위는 비교용으로 남긴다
+        from . import pose_view as PV
+        policy = PV.load_policy(args.view_policy)
+        policy["positions_per_pose"] = args.positions_per_pose
+        bounds = PV.load_bounds(args.pose_bounds)
+        ctxs = {k: (ctx if k == "stand" else sit_ctx) for k in pools}
+        before = [c["id"] for c in combos]
+        if args.pose_checks:
+            # 포즈별 지지·장애물·화면 검사 (탐색 렌더 manifest). 기준 포즈 결과는 비교용으로 각 후보 reference 에 남는다
+            combos, per_pose, records = CB.build_pose_check_combos(pose, classes, pools, ctx, scene, model, bounds,
+                                                                   policy)
+            (args.out / "pose_checks.json").write_text(json.dumps(
+                {"schema": "micut.pose_checks/0.1 (experiment, not agreed)", "poses": records},
+                ensure_ascii=False, indent=1), encoding="utf-8")
+            decision["pose_checks"] = {"file": str(args.out / "pose_checks.json"),
+                                       "summaries": {k: v["summary"] for k, v in records.items()},
+                                       "data": {k: v["data"] for k, v in records.items()},
+                                       "key_parts": {k: v["key_parts"] for k, v in records.items()}}
+        else:
+            combos, per_pose = CB.build_view_combos(pose, classes, pools, ctxs, scene, {"stand": model, "sit": model},
+                                                    bounds, policy)
+        max_options = policy["max_options"]
+        decision["view"] = {"schema": PV.SCHEMA, "policy": policy, "rank_version": CB.VIEW_RANK_VERSION,
+                            "pose_bounds_file": str(args.pose_bounds) if args.pose_bounds else None,
+                            "rank_before_single_position": before,
+                            "rank_after_view": [{"id": c["id"], "score": c["score"]} for c in combos],
+                            "options_total": len(combos), "options_sent_limit": max_options,
+                            "options_beyond_limit": [c["id"] for c in combos[max_options:]]}
+    decision["per_pose"] = per_pose
+    if not combos:
+        code, kind = CB.failure_kind(per_pose, classes)
+        return finish(CB.failure_output(code, kind, "배치할 수 있는 포즈·위치 조합 없음", per_pose, pose), all_spatial, 1)
+
+    cfg = J.JevConfig(model=args.jev_model, timeout_s=args.jev_timeout, max_options=max_options,
+                      min_confidence=args.jev_min_confidence)
+    transport, kind = None, "none"
+    if args.selector == "jev":
+        transport, kind = ((_mock_transport(args.jev_mock), "mock") if args.jev_mock
+                           else J.transport_from_env(cfg, args.jev_key_file))
+    if view and args.export_options:
+        decision["options_export"] = _export_view_options(args, combos[:max_options], scene, ctx, pose, pose_meta, CB, PS)
+    sel = CB.select(combos, scene, args.selector, cfg, transport, kind, view=view, pose_checks=args.pose_checks)
+    chosen = sel.pop("candidate")
+    decision["selection"] = {**sel, "combo_id": chosen["id"]}
+    sel["candidate"] = chosen
+    out_doc = CB.selection_output(sel, scene, ctx.floor_cand_id, pose, pose_meta)
+    out_doc["pairing"] = {k: pairing[k] for k in ("status", "limitations")}
+    request = PS.render_request_doc(chosen, out_doc["placement"], out_doc["placement_frame"]["facing_rule"])
+    check = PS.write_render_input(args.out, scene.input_dir, request, chosen["class"]["pose_source"],
+                                  args.pose_registry)
+    decision["render_input"] = {"request": request, **check}
+    if check["status"] != "pass":
+        return finish(CB.failure_output("RENDER_INPUT_CHECK_FAILED", "check_failed",
+                                        "선택한 포즈의 렌더 입력이 IK 렌더 전 검사를 통과하지 못함", check, pose),
+                      all_spatial, 1)
+    CB.open_render_request(out_doc, request, check)
+    return finish(out_doc, all_spatial, 0)
 
 
 def main(argv=None) -> int:
@@ -134,6 +415,52 @@ def main(argv=None) -> int:
     sub.choices["compose"].add_argument("--depth-margin", type=float, default=0.03)
     sub.choices["compose"].add_argument("--front-label", action="append", default=[],
                                         help="깊이와 무관하게 캐릭터 앞에 둘 물체 라벨 (예: table). 연출용")
+    st = sub.add_parser("sit", help="착석(sit_default) 후보 생성·검사·선택")
+    st.add_argument("--input-dir", required=True, type=Path)
+    st.add_argument("--image", type=Path)
+    st.add_argument("--manifest", required=True, type=Path, help="서기 manifest (모델 ID·키 확인용)")
+    st.add_argument("--shape", type=Path, help="렌더러 --export-shape 의 shape.npz (같은 포즈)")
+    st.add_argument("--shape-manifest", type=Path, help="같은 렌더의 model_manifest.json (발 접촉점·몸 캡슐)")
+    st.add_argument("--policy", type=Path, help="SitPolicy JSON")
+    st.add_argument("--seat", type=int, action="append", help="이 좌석 후보 ID 만 (반복 가능)")
+    st.add_argument("--out", required=True, type=Path)
+    st.add_argument("--selector", choices=["rule", "jev"], default="jev")
+    st.add_argument("--jev-model", default="jev-latest")
+    st.add_argument("--jev-timeout", type=float, default=20.0)
+    st.add_argument("--jev-max-options", type=int, default=8)
+    st.add_argument("--jev-min-confidence", type=float, default=None)
+    st.add_argument("--jev-mock", type=Path)
+    st.add_argument("--jev-key-file", type=Path)
+    cb = sub.add_parser("combo", help="포즈 후보(micut.pose_candidates/0.2) × geometry.v5 → 포즈·위치 조합 선택 (제안 형식)")
+    cb.add_argument("--input-dir", required=True, type=Path, help="geometry.v5 결과 폴더")
+    cb.add_argument("--image", type=Path)
+    cb.add_argument("--pose-candidates", required=True, type=Path)
+    cb.add_argument("--preset-library", type=Path, default=Path(__file__).resolve().parents[1] / "human/data/presets_v060.json",
+                    help="micut-pose-combo/0.6 프리셋 라이브러리 JSON (base 정의로 서기·착석 판단)")
+    cb.add_argument("--manifest", required=True, type=Path, help="서기 manifest (stand_default 기준 외형·모델 ID)")
+    cb.add_argument("--stand-shape", type=Path, help="stand_default shape.npz (주면 서기 메시 검사)")
+    cb.add_argument("--sit-shape", type=Path, help="sit_default 렌더 shape.npz (주면 착석 메시 검사)")
+    cb.add_argument("--sit-shape-manifest", type=Path)
+    cb.add_argument("--job-id", help="오케스트레이터가 아는 job_id. 주면 포즈 후보 job_id 와 대조")
+    cb.add_argument("--out", required=True, type=Path)
+    cb.add_argument("--selector", choices=["rule", "jev"], default="jev")
+    cb.add_argument("--jev-model", default="jev-latest")
+    cb.add_argument("--pose-registry", type=Path, default=Path(__file__).resolve().parents[1] / "poses",
+                    help="등록 포즈 폴더 (IK 와 같은 poses/). combo 해시가 같은 등록 포즈만 pose_id 로 사용")
+    cb.add_argument("--positions-per-pose", type=int, default=1,
+                    help="(실험) 포즈마다 서로 다른 위치를 최대 N 곳 선택지로 (2 이상이면 포즈 × 위치 모드)")
+    cb.add_argument("--pose-bounds", type=Path,
+                    help="(실험) tools/probe_pose_bounds.py 출력. 포즈별 외형 상자로 화면 판정. 없으면 포즈별 판정 unknown")
+    cb.add_argument("--view-policy", type=Path, help="(실험) pose_view.DEFAULT_POLICY 덮어쓰기 JSON")
+    cb.add_argument("--pose-checks", action="store_true",
+                    help="(실험) --pose-bounds(0.2, 캡슐·발 포함)로 포즈별 지지·장애물·화면 검사. 데이터 없는 포즈는 unknown")
+    cb.add_argument("--export-options", action="store_true",
+                    help="(실험) 선택지마다 options/<순번>_<포즈>_<위치>/render_input 을 쓰고 IK 렌더 전 검사")
+    cb.add_argument("--jev-timeout", type=float, default=20.0)
+    cb.add_argument("--jev-max-options", type=int, default=8)
+    cb.add_argument("--jev-min-confidence", type=float, default=None)
+    cb.add_argument("--jev-mock", type=Path)
+    cb.add_argument("--jev-key-file", type=Path)
     c = sub.add_parser("compare-render")
     c.add_argument("--decision", required=True, type=Path)
     c.add_argument("--render-report", required=True, type=Path)
@@ -148,6 +475,14 @@ def main(argv=None) -> int:
         print(json.dumps(compare_with_render(cand, load_render_report(args.render_report)), ensure_ascii=False,
                          indent=2))
         return 0
+
+    if args.cmd == "sit":
+        return run_sit(args)
+
+    if args.cmd == "combo":
+        if args.pose_checks and not args.pose_bounds:
+            ap.error("--pose-checks 에는 --pose-bounds 가 필요")
+        return run_combo(args)
 
     if args.cmd == "jev-ping":
         cfg = J.JevConfig(model=args.jev_model, timeout_s=args.jev_timeout)
@@ -194,9 +529,12 @@ def main(argv=None) -> int:
     if args.cmd == "manual":
         cand = manual_candidate(ctx, *args.pick)
         cands = [cand]
-        render_cmp = _apply_render_reports({cand["id"]: cand}, args.render_report)
+        render_cmp = _apply_render_reports({cand["id"]: cand}, args.render_report, scene)
         if cand["status"] == "eligible":
             sel = {"status": "selected", "source": "manual", "reason_codes": []}
+        elif cand["status"] == "unknown":
+            sel = {"status": "unknown", "source": "manual", "reason_codes": cand.get("unknown", []),
+                   "note": "필수 실패는 없지만 화면 판정이 unknown. 렌더 보고서(--render-report)로 확인 전에는 선택하지 않음"}
         elif args.connection_test and not (set(cand["reasons"]) & _NOT_A_FLOOR_POINT):
             sel = {"status": "exported_for_connection_test", "source": "manual", "reason_codes": cand["reasons"],
                    "note": "배치 검사 실패 위치. 렌더 연결 확인용이며 유효 배치로 쓰지 않음"}
@@ -206,7 +544,7 @@ def main(argv=None) -> int:
     else:
         cands = grid_candidates(ctx)
         by_id = {x["id"]: x for x in cands}
-        render_cmp = _apply_render_reports(by_id, args.render_report)
+        render_cmp = _apply_render_reports(by_id, args.render_report, scene)
         ranked = rank([x for x in cands if x["status"] == "eligible"], scene.size[0])
         if args.selector == "rule":
             if ranked:
@@ -228,6 +566,8 @@ def main(argv=None) -> int:
         decision["candidate_summary"] = {
             "generated": len(cands), "eligible": len(ranked),
             "rejection_reason_counts": dict(Counter(r for x in cands for r in x["reasons"]).most_common()),
+            "unknown": len([x for x in cands if x["status"] == "unknown"]),
+            "unknown_reason_counts": dict(Counter(r for x in cands for r in x.get("unknown", [])).most_common()),
             "near_misses_single_reason": sorted(
                 [{"id": x["id"], "reason": x["reasons"][0]} for x in cands if len(x["reasons"]) == 1
                  and x["reasons"][0] != "OUTSIDE_IMAGE"], key=lambda r: (r["reason"], r["id"])),

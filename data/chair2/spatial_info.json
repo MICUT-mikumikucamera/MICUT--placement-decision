@@ -1,0 +1,256 @@
+{
+  "image": {
+    "file": "chair2.jpg",
+    "width": 768,
+    "height": 1024,
+    "original_size": [
+      3000,
+      4000
+    ],
+    "scale": 0.256
+  },
+  "camera": {
+    "fx": 654.222,
+    "fy": 654.222,
+    "cx": 384.0,
+    "cy": 512.0,
+    "focal_35mm": 23.0
+  },
+  "depth": {
+    "kind": "metric",
+    "kind_note": "미터 단위 절대 거리 (상대 깊이 아님). 실측값으로 배율 보정됨",
+    "calibrated": true,
+    "calibration": {
+      "ref": "bench=0.47",
+      "before_m": 0.66,
+      "depth_scale": 0.7121
+    },
+    "meaning": "카메라 정면 방향(z) 거리. 렌즈에서 점까지의 직선거리 아님",
+    "model": "depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf",
+    "unit": "m",
+    "min": 1.368,
+    "max": 5.871,
+    "files": {
+      "depth.npy": "float32 m",
+      "depth_mm.png": "uint16 mm (값 / 1000 = m)"
+    }
+  },
+  "ground_plane": {
+    "normal_cam": [
+      -0.03089,
+      -0.87114,
+      -0.49006
+    ],
+    "d": 1.6891,
+    "camera_height_m": 1.689,
+    "inlier_ratio": 0.802,
+    "equation": "-0.0309x + -0.8711y + -0.4901z + 1.6891 = 0 (카메라 좌표)",
+    "camera_pitch_down_deg": 29.3,
+    "cam_to_world": {
+      "R": [
+        [
+          0.999523,
+          -0.026922,
+          -0.015145
+        ],
+        [
+          -0.03089,
+          -0.871144,
+          -0.490055
+        ],
+        [
+          0.0,
+          -0.490289,
+          0.87156
+        ]
+      ],
+      "t": [
+        0.0,
+        1.689061,
+        0.0
+      ],
+      "formula": "p_world = R @ p_cam + t,  p_cam = R.T @ (p_world - t)"
+    }
+  },
+  "world_frame": "단위 m, 바닥 Y=0, X 오른쪽, Y 위, Z 카메라 앞쪽 (Unity식). 원점 = 카메라 바로 아래 바닥",
+  "mask_png": "masks.png 픽셀값 = objects[].id, 0 = 미분류",
+  "objects": [
+    {
+      "id": 1,
+      "label": "floor",
+      "score": 0.817,
+      "bbox_2d": [
+        0.7,
+        358.0,
+        767.1,
+        1022.6
+      ],
+      "mask_area_px": 348561,
+      "center_3d_cam": [
+        -0.195,
+        0.839,
+        1.939
+      ],
+      "center_3d_world": [
+        -0.248,
+        0.0,
+        1.279
+      ],
+      "top_height_m": 0.032
+    },
+    {
+      "id": 2,
+      "label": "wall",
+      "score": 0.353,
+      "bbox_2d": [
+        9.9,
+        0.6,
+        765.2,
+        510.1
+      ],
+      "mask_area_px": 223159,
+      "center_3d_cam": [
+        -0.134,
+        -2.128,
+        4.486
+      ],
+      "center_3d_world": [
+        -0.144,
+        1.517,
+        4.997
+      ],
+      "top_height_m": 2.595
+    },
+    {
+      "id": 3,
+      "label": "rack",
+      "score": 0.346,
+      "bbox_2d": [
+        150.5,
+        0.4,
+        766.7,
+        727.5
+      ],
+      "mask_area_px": 75519,
+      "center_3d_cam": [
+        0.951,
+        -0.298,
+        3.042
+      ],
+      "center_3d_world": [
+        0.92,
+        0.452,
+        3.07
+      ],
+      "top_height_m": 2.091
+    },
+    {
+      "id": 4,
+      "label": "mirror",
+      "score": 0.348,
+      "bbox_2d": [
+        463.6,
+        0.4,
+        767.4,
+        415.9
+      ],
+      "mask_area_px": 62674,
+      "center_3d_cam": [
+        1.154,
+        -1.801,
+        3.132
+      ],
+      "center_3d_world": [
+        1.153,
+        1.693,
+        3.621
+      ],
+      "top_height_m": 2.22
+    },
+    {
+      "id": 5,
+      "label": "window",
+      "score": 0.395,
+      "bbox_2d": [
+        314.4,
+        0.3,
+        517.5,
+        349.6
+      ],
+      "mask_area_px": 50398,
+      "center_3d_cam": [
+        0.108,
+        -2.296,
+        4.241
+      ],
+      "center_3d_world": [
+        0.104,
+        1.611,
+        4.802
+      ],
+      "top_height_m": 2.444
+    },
+    {
+      "id": 6,
+      "label": "bench",
+      "score": 0.725,
+      "bbox_2d": [
+        154.3,
+        485.9,
+        533.0,
+        728.6
+      ],
+      "mask_area_px": 21461,
+      "center_3d_cam": [
+        -0.326,
+        0.187,
+        2.263
+      ],
+      "center_3d_world": [
+        -0.365,
+        0.429,
+        1.881
+      ],
+      "top_height_m": 0.474
+    }
+  ],
+  "candidates": {
+    "png": "candidates.png 픽셀값: 0 후보 아님, 1 바닥 후보, 2 이상 = seats[].id",
+    "rule": {
+      "flat_deg": 15,
+      "floor_tol_m": 0.05,
+      "seat_height_m": [
+        0.25,
+        0.9
+      ],
+      "seat_min_size_m": 0.2
+    },
+    "floor": {
+      "id": 1,
+      "pixel_area": 352946,
+      "x_range_m": [
+        -1.5,
+        1.03
+      ],
+      "z_range_m": [
+        0.77,
+        3.48
+      ]
+    },
+    "seats": [
+      {
+        "id": 5,
+        "height_m": 0.44,
+        "center_world": [
+          -0.3,
+          0.44,
+          1.934
+        ],
+        "size_x_m": 0.788,
+        "size_z_m": 0.586,
+        "pixel_area": 8751,
+        "on_object": "bench"
+      }
+    ]
+  }
+}
