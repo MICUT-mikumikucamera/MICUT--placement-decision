@@ -1,0 +1,315 @@
+{
+  "schema_version": "micut.pose_candidates/0.2",
+  "job_id": null,
+  "preset_library_version": "0.6.0",
+  "model": "appearance-miku-vrm1",
+  "person": {
+    "person_id": "p0",
+    "mode": "human"
+  },
+  "scene": {
+    "source": "assumed_floor",
+    "tags": [
+      "outdoor"
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "c0",
+      "source": "human",
+      "relation": "same",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "torso": {
+          "T07": 19
+        },
+        "head": {
+          "N01": 9,
+          "N02": 17,
+          "N03": 9
+        },
+        "arms": {
+          "left": {
+            "id": "A03",
+            "params": {
+              "up": 0.012,
+              "side": 0.058,
+              "fwd": -0.053,
+              "elbow": 16
+            }
+          },
+          "right": {
+            "id": "A01",
+            "params": {}
+          }
+        },
+        "wrists": {
+          "left": {
+            "id": "W01",
+            "params": {
+              "faceCamera": 1
+            }
+          }
+        },
+        "fingers": {
+          "left": {
+            "id": "H05",
+            "params": {}
+          },
+          "right": {
+            "id": "H01",
+            "params": {}
+          }
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "c0",
+          "name": "따라하기: 왼손 Victory"
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "mirror": false,
+      "observed": {
+        "left_arm": "copied",
+        "right_arm": "default_low_visibility"
+      },
+      "fidelity": {
+        "left_arm_residual_m": 0.0
+      },
+      "preserve": [
+        {
+          "side": "left",
+          "part": "fingers",
+          "gesture": "peace"
+        }
+      ],
+      "collection_hint": "COL_V",
+      "score": 0.8,
+      "reason": "사람 관측 상체 + 편안한 양발 서기"
+    },
+    {
+      "candidate_id": "c1",
+      "source": "preset",
+      "relation": "same",
+      "combo_ref": "COL_V",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_V",
+          "name": "브이",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "arms": {
+          "right": {
+            "id": "A03",
+            "params": {}
+          }
+        },
+        "wrists": {
+          "right": {
+            "id": "W01",
+            "params": {
+              "faceCamera": 1
+            }
+          }
+        },
+        "fingers": {
+          "right": {
+            "id": "H05",
+            "params": {}
+          }
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [],
+      "collection_hint": "COL_V",
+      "score": 0.6,
+      "reason": "관측한 손동작과 같은 저장 조합"
+    },
+    {
+      "candidate_id": "c2",
+      "source": "preset",
+      "relation": "same",
+      "combo_ref": "COL_GYARU",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_GYARU",
+          "name": "갸루 피스",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "arms": {
+          "right": {
+            "id": "A03",
+            "params": {
+              "up": -0.05,
+              "fwd": 0.06
+            }
+          }
+        },
+        "wrists": {
+          "right": {
+            "id": "W01",
+            "params": {
+              "roll": 90,
+              "faceCamera": 1
+            }
+          }
+        },
+        "fingers": {
+          "right": {
+            "id": "H05",
+            "params": {}
+          }
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [],
+      "collection_hint": "COL_GYARU",
+      "score": 0.6,
+      "reason": "관측한 손동작과 같은 저장 조합"
+    },
+    {
+      "candidate_id": "c3",
+      "source": "preset",
+      "relation": "pair",
+      "combo_ref": "COL_HALF",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_HALF",
+          "name": "반하트",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "arms": {
+          "right": {
+            "id": "A03",
+            "params": {}
+          }
+        },
+        "wrists": {
+          "right": {
+            "id": "W01",
+            "params": {
+              "faceCamera": 1
+            }
+          }
+        },
+        "fingers": {
+          "right": {
+            "id": "H09",
+            "params": {}
+          }
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [],
+      "collection_hint": "COL_HALF",
+      "score": 0.55,
+      "reason": "관측한 손동작과 짝이 되는 다른 포즈"
+    },
+    {
+      "candidate_id": "c4",
+      "source": "preset",
+      "relation": null,
+      "combo_ref": "COL_HEART",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_HEART",
+          "name": "완전 하트",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "coop": {
+          "id": "C01",
+          "params": {}
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [
+        {
+          "side": "both",
+          "part": "coop",
+          "gesture": "완전 하트"
+        }
+      ],
+      "collection_hint": "COL_HEART",
+      "score": 0.4,
+      "reason": "저장 조합(기본 목록)"
+    }
+  ],
+  "failure": null
+}

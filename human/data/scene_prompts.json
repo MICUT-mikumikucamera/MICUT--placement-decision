@@ -1,0 +1,47 @@
+{
+  "_note": "사진 내용 태그(CLIP 제로샷)용 문장 표. scene_tags.py가 읽음. 그룹마다 라벨들 중 하나를 고름(그룹 안에서 확률 합 1). 라벨의 문장들은 평균 내서 씀. emit에 없는 라벨(none, lake 등)은 '그것이 아님'을 받아 주는 칸(없으면 비슷한 것이 emit 라벨로 몰림: 호수·연못이 sea로 나왔음). 고른 라벨이 emit에 있고 확률이 min_prob 이상이면 태그로 냄. 태그 이름은 data/song_poses.json의 tag_vocabulary와 맞출 것. min_prob는 임시값(조절용 사진으로 맞춤)",
+  "model": {"name": "ViT-B-32", "pretrained": "laion2b_s34b_b79k"},
+  "groups": {
+    "place": {
+      "labels": {
+        "indoor": ["a photo taken indoors", "a photo inside a room", "a photo inside a cafe or restaurant", "a photo inside a building"],
+        "outdoor": ["a photo taken outdoors", "a photo taken outside in nature", "a photo taken on a street outside", "a photo taken outside under the open sky"]
+      },
+      "emit": ["indoor", "outdoor"],
+      "min_prob": 0.7
+    },
+    "time": {
+      "labels": {
+        "day": ["a photo taken during the day", "a photo in daylight"],
+        "night": ["a photo taken at night", "a photo taken in the dark at night with artificial lights"]
+      },
+      "emit": ["night"],
+      "min_prob": 0.7
+    },
+    "water": {
+      "labels": {
+        "sea": ["a photo of the sea", "a photo at the beach with the ocean", "a photo with the ocean in the background"],
+        "lake": ["a photo of a lake", "a photo of a river", "a photo of a pond or a fountain"],
+        "none": ["a photo without any sea or ocean", "a photo of a city", "a photo of a room", "a photo of a field or mountain"]
+      },
+      "emit": ["sea"],
+      "min_prob": 0.8
+    },
+    "sky": {
+      "labels": {
+        "sky": ["a photo with a large open sky", "a photo where the sky takes up much of the picture"],
+        "none": ["a photo where the sky is not visible", "a photo taken indoors with a ceiling"]
+      },
+      "emit": ["sky"],
+      "min_prob": 0.7
+    },
+    "stage": {
+      "labels": {
+        "stage": ["a photo of a concert stage", "a photo of a stage with stage lights"],
+        "none": ["a photo of an ordinary place", "a photo of a street", "a photo of a room", "a photo of nature"]
+      },
+      "emit": ["stage"],
+      "min_prob": 0.7
+    }
+  }
+}

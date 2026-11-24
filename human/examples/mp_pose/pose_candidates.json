@@ -1,0 +1,338 @@
+{
+  "schema_version": "micut.pose_candidates/0.2",
+  "job_id": null,
+  "preset_library_version": "0.6.0",
+  "model": "appearance-miku-vrm1",
+  "person": {
+    "person_id": "p0",
+    "mode": "human"
+  },
+  "scene": {
+    "source": "assumed_floor",
+    "tags": [
+      "outdoor",
+      "sea",
+      "sky"
+    ]
+  },
+  "candidates": [
+    {
+      "candidate_id": "c0",
+      "source": "human",
+      "relation": "same",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "arms": {
+          "left": {
+            "id": "A11",
+            "params": {
+              "up": 0.091,
+              "side": -0.056,
+              "fwd": -0.15,
+              "reach": 0.03
+            }
+          },
+          "right": {
+            "id": "A11",
+            "params": {
+              "up": 0.032,
+              "side": -0.06,
+              "fwd": 0.133,
+              "reach": -0.02,
+              "elbow": -30
+            }
+          }
+        },
+        "fingers": {
+          "left": {
+            "id": "H02",
+            "params": {}
+          },
+          "right": {
+            "id": "H01",
+            "params": {}
+          }
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E00"
+        },
+        "meta": {
+          "id": "c0",
+          "name": "따라하기: 왼손 Open_Palm"
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "mirror": false,
+      "observed": {
+        "left_arm": "copied",
+        "right_arm": "copied"
+      },
+      "fidelity": {
+        "left_arm_residual_m": 0.015,
+        "right_arm_residual_m": 0.0
+      },
+      "preserve": [],
+      "collection_hint": "COL_WAVE",
+      "score": 0.89,
+      "reason": "사람 관측 상체 + 편안한 양발 서기"
+    },
+    {
+      "candidate_id": "c1",
+      "source": "song",
+      "relation": null,
+      "combo_ref": "MV08",
+      "combo": {
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "legs": {
+          "left": {
+            "id": "L01",
+            "params": {
+              "footX": -0.012
+            }
+          },
+          "right": {
+            "id": "L01",
+            "params": {
+              "footX": -0.012
+            }
+          }
+        },
+        "arms": {
+          "left": {
+            "id": "A01",
+            "params": {
+              "reach": 0.05,
+              "side": 0.01
+            }
+          },
+          "right": {
+            "id": "A09",
+            "params": {
+              "up": 0.08,
+              "side": -0.03,
+              "reach": 0.25
+            }
+          }
+        },
+        "wrists": {
+          "left": {
+            "id": "W05",
+            "params": {}
+          },
+          "right": {
+            "id": "W01",
+            "params": {}
+          }
+        },
+        "fingers": {
+          "left": {
+            "id": "H02",
+            "params": {
+              "open": 0.6
+            }
+          },
+          "right": {
+            "id": "H02",
+            "params": {}
+          }
+        },
+        "head": {
+          "N03": 25
+        },
+        "gaze": {
+          "target": "forward"
+        },
+        "expression": {
+          "id": "E09"
+        },
+        "meta": {
+          "id": "MV08",
+          "name": "심해 소녀",
+          "status": "시각 검수 완료",
+          "notes": "위를 보는 얼굴: N03 위 25° + 눈 lookUp(E09).",
+          "remaining": "위로 뻗은 팔은 최대 도달로 10.9cm 당김(=완전히 편 팔). 얼굴 위 25° + 눈 lookUp."
+        },
+        "schema": "micut-pose-combo/0.6"
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [],
+      "collection_hint": null,
+      "score": 0.7,
+      "reason": "장면 태그 ['sea', 'sky'] ↔ 노래 '심해 소녀'"
+    },
+    {
+      "candidate_id": "c2",
+      "source": "preset",
+      "relation": "same",
+      "combo_ref": "COL_WAVE",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_WAVE",
+          "name": "손 인사",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "arms": {
+          "right": {
+            "id": "A03",
+            "params": {
+              "up": 0.03,
+              "side": 0.04
+            }
+          }
+        },
+        "wrists": {
+          "right": {
+            "id": "W01",
+            "params": {
+              "faceCamera": 1
+            }
+          }
+        },
+        "fingers": {
+          "right": {
+            "id": "H03",
+            "params": {}
+          }
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [],
+      "collection_hint": "COL_WAVE",
+      "score": 0.6,
+      "reason": "관측한 손동작과 같은 저장 조합"
+    },
+    {
+      "candidate_id": "c3",
+      "source": "preset",
+      "relation": "pair",
+      "combo_ref": "COL_V",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_V",
+          "name": "브이",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "arms": {
+          "right": {
+            "id": "A03",
+            "params": {}
+          }
+        },
+        "wrists": {
+          "right": {
+            "id": "W01",
+            "params": {
+              "faceCamera": 1
+            }
+          }
+        },
+        "fingers": {
+          "right": {
+            "id": "H05",
+            "params": {}
+          }
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [],
+      "collection_hint": "COL_V",
+      "score": 0.55,
+      "reason": "관측한 손동작과 짝이 되는 다른 포즈"
+    },
+    {
+      "candidate_id": "c4",
+      "source": "preset",
+      "relation": null,
+      "combo_ref": "COL_HEART",
+      "combo": {
+        "schema": "micut-pose-combo/0.6",
+        "base": {
+          "id": "B01",
+          "params": {}
+        },
+        "gaze": {
+          "target": "camera"
+        },
+        "expression": {
+          "id": "E01"
+        },
+        "meta": {
+          "id": "COL_HEART",
+          "name": "완전 하트",
+          "status": "시각 검토용",
+          "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+        },
+        "coop": {
+          "id": "C01",
+          "params": {}
+        }
+      },
+      "requires": {
+        "environment": [
+          "floor"
+        ]
+      },
+      "preserve": [
+        {
+          "side": "both",
+          "part": "coop",
+          "gesture": "완전 하트"
+        }
+      ],
+      "collection_hint": "COL_HEART",
+      "score": 0.4,
+      "reason": "저장 조합(기본 목록)"
+    }
+  ],
+  "failure": null
+}

@@ -1,0 +1,7552 @@
+{
+ "version": "0.6.0",
+ "model": "appearance-miku-vrm1",
+ "convention": {
+  "world": "meter, +X = character LEFT, +Y up, +Z forward (character faces +Z). floor y=0",
+  "side": "left/right are always the character's",
+  "humanoid": "normalized / parent-local / rest-relative / xyzw",
+  "garment": "raw / parent-local / absolute / xyzw",
+  "applyOrder": [
+   "reset rig to rest",
+   "base: pelvis position/rotation (B + T01..T05)",
+   "legs: foot targets + 2-bone IK (or base leg structure)",
+   "pelvis drop / air lift / floor alignment",
+   "spine+chest (base lean + T06..T08), absolute from rest",
+   "head (N01..N03 + gaze target), absolute in chest frame",
+   "arms: anchor target in chest/head/hips frame + offsets + reach + elbow -> 2-bone IK",
+   "coop set relation solve (adjusts hand targets, re-IK)",
+   "wrists: palm frame + flex/dev/pron",
+   "fingers",
+   "expression",
+   "skirt + hair correction",
+   "body yaw (root)",
+   "checks"
+  ],
+  "priority": "같은 관절: 협동 세트 관계 > 개별 팔 오프셋 > 팔 기본 목표. 손목은 W가, 손가락은 H가 단독 소유. hips=B+T01..T05, spine/chest=B lean+T06..T08, head=N+gaze",
+  "noAccumulation": "모든 값은 매번 rest 자세에서 다시 계산(누적 회전 없음)"
+ },
+ "bases": {
+  "B01": {
+   "name": "편안한 양발 서기",
+   "family": "stand",
+   "support": [
+    "feet"
+   ],
+   "environment": [
+    "floor"
+   ],
+   "pelvisRange": [
+    -0.06,
+    0.0
+   ],
+   "controls": [
+    {
+     "key": "footGap",
+     "label": "발 간격",
+     "unit": "m",
+     "min": 0.0,
+     "max": 0.12,
+     "default": 0.0,
+     "levels": {
+      "weak": 0.03,
+      "mid": 0.06,
+      "strong": 0.12
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "kneeBend",
+     "label": "무릎 굽힘",
+     "unit": "m",
+     "min": 0.0,
+     "max": 0.08,
+     "default": 0.0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": "골반을 내리고 발은 바닥에 고정. 값 = 골반 하강량"
+    }
+   ],
+   "wallOption": true,
+   "id": "B01"
+  },
+  "B02": {
+   "name": "한쪽 다리에 체중 싣기",
+   "family": "stand",
+   "support": [
+    "feet"
+   ],
+   "environment": [
+    "floor"
+   ],
+   "pelvisRange": [
+    -0.05,
+    0.0
+   ],
+   "controls": [
+    {
+     "key": "supportSide",
+     "label": "지지하는 쪽",
+     "unit": "side",
+     "min": -1,
+     "max": 1,
+     "default": 1,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": true,
+     "dirs": [
+      "왼쪽",
+      "오른쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "shift",
+     "label": "체중 이동 정도",
+     "unit": "m",
+     "min": 0.0,
+     "max": 0.06,
+     "default": 0.035,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.035,
+      "strong": 0.06
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "wallOption": true,
+   "id": "B02"
+  },
+  "B03": {
+   "name": "한 발 앞으로 서기",
+   "family": "stand",
+   "support": [
+    "feet"
+   ],
+   "environment": [
+    "floor"
+   ],
+   "pelvisRange": [
+    -0.05,
+    0.0
+   ],
+   "controls": [
+    {
+     "key": "frontSide",
+     "label": "앞발 선택",
+     "unit": "side",
+     "min": -1,
+     "max": 1,
+     "default": -1,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": true,
+     "dirs": [
+      "왼쪽",
+      "오른쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "stride",
+     "label": "보폭",
+     "unit": "m",
+     "min": 0.0,
+     "max": 0.28,
+     "default": 0.12,
+     "levels": {
+      "weak": 0.08,
+      "mid": 0.16,
+      "strong": 0.28
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "B03"
+  },
+  "B04": {
+   "name": "한 발로 지지하기",
+   "family": "stand",
+   "support": [
+    "oneFoot"
+   ],
+   "environment": [
+    "floor"
+   ],
+   "pelvisRange": [
+    -0.05,
+    0.0
+   ],
+   "controls": [
+    {
+     "key": "supportSide",
+     "label": "지지 다리 선택",
+     "unit": "side",
+     "min": -1,
+     "max": 1,
+     "default": 1,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": true,
+     "dirs": [
+      "왼쪽",
+      "오른쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "balance",
+     "label": "균형 보정",
+     "unit": "m",
+     "min": 0.0,
+     "max": 0.08,
+     "default": 0.05,
+     "levels": {
+      "weak": 0.03,
+      "mid": 0.05,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": "골반을 지지 발 위로 이동 + 몸통 반대 기울임"
+    }
+   ],
+   "id": "B04"
+  },
+  "B05": {
+   "name": "의자에 편하게 앉기",
+   "family": "chair",
+   "support": [
+    "seat",
+    "feet"
+   ],
+   "environment": [
+    "floor",
+    "seat"
+   ],
+   "pelvisRange": [
+    0,
+    0
+   ],
+   "controls": [
+    {
+     "key": "seatHeight",
+     "label": "좌석 높이",
+     "unit": "m",
+     "min": 0.38,
+     "max": 0.52,
+     "default": 0.4525,
+     "levels": {
+      "weak": 0.42,
+      "mid": 0.4525,
+      "strong": 0.5
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "lean",
+     "label": "몸통 숙임",
+     "unit": "deg",
+     "min": -8.0,
+     "max": 20.0,
+     "default": 4.0,
+     "levels": {
+      "weak": 4,
+      "mid": 10,
+      "strong": 20
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "B05"
+  },
+  "B06": {
+   "name": "좌석 끝에 걸터앉기",
+   "family": "chair",
+   "support": [
+    "seat",
+    "feet"
+   ],
+   "environment": [
+    "floor",
+    "seat"
+   ],
+   "pelvisRange": [
+    0,
+    0
+   ],
+   "controls": [
+    {
+     "key": "seatDepth",
+     "label": "좌석 깊이 (앞끝에서 골반까지)",
+     "unit": "m",
+     "min": 0.06,
+     "max": 0.2,
+     "default": 0.1,
+     "levels": {
+      "weak": 0.06,
+      "mid": 0.1,
+      "strong": 0.2
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "lean",
+     "label": "몸통 숙임",
+     "unit": "deg",
+     "min": -8.0,
+     "max": 20.0,
+     "default": 6.0,
+     "levels": {
+      "weak": 4,
+      "mid": 10,
+      "strong": 20
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "B06"
+  },
+  "B07": {
+   "name": "높은 좌석에 앉기",
+   "family": "chair",
+   "support": [
+    "seat"
+   ],
+   "environment": [
+    "seat"
+   ],
+   "pelvisRange": [
+    0,
+    0
+   ],
+   "controls": [
+    {
+     "key": "seatHeight",
+     "label": "좌석 높이",
+     "unit": "m",
+     "min": 0.62,
+     "max": 0.82,
+     "default": 0.72,
+     "levels": {
+      "weak": 0.66,
+      "mid": 0.72,
+      "strong": 0.8
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "dangle",
+     "label": "다리 늘어짐",
+     "unit": "ratio",
+     "min": 0.0,
+     "max": 1.0,
+     "default": 0.6,
+     "levels": {
+      "weak": 0.3,
+      "mid": 0.6,
+      "strong": 1.0
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": "0=무릎 앞으로 굽혀 발 들기, 1=수직으로 늘어뜨림"
+    }
+   ],
+   "id": "B07"
+  },
+  "B08": {
+   "name": "깊게 쪼그리기",
+   "family": "squat",
+   "support": [
+    "feet"
+   ],
+   "environment": [
+    "floor"
+   ],
+   "pelvisRange": [
+    0,
+    0
+   ],
+   "controls": [
+    {
+     "key": "pelvisHeight",
+     "label": "골반 높이",
+     "unit": "m",
+     "min": -0.06,
+     "max": 0.08,
+     "default": 0.0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "footGap",
+     "label": "발 간격",
+     "unit": "m",
+     "min": 0.0,
+     "max": 0.1,
+     "default": 0.0,
+     "levels": {
+      "weak": 0.03,
+      "mid": 0.06,
+      "strong": 0.1
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "kneeSpread",
+     "label": "무릎 벌림",
+     "unit": "m",
+     "min": 0.0,
+     "max": 0.12,
+     "default": 0.0,
+     "levels": {
+      "weak": 0.04,
+      "mid": 0.08,
+      "strong": 0.12
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "B08"
+  },
+  "B09": {
+   "name": "무릎 꿇고 상체 세우기",
+   "family": "floor",
+   "support": [
+    "knees",
+    "shins"
+   ],
+   "environment": [
+    "floor"
+   ],
+   "pelvisRange": [
+    0,
+    0
+   ],
+   "controls": [
+    {
+     "key": "kneeGap",
+     "label": "무릎 간격",
+     "unit": "deg",
+     "min": 0.0,
+     "max": 14.0,
+     "default": 0.0,
+     "levels": {
+      "weak": 4,
+      "mid": 8,
+      "strong": 14
+     },
+     "kind": "rotation",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "lean",
+     "label": "몸통 기울임",
+     "unit": "deg",
+     "min": -10.0,
+     "max": 20.0,
+     "default": 0.0,
+     "levels": {
+      "weak": 5,
+      "mid": 10,
+      "strong": 20
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "B09"
+  },
+  "B10": {
+   "name": "발뒤꿈치 위에 앉기",
+   "family": "floor",
+   "support": [
+    "knees",
+    "shins",
+    "heels"
+   ],
+   "environment": [
+    "floor"
+   ],
+   "pelvisRange": [
+    0,
+    0
+   ],
+   "controls": [
+    {
+     "key": "pelvisHeight",
+     "label": "골반 높이",
+     "unit": "deg",
+     "min": 0.0,
+     "max": 30.0,
+     "default": 0.0,
+     "levels": {
+      "weak": 8,
+      "mid": 16,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": false,
+     "dirs": null,
+     "note": "무릎 굽힘을 줄여 골반을 올림(각도). 지지면 정렬은 자동"
+    },
+    {
+     "key": "lean",
+     "label": "몸통 숙임",
+     "unit": "deg",
+     "min": -10.0,
+     "max": 25.0,
+     "default": 0.0,
+     "levels": {
+      "weak": 6,
+      "mid": 12,
+      "strong": 25
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "B10"
+  },
+  "B11": {
+   "name": "바닥에 다리 앞으로 뻗고 앉기",
+   "family": "floor",
+   "support": [
+    "pelvis",
+    "heels"
+   ],
+   "environment": [
+    "floor"
+   ],
+   "pelvisRange": [
+    0,
+    0
+   ],
+   "controls": [
+    {
+     "key": "spread",
+     "label": "다리 벌림",
+     "unit": "deg",
+     "min": 0.0,
+     "max": 20.0,
+     "default": 0.0,
+     "levels": {
+      "weak": 5,
+      "mid": 10,
+      "strong": 20
+     },
+     "kind": "rotation",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "kneeBend",
+     "label": "무릎 굽힘",
+     "unit": "deg",
+     "min": 0.0,
+     "max": 70.0,
+     "default": 3.0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 70
+     },
+     "kind": "rotation",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "B11"
+  },
+  "B12": {
+   "name": "바닥에 다리를 옆으로 접고 앉기",
+   "family": "floor",
+   "support": [
+    "pelvis",
+    "shins"
+   ],
+   "environment": [
+    "floor"
+   ],
+   "pelvisRange": [
+    0,
+    0
+   ],
+   "controls": [
+    {
+     "key": "foldSide",
+     "label": "접는 쪽 (다리가 놓이는 쪽)",
+     "unit": "side",
+     "min": -1,
+     "max": 1,
+     "default": -1,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": true,
+     "dirs": [
+      "왼쪽",
+      "오른쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "balance",
+     "label": "몸통 균형",
+     "unit": "deg",
+     "min": -12.0,
+     "max": 12.0,
+     "default": 0.0,
+     "levels": {
+      "weak": 4,
+      "mid": 8,
+      "strong": 12
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "왼쪽",
+      "오른쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "B12"
+  },
+  "B13": {
+   "name": "점프·공중 자세",
+   "family": "air",
+   "support": [],
+   "environment": [],
+   "pelvisRange": [
+    0,
+    0
+   ],
+   "controls": [
+    {
+     "key": "kneeBend",
+     "label": "양무릎 굽힘",
+     "unit": "ratio",
+     "min": 0.0,
+     "max": 1.0,
+     "default": 0.6,
+     "levels": {
+      "weak": 0.3,
+      "mid": 0.6,
+      "strong": 1.0
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "footBack",
+     "label": "발 위치 (뒤로)",
+     "unit": "m",
+     "min": -0.1,
+     "max": 0.2,
+     "default": 0.08,
+     "levels": {
+      "weak": 0.04,
+      "mid": 0.08,
+      "strong": 0.2
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "뒤",
+      "앞"
+     ],
+     "note": ""
+    },
+    {
+     "key": "lean",
+     "label": "몸통 기울임",
+     "unit": "deg",
+     "min": -15.0,
+     "max": 20.0,
+     "default": 0.0,
+     "levels": {
+      "weak": 5,
+      "mid": 10,
+      "strong": 20
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "airHeight",
+     "label": "공중 높이",
+     "unit": "m",
+     "min": 0.05,
+     "max": 0.45,
+     "default": 0.18,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.18,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "skirtFollow",
+     "label": "치마가 허벅지를 따라가는 정도",
+     "unit": "ratio",
+     "min": 0,
+     "max": 1,
+     "default": 1,
+     "levels": {
+      "weak": 0,
+      "mid": 0.5,
+      "strong": 1
+     },
+     "kind": "position",
+     "signed": false,
+     "note": "0은 자연스럽게 내려오는 치마, 1은 허벅지를 따라 들어 올리는 보정"
+    }
+   ],
+   "id": "B13"
+  }
+ },
+ "torso": {
+  "T01": {
+   "name": "골반 좌우 이동",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "m",
+    "min": -0.06,
+    "max": 0.06,
+    "default": 0,
+    "levels": {
+     "weak": 0.02,
+     "mid": 0.04,
+     "strong": 0.06
+    },
+    "kind": "position",
+    "signed": true,
+    "dirs": [
+     "왼쪽",
+     "오른쪽"
+    ],
+    "note": ""
+   },
+   "applies": "hips position x",
+   "corrects": "양 다리 IK·발 접지 유지",
+   "id": "T01"
+  },
+  "T02": {
+   "name": "골반 앞뒤 이동",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "m",
+    "min": -0.12,
+    "max": 0.06,
+    "default": 0,
+    "levels": {
+     "weak": 0.03,
+     "mid": 0.07,
+     "strong": 0.12
+    },
+    "kind": "position",
+    "signed": true,
+    "dirs": [
+     "앞",
+     "뒤"
+    ],
+    "note": "뒤 방향 최대 12cm, 앞 6cm"
+   },
+   "applies": "hips position z",
+   "corrects": "양 다리 IK·발 접지 유지",
+   "id": "T02"
+  },
+  "T03": {
+   "name": "골반 높이 조절",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "m",
+    "min": -0.08,
+    "max": 0.02,
+    "default": 0,
+    "levels": {
+     "weak": 0.02,
+     "mid": 0.04,
+     "strong": 0.08
+    },
+    "kind": "position",
+    "signed": true,
+    "dirs": [
+     "위",
+     "아래"
+    ],
+    "note": "기본 자세별 허용 범위(pelvisRange)로 다시 제한"
+   },
+   "applies": "hips position y",
+   "corrects": "발 접지; 앉기/바닥 자세는 지지면에 고정",
+   "id": "T03"
+  },
+  "T04": {
+   "name": "골반 좌우 기울임",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "deg",
+    "min": -12,
+    "max": 12,
+    "default": 0,
+    "levels": {
+     "weak": 4,
+     "mid": 8,
+     "strong": 12
+    },
+    "kind": "rotation",
+    "signed": true,
+    "dirs": [
+     "왼쪽",
+     "오른쪽"
+    ],
+    "note": "+ = 캐릭터 왼쪽 골반이 내려감"
+   },
+   "applies": "hips rotation z",
+   "corrects": "다리 IK; 상체는 반대 보정 50%",
+   "id": "T04"
+  },
+  "T05": {
+   "name": "골반 앞뒤 기울임",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "deg",
+    "min": -15,
+    "max": 25,
+    "default": 0,
+    "levels": {
+     "weak": 8,
+     "mid": 15,
+     "strong": 25
+    },
+    "kind": "rotation",
+    "signed": true,
+    "dirs": [
+     "앞",
+     "뒤"
+    ],
+    "note": "앞 = 골반 앞쪽 기울임(엉덩이 뒤로)"
+   },
+   "applies": "hips rotation x",
+   "corrects": "다리 IK",
+   "id": "T05"
+  },
+  "T06": {
+   "name": "몸통 숙임·젖힘",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "deg",
+    "min": -20,
+    "max": 50,
+    "default": 0,
+    "levels": {
+     "weak": 12,
+     "mid": 25,
+     "strong": 50
+    },
+    "kind": "rotation",
+    "signed": true,
+    "dirs": [
+     "앞",
+     "뒤"
+    ],
+    "note": "spine 45% + chest 55% 분배"
+   },
+   "applies": "spine/chest rotation x",
+   "corrects": "몸 기준 손 목표 함께 이동",
+   "id": "T06"
+  },
+  "T07": {
+   "name": "몸통 옆 기울임",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "deg",
+    "min": -20,
+    "max": 20,
+    "default": 0,
+    "levels": {
+     "weak": 6,
+     "mid": 12,
+     "strong": 20
+    },
+    "kind": "rotation",
+    "signed": true,
+    "dirs": [
+     "왼쪽",
+     "오른쪽"
+    ],
+    "note": ""
+   },
+   "applies": "spine/chest rotation z",
+   "corrects": "몸 기준 손 목표 함께 이동",
+   "id": "T07"
+  },
+  "T08": {
+   "name": "몸통 비틀기",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "deg",
+    "min": -35,
+    "max": 35,
+    "default": 0,
+    "levels": {
+     "weak": 10,
+     "mid": 20,
+     "strong": 35
+    },
+    "kind": "rotation",
+    "signed": true,
+    "dirs": [
+     "왼쪽",
+     "오른쪽"
+    ],
+    "note": "+ = 가슴이 캐릭터 왼쪽으로 회전"
+   },
+   "applies": "spine/chest rotation y",
+   "corrects": "몸 기준 손 목표 함께 이동",
+   "id": "T08"
+  },
+  "T09": {
+   "name": "고관절에서 상체 접기",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "deg",
+    "min": 0,
+    "max": 50,
+    "default": 0,
+    "levels": {
+     "weak": 10,
+     "mid": 24,
+     "strong": 40
+    },
+    "kind": "rotation",
+    "signed": false,
+    "dirs": null,
+    "note": "서기 자세에서 양쪽 고관절 사이를 축으로 앞으로 숙임"
+   },
+   "applies": "standing hip hinge",
+   "corrects": "양발 접지와 치마 기울기 보정",
+   "id": "T09"
+  }
+ },
+ "legs": {
+  "BASE": {
+   "name": "기본 자세의 다리 구조",
+   "bases": [
+    "B05",
+    "B06",
+    "B07",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "B13"
+   ],
+   "controls": [],
+   "note": "엔진 값. 쪼그리기·무릎 꿇기·바닥 앉기·공중은 기본 자세가 다리 구조를 결정",
+   "id": "BASE"
+  },
+  "L01": {
+   "name": "바닥 지지",
+   "bases": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B08"
+   ],
+   "lift": false,
+   "controls": [
+    {
+     "key": "footX",
+     "label": "발 위치 (옆)",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.06,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.06
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "footZ",
+     "label": "발 위치 (앞뒤)",
+     "unit": "m",
+     "min": -0.08,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.03,
+      "mid": 0.05,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "knee",
+     "label": "무릎 굽힘",
+     "unit": "m",
+     "min": 0.0,
+     "max": 0.03,
+     "default": 0,
+     "levels": {
+      "weak": 0.01,
+      "mid": 0.02,
+      "strong": 0.03
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": "그 쪽 고관절을 내려 무릎을 굽힘(골반 좌우 기울임 자동 보정). 값=고관절 하강량"
+    },
+    {
+     "key": "toe",
+     "label": "발끝 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 0,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "L01"
+  },
+  "L02": {
+   "name": "앞으로 발 짚기",
+   "bases": [
+    "B01",
+    "B02",
+    "B03"
+   ],
+   "lift": false,
+   "controls": [
+    {
+     "key": "dist",
+     "label": "거리",
+     "unit": "m",
+     "min": 0.04,
+     "max": 0.3,
+     "default": 0.14,
+     "levels": {
+      "weak": 0.08,
+      "mid": 0.16,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "spread",
+     "label": "좌우 벌림",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.1,
+     "default": 0.02,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.05,
+      "strong": 0.1
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "toe",
+     "label": "발끝 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 0,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "L02"
+  },
+  "L03": {
+   "name": "옆으로 발 짚기",
+   "bases": [
+    "B01",
+    "B02",
+    "B03"
+   ],
+   "lift": false,
+   "controls": [
+    {
+     "key": "dist",
+     "label": "거리",
+     "unit": "m",
+     "min": 0.03,
+     "max": 0.22,
+     "default": 0.1,
+     "levels": {
+      "weak": 0.06,
+      "mid": 0.12,
+      "strong": 0.22
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "toe",
+     "label": "발끝 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 0,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "L03"
+  },
+  "L04": {
+   "name": "무릎 앞으로 들기",
+   "bases": [
+    "B04",
+    "B13"
+   ],
+   "lift": true,
+   "controls": [
+    {
+     "key": "height",
+     "label": "높이",
+     "unit": "m",
+     "min": 0.1,
+     "max": 0.4,
+     "default": 0.26,
+     "levels": {
+      "weak": 0.15,
+      "mid": 0.26,
+      "strong": 0.4
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "knee",
+     "label": "무릎 굽힘",
+     "unit": "ratio",
+     "min": 0.3,
+     "max": 1.0,
+     "default": 0.8,
+     "levels": {
+      "weak": 0.5,
+      "mid": 0.8,
+      "strong": 1.0
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "toe",
+     "label": "발끝 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 0,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "L04"
+  },
+  "L05": {
+   "name": "다리 옆으로 들기",
+   "bases": [
+    "B04",
+    "B13"
+   ],
+   "lift": true,
+   "controls": [
+    {
+     "key": "height",
+     "label": "높이",
+     "unit": "m",
+     "min": 0.04,
+     "max": 0.3,
+     "default": 0.12,
+     "levels": {
+      "weak": 0.06,
+      "mid": 0.14,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "knee",
+     "label": "무릎 굽힘",
+     "unit": "ratio",
+     "min": 0.0,
+     "max": 0.8,
+     "default": 0.1,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.3,
+      "strong": 0.8
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "toe",
+     "label": "발끝 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 0,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "L05"
+  },
+  "L06": {
+   "name": "다리 뒤로 접기",
+   "bases": [
+    "B04",
+    "B13"
+   ],
+   "lift": true,
+   "controls": [
+    {
+     "key": "thigh",
+     "label": "허벅지 방향 (뒤로)",
+     "unit": "m",
+     "min": -0.05,
+     "max": 0.15,
+     "default": 0.02,
+     "levels": {
+      "weak": 0.03,
+      "mid": 0.07,
+      "strong": 0.15
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "뒤",
+      "앞"
+     ],
+     "note": ""
+    },
+    {
+     "key": "knee",
+     "label": "무릎 굽힘",
+     "unit": "ratio",
+     "min": 0.3,
+     "max": 1.0,
+     "default": 0.8,
+     "levels": {
+      "weak": 0.5,
+      "mid": 0.8,
+      "strong": 1.0
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "toe",
+     "label": "발끝 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 0,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "heelLift",
+     "label": "발을 골반 쪽으로 올리기",
+     "unit": "m",
+     "min": 0,
+     "max": 0.38,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.32
+     },
+     "kind": "position",
+     "signed": false,
+     "note": "뒤로 접은 다리의 발 목표를 추가로 높임"
+    },
+    {
+     "key": "anklePitch",
+     "label": "발목 펴기·굽히기",
+     "unit": "deg",
+     "min": -35,
+     "max": 150,
+     "default": 18,
+     "levels": {
+      "weak": 45,
+      "mid": 90,
+      "strong": 130
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "펴기",
+      "굽히기"
+     ],
+     "note": "뒤로 접은 다리에서 발끝 방향 조절"
+    }
+   ],
+   "id": "L06"
+  },
+  "L07": {
+   "name": "반대 다리 앞에 교차",
+   "bases": [
+    "B01",
+    "B02",
+    "B03"
+   ],
+   "lift": false,
+   "controls": [
+    {
+     "key": "cross",
+     "label": "교차 정도",
+     "unit": "m",
+     "min": 0.02,
+     "max": 0.14,
+     "default": 0.08,
+     "levels": {
+      "weak": 0.04,
+      "mid": 0.08,
+      "strong": 0.14
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "gapZ",
+     "label": "앞뒤 간격",
+     "unit": "m",
+     "min": 0.0,
+     "max": 0.14,
+     "default": 0.06,
+     "levels": {
+      "weak": 0.03,
+      "mid": 0.06,
+      "strong": 0.14
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "toe",
+     "label": "발끝 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 0,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "L07"
+  },
+  "L08": {
+   "name": "앉아서 발바닥 접지",
+   "bases": [
+    "B05",
+    "B06"
+   ],
+   "lift": false,
+   "controls": [
+    {
+     "key": "footZ",
+     "label": "발 위치 (앞뒤)",
+     "unit": "m",
+     "min": -0.06,
+     "max": 0.1,
+     "default": 0,
+     "levels": {
+      "weak": 0.03,
+      "mid": 0.06,
+      "strong": 0.1
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "footX",
+     "label": "발 위치 (옆)",
+     "unit": "m",
+     "min": -0.03,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "toe",
+     "label": "발끝 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 0,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "L08"
+  },
+  "L09": {
+   "name": "앉아서 앞으로 뻗기",
+   "bases": [
+    "B05",
+    "B06",
+    "B07",
+    "B11"
+   ],
+   "lift": false,
+   "controls": [
+    {
+     "key": "dist",
+     "label": "뻗는 거리",
+     "unit": "ratio",
+     "min": 0.2,
+     "max": 1.0,
+     "default": 0.7,
+     "levels": {
+      "weak": 0.4,
+      "mid": 0.7,
+      "strong": 1.0
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "knee",
+     "label": "무릎 굽힘",
+     "unit": "ratio",
+     "min": 0.0,
+     "max": 0.6,
+     "default": 0.15,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.3,
+      "strong": 0.6
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "toe",
+     "label": "발끝 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 0,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "L09"
+  },
+  "L10": {
+   "name": "발을 좌석 아래로 당기기",
+   "bases": [
+    "B05",
+    "B06"
+   ],
+   "lift": false,
+   "controls": [
+    {
+     "key": "pull",
+     "label": "당기는 거리",
+     "unit": "m",
+     "min": 0.04,
+     "max": 0.22,
+     "default": 0.12,
+     "levels": {
+      "weak": 0.06,
+      "mid": 0.12,
+      "strong": 0.22
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "toe",
+     "label": "발끝 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 0,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "L10"
+  },
+  "L11": {
+   "name": "아래로 늘어뜨리기",
+   "bases": [
+    "B07"
+   ],
+   "lift": true,
+   "controls": [
+    {
+     "key": "knee",
+     "label": "무릎 굽힘",
+     "unit": "ratio",
+     "min": 0.0,
+     "max": 1.0,
+     "default": 0.4,
+     "levels": {
+      "weak": 0.2,
+      "mid": 0.5,
+      "strong": 1.0
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "ankle",
+     "label": "발목 방향",
+     "unit": "deg",
+     "min": -30,
+     "max": 30,
+     "default": 10,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 30
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "발끝 아래",
+      "발끝 위"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "L11"
+  }
+ },
+ "arms": {
+  "A01": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "편하게 내리기",
+   "anchor": "shoulder",
+   "offset": [
+    0.065,
+    -0.375,
+    0.025
+   ],
+   "pole": [
+    0.22,
+    -0.2,
+    -0.1
+   ],
+   "fingerDir": [
+    0,
+    -1,
+    0
+   ],
+   "wrist": "W05",
+   "usage": "기본 자세",
+   "contact": null,
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.08,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.02666666666666667,
+      "mid": 0.05333333333333334,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.08,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.02666666666666667,
+      "mid": 0.05333333333333334,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.08,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.02666666666666667,
+      "mid": 0.05333333333333334,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A01"
+  },
+  "A02": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "뒤로 빼기",
+   "anchor": "shoulder",
+   "offset": [
+    0.08,
+    -0.32,
+    -0.21
+   ],
+   "pole": [
+    0.25,
+    -0.05,
+    -0.2
+   ],
+   "fingerDir": [
+    0,
+    -0.6,
+    -0.8
+   ],
+   "wrist": "W02",
+   "usage": "모니터링",
+   "contact": null,
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.08,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.02666666666666667,
+      "mid": 0.05333333333333334,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.06,
+     "max": 0.06,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.06
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.08,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.02666666666666667,
+      "mid": 0.05333333333333334,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A02"
+  },
+  "A03": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "얼굴 옆으로 올리기",
+   "anchor": "head",
+   "offset": [
+    0.15,
+    0.05,
+    0.08
+   ],
+   "pole": [
+    0.26,
+    -0.18,
+    0.02
+   ],
+   "fingerDir": [
+    0,
+    1,
+    0
+   ],
+   "wrist": "W01",
+   "usage": "브이·OK",
+   "contact": null,
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.06,
+     "max": 0.06,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.06
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.06,
+     "max": 0.06,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.06
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.06,
+     "max": 0.06,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.06
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A03"
+  },
+  "A04": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "이마 앞으로 올리기",
+   "anchor": "head",
+   "offset": [
+    0.06,
+    0.11,
+    0.11
+   ],
+   "pole": [
+    0.28,
+    -0.05,
+    0.05
+   ],
+   "fingerDir": [
+    -0.8,
+    0.25,
+    0
+   ],
+   "wrist": "W04",
+   "usage": "경례",
+   "contact": null,
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.05,
+     "max": 0.05,
+     "default": 0,
+     "levels": {
+      "weak": 0.016666666666666666,
+      "mid": 0.03333333333333333,
+      "strong": 0.05
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.05,
+     "max": 0.05,
+     "default": 0,
+     "levels": {
+      "weak": 0.016666666666666666,
+      "mid": 0.03333333333333333,
+      "strong": 0.05
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.05,
+     "max": 0.05,
+     "default": 0,
+     "levels": {
+      "weak": 0.016666666666666666,
+      "mid": 0.03333333333333333,
+      "strong": 0.05
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A04"
+  },
+  "A05": {
+   "dirFrame": "head",
+   "dirPriority": false,
+   "name": "볼 가까이 가져가기",
+   "anchor": "head",
+   "offset": [
+    0.15,
+    -0.035,
+    0.115
+   ],
+   "pole": [
+    0.24,
+    -0.17,
+    0.1
+   ],
+   "fingerDir": [
+    -0.82,
+    0.5,
+    -0.28
+   ],
+   "wrist": "W04",
+   "usage": "볼콕",
+   "contact": "cheek",
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.04,
+     "default": 0,
+     "levels": {
+      "weak": 0.013333333333333334,
+      "mid": 0.02666666666666667,
+      "strong": 0.04
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.04,
+     "default": 0,
+     "levels": {
+      "weak": 0.013333333333333334,
+      "mid": 0.02666666666666667,
+      "strong": 0.04
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.04,
+     "default": 0,
+     "levels": {
+      "weak": 0.013333333333333334,
+      "mid": 0.02666666666666667,
+      "strong": 0.04
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A05"
+  },
+  "A06": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "입 가까이 가져가기",
+   "anchor": "head",
+   "offset": [
+    0.06,
+    -0.05,
+    0.14
+   ],
+   "pole": [
+    0.24,
+    -0.18,
+    0.1
+   ],
+   "fingerDir": [
+    -0.3,
+    1,
+    0
+   ],
+   "wrist": "W05",
+   "usage": "뽀뽀·입 앞 제스처",
+   "contact": null,
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.04,
+     "default": 0,
+     "levels": {
+      "weak": 0.013333333333333334,
+      "mid": 0.02666666666666667,
+      "strong": 0.04
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.04,
+     "default": 0,
+     "levels": {
+      "weak": 0.013333333333333334,
+      "mid": 0.02666666666666667,
+      "strong": 0.04
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.05,
+     "max": 0.05,
+     "default": 0,
+     "levels": {
+      "weak": 0.016666666666666666,
+      "mid": 0.03333333333333333,
+      "strong": 0.05
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A06"
+  },
+  "A07": {
+   "dirFrame": "head",
+   "dirPriority": true,
+   "name": "턱 아래로 가져가기",
+   "anchor": "head",
+   "offset": [
+    0.02,
+    -0.038,
+    0.082
+   ],
+   "pole": [
+    0.16,
+    -0.6,
+    0.08
+   ],
+   "fingerDir": [
+    0.86,
+    0.48,
+    -0.18
+   ],
+   "wrist": "W05",
+   "usage": "꽃받침",
+   "contact": "chin",
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.04,
+     "default": 0,
+     "levels": {
+      "weak": 0.013333333333333334,
+      "mid": 0.02666666666666667,
+      "strong": 0.04
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.04,
+     "default": 0,
+     "levels": {
+      "weak": 0.013333333333333334,
+      "mid": 0.02666666666666667,
+      "strong": 0.04
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.04,
+     "default": 0,
+     "levels": {
+      "weak": 0.013333333333333334,
+      "mid": 0.02666666666666667,
+      "strong": 0.04
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A07"
+  },
+  "A08": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "가슴 앞으로 가져가기",
+   "anchor": "chest",
+   "offset": [
+    0.06,
+    0.06,
+    0.2
+   ],
+   "pole": [
+    0.25,
+    -0.16,
+    0.0
+   ],
+   "fingerDir": [
+    0,
+    1,
+    0.2
+   ],
+   "wrist": "W05",
+   "usage": "하트·양손 모음",
+   "contact": null,
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.08,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.02666666666666667,
+      "mid": 0.05333333333333334,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.06,
+     "max": 0.06,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.06
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.13,
+     "max": 0.13,
+     "default": 0,
+     "levels": {
+      "weak": 0.043333333333333335,
+      "mid": 0.08666666666666667,
+      "strong": 0.13
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A08"
+  },
+  "A09": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "머리 위로 올리기",
+   "anchor": "shoulder",
+   "offset": [
+    0.06,
+    0.32,
+    0.06
+   ],
+   "pole": [
+    0.24,
+    0.12,
+    0.0
+   ],
+   "fingerDir": [
+    0,
+    1,
+    0
+   ],
+   "wrist": "W01",
+   "usage": "토끼 귀·위로 뻗기",
+   "contact": null,
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.08,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.02666666666666667,
+      "mid": 0.05333333333333334,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.1,
+     "max": 0.1,
+     "default": 0,
+     "levels": {
+      "weak": 0.03333333333333333,
+      "mid": 0.06666666666666667,
+      "strong": 0.1
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.1,
+     "max": 0.1,
+     "default": 0,
+     "levels": {
+      "weak": 0.03333333333333333,
+      "mid": 0.06666666666666667,
+      "strong": 0.1
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A09"
+  },
+  "A10": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "앞으로 뻗기",
+   "anchor": "shoulder",
+   "offset": [
+    0.04,
+    -0.06,
+    0.38
+   ],
+   "pole": [
+    0.2,
+    -0.18,
+    0.19
+   ],
+   "fingerDir": [
+    0,
+    0,
+    1
+   ],
+   "wrist": "W04",
+   "usage": "환영·가리키기",
+   "contact": null,
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.12,
+     "max": 0.12,
+     "default": 0,
+     "levels": {
+      "weak": 0.04,
+      "mid": 0.08,
+      "strong": 0.12
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.1,
+     "max": 0.1,
+     "default": 0,
+     "levels": {
+      "weak": 0.03333333333333333,
+      "mid": 0.06666666666666667,
+      "strong": 0.1
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.06,
+     "max": 0.06,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.06
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A10"
+  },
+  "A11": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "옆으로 벌리기",
+   "anchor": "shoulder",
+   "offset": [
+    0.38,
+    -0.04,
+    0.08
+   ],
+   "pole": [
+    0.2,
+    -0.1,
+    -0.05
+   ],
+   "fingerDir": [
+    1,
+    0,
+    0
+   ],
+   "wrist": "W01",
+   "usage": "포옹·춤",
+   "contact": null,
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.15,
+     "max": 0.15,
+     "default": 0,
+     "levels": {
+      "weak": 0.049999999999999996,
+      "mid": 0.09999999999999999,
+      "strong": 0.15
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.06,
+     "max": 0.06,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.06
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.15,
+     "max": 0.15,
+     "default": 0,
+     "levels": {
+      "weak": 0.049999999999999996,
+      "mid": 0.09999999999999999,
+      "strong": 0.15
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A11"
+  },
+  "A12": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "허리에 얹기",
+   "anchor": "hips",
+   "offset": [
+    0.14,
+    0.29,
+    -0.01
+   ],
+   "pole": [
+    0.3,
+    0.0,
+    -0.18
+   ],
+   "fingerDir": [
+    0,
+    -0.7,
+    0.7
+   ],
+   "wrist": "W05",
+   "usage": "체리팝·메스머라이저",
+   "contact": "hip",
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.04,
+     "default": 0,
+     "levels": {
+      "weak": 0.013333333333333334,
+      "mid": 0.02666666666666667,
+      "strong": 0.04
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.03,
+     "max": 0.03,
+     "default": 0,
+     "levels": {
+      "weak": 0.01,
+      "mid": 0.02,
+      "strong": 0.03
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.04,
+     "default": 0,
+     "levels": {
+      "weak": 0.013333333333333334,
+      "mid": 0.02666666666666667,
+      "strong": 0.04
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A12"
+  },
+  "A13": {
+   "dirFrame": null,
+   "dirPriority": false,
+   "name": "양팔 또는 한 팔로 사선 앞으로 밀기",
+   "anchor": "shoulder",
+   "offset": [
+    0.08,
+    0.2,
+    0.32
+   ],
+   "pole": [
+    0.24,
+    0.12,
+    0.0
+   ],
+   "fingerDir": [
+    0,
+    0.47,
+    -0.88
+   ],
+   "wrist": "W07",
+   "usage": "앞으로 밀기·상체를 숙여 손 내밀기",
+   "contact": null,
+   "controls": [
+    {
+     "key": "up",
+     "label": "손 위치 상하",
+     "unit": "m",
+     "min": -0.08,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.02666666666666667,
+      "mid": 0.05333333333333334,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "side",
+     "label": "손 위치 좌우 (바깥+)",
+     "unit": "m",
+     "min": -0.1,
+     "max": 0.1,
+     "default": 0,
+     "levels": {
+      "weak": 0.03333333333333333,
+      "mid": 0.06666666666666667,
+      "strong": 0.1
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "바깥",
+      "안쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "손 위치 앞뒤",
+     "unit": "m",
+     "min": -0.1,
+     "max": 0.1,
+     "default": 0,
+     "levels": {
+      "weak": 0.03333333333333333,
+      "mid": 0.06666666666666667,
+      "strong": 0.1
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    },
+    {
+     "key": "elbow",
+     "label": "팔꿈치 방향",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "바깥/위",
+      "안쪽/아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "reach",
+     "label": "뻗는 정도",
+     "unit": "ratio",
+     "min": -0.3,
+     "max": 0.3,
+     "default": 0,
+     "levels": {
+      "weak": 0.1,
+      "mid": 0.2,
+      "strong": 0.3
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "더 뻗기",
+      "덜 뻗기"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "A13"
+  }
+ },
+ "wrists": {
+  "W01": {
+   "name": "손바닥 앞쪽",
+   "normal": [
+    0,
+    0,
+    1
+   ],
+   "id": "W01",
+   "controls": [
+    {
+     "key": "roll",
+     "label": "손가락 방향(손바닥 면 회전)",
+     "unit": "deg",
+     "min": -90,
+     "max": 90,
+     "default": 0,
+     "levels": {
+      "weak": 30,
+      "mid": 60,
+      "strong": 90
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "몸 안쪽",
+      "바깥쪽"
+     ],
+     "note": "손바닥 방향은 유지하고 손가락이 가리키는 방향만 돌림. 최종 자세는 손목 가동 한계로 다시 제한"
+    },
+    {
+     "key": "flex",
+     "label": "손목 굽힘·펴기",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "굽힘(손바닥 쪽)",
+      "펴기(손등 쪽)"
+     ],
+     "note": ""
+    },
+    {
+     "key": "dev",
+     "label": "좌우 기울임",
+     "unit": "deg",
+     "min": -25,
+     "max": 25,
+     "default": 0,
+     "levels": {
+      "weak": 8,
+      "mid": 16,
+      "strong": 25
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "엄지 쪽",
+      "새끼 쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "pron",
+     "label": "전완 회전",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "안쪽 회전",
+      "바깥 회전"
+     ],
+     "note": ""
+    },
+    {
+     "key": "faceCamera",
+     "label": "카메라 향하기",
+     "unit": "bool",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": false,
+     "dirs": null,
+     "note": "손바닥 법선을 현재 카메라 쪽으로. 전신 회전 반영"
+    }
+   ],
+   "space": "가슴(chest) 기준 방향. faceCamera=1 이면 카메라 위치 기준"
+  },
+  "W02": {
+   "name": "손바닥 뒤쪽",
+   "normal": [
+    0,
+    0,
+    -1
+   ],
+   "id": "W02",
+   "controls": [
+    {
+     "key": "roll",
+     "label": "손가락 방향(손바닥 면 회전)",
+     "unit": "deg",
+     "min": -90,
+     "max": 90,
+     "default": 0,
+     "levels": {
+      "weak": 30,
+      "mid": 60,
+      "strong": 90
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "몸 안쪽",
+      "바깥쪽"
+     ],
+     "note": "손바닥 방향은 유지하고 손가락이 가리키는 방향만 돌림. 최종 자세는 손목 가동 한계로 다시 제한"
+    },
+    {
+     "key": "flex",
+     "label": "손목 굽힘·펴기",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "굽힘(손바닥 쪽)",
+      "펴기(손등 쪽)"
+     ],
+     "note": ""
+    },
+    {
+     "key": "dev",
+     "label": "좌우 기울임",
+     "unit": "deg",
+     "min": -25,
+     "max": 25,
+     "default": 0,
+     "levels": {
+      "weak": 8,
+      "mid": 16,
+      "strong": 25
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "엄지 쪽",
+      "새끼 쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "pron",
+     "label": "전완 회전",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "안쪽 회전",
+      "바깥 회전"
+     ],
+     "note": ""
+    },
+    {
+     "key": "faceCamera",
+     "label": "카메라 향하기",
+     "unit": "bool",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": false,
+     "dirs": null,
+     "note": "손바닥 법선을 현재 카메라 쪽으로. 전신 회전 반영"
+    }
+   ],
+   "space": "가슴(chest) 기준 방향. faceCamera=1 이면 카메라 위치 기준"
+  },
+  "W03": {
+   "name": "손바닥 위쪽",
+   "normal": [
+    0,
+    1,
+    0
+   ],
+   "id": "W03",
+   "controls": [
+    {
+     "key": "roll",
+     "label": "손가락 방향(손바닥 면 회전)",
+     "unit": "deg",
+     "min": -90,
+     "max": 90,
+     "default": 0,
+     "levels": {
+      "weak": 30,
+      "mid": 60,
+      "strong": 90
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "몸 안쪽",
+      "바깥쪽"
+     ],
+     "note": "손바닥 방향은 유지하고 손가락이 가리키는 방향만 돌림. 최종 자세는 손목 가동 한계로 다시 제한"
+    },
+    {
+     "key": "flex",
+     "label": "손목 굽힘·펴기",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "굽힘(손바닥 쪽)",
+      "펴기(손등 쪽)"
+     ],
+     "note": ""
+    },
+    {
+     "key": "dev",
+     "label": "좌우 기울임",
+     "unit": "deg",
+     "min": -25,
+     "max": 25,
+     "default": 0,
+     "levels": {
+      "weak": 8,
+      "mid": 16,
+      "strong": 25
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "엄지 쪽",
+      "새끼 쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "pron",
+     "label": "전완 회전",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "안쪽 회전",
+      "바깥 회전"
+     ],
+     "note": ""
+    },
+    {
+     "key": "faceCamera",
+     "label": "카메라 향하기",
+     "unit": "bool",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": false,
+     "dirs": null,
+     "note": "손바닥 법선을 현재 카메라 쪽으로. 전신 회전 반영"
+    }
+   ],
+   "space": "가슴(chest) 기준 방향. faceCamera=1 이면 카메라 위치 기준"
+  },
+  "W04": {
+   "name": "손바닥 아래쪽",
+   "normal": [
+    0,
+    -1,
+    0
+   ],
+   "id": "W04",
+   "controls": [
+    {
+     "key": "roll",
+     "label": "손가락 방향(손바닥 면 회전)",
+     "unit": "deg",
+     "min": -90,
+     "max": 90,
+     "default": 0,
+     "levels": {
+      "weak": 30,
+      "mid": 60,
+      "strong": 90
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "몸 안쪽",
+      "바깥쪽"
+     ],
+     "note": "손바닥 방향은 유지하고 손가락이 가리키는 방향만 돌림. 최종 자세는 손목 가동 한계로 다시 제한"
+    },
+    {
+     "key": "flex",
+     "label": "손목 굽힘·펴기",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "굽힘(손바닥 쪽)",
+      "펴기(손등 쪽)"
+     ],
+     "note": ""
+    },
+    {
+     "key": "dev",
+     "label": "좌우 기울임",
+     "unit": "deg",
+     "min": -25,
+     "max": 25,
+     "default": 0,
+     "levels": {
+      "weak": 8,
+      "mid": 16,
+      "strong": 25
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "엄지 쪽",
+      "새끼 쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "pron",
+     "label": "전완 회전",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "안쪽 회전",
+      "바깥 회전"
+     ],
+     "note": ""
+    },
+    {
+     "key": "faceCamera",
+     "label": "카메라 향하기",
+     "unit": "bool",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": false,
+     "dirs": null,
+     "note": "손바닥 법선을 현재 카메라 쪽으로. 전신 회전 반영"
+    }
+   ],
+   "space": "가슴(chest) 기준 방향. faceCamera=1 이면 카메라 위치 기준"
+  },
+  "W05": {
+   "name": "손바닥 몸 안쪽",
+   "normal": [
+    "-side",
+    0,
+    0
+   ],
+   "id": "W05",
+   "controls": [
+    {
+     "key": "roll",
+     "label": "손가락 방향(손바닥 면 회전)",
+     "unit": "deg",
+     "min": -90,
+     "max": 90,
+     "default": 0,
+     "levels": {
+      "weak": 30,
+      "mid": 60,
+      "strong": 90
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "몸 안쪽",
+      "바깥쪽"
+     ],
+     "note": "손바닥 방향은 유지하고 손가락이 가리키는 방향만 돌림. 최종 자세는 손목 가동 한계로 다시 제한"
+    },
+    {
+     "key": "flex",
+     "label": "손목 굽힘·펴기",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "굽힘(손바닥 쪽)",
+      "펴기(손등 쪽)"
+     ],
+     "note": ""
+    },
+    {
+     "key": "dev",
+     "label": "좌우 기울임",
+     "unit": "deg",
+     "min": -25,
+     "max": 25,
+     "default": 0,
+     "levels": {
+      "weak": 8,
+      "mid": 16,
+      "strong": 25
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "엄지 쪽",
+      "새끼 쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "pron",
+     "label": "전완 회전",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "안쪽 회전",
+      "바깥 회전"
+     ],
+     "note": ""
+    },
+    {
+     "key": "faceCamera",
+     "label": "카메라 향하기",
+     "unit": "bool",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": false,
+     "dirs": null,
+     "note": "손바닥 법선을 현재 카메라 쪽으로. 전신 회전 반영"
+    }
+   ],
+   "space": "가슴(chest) 기준 방향. faceCamera=1 이면 카메라 위치 기준"
+  },
+  "W06": {
+   "name": "손바닥 몸 바깥쪽",
+   "normal": [
+    "side",
+    0,
+    0
+   ],
+   "id": "W06",
+   "controls": [
+    {
+     "key": "roll",
+     "label": "손가락 방향(손바닥 면 회전)",
+     "unit": "deg",
+     "min": -90,
+     "max": 90,
+     "default": 0,
+     "levels": {
+      "weak": 30,
+      "mid": 60,
+      "strong": 90
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "몸 안쪽",
+      "바깥쪽"
+     ],
+     "note": "손바닥 방향은 유지하고 손가락이 가리키는 방향만 돌림. 최종 자세는 손목 가동 한계로 다시 제한"
+    },
+    {
+     "key": "flex",
+     "label": "손목 굽힘·펴기",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "굽힘(손바닥 쪽)",
+      "펴기(손등 쪽)"
+     ],
+     "note": ""
+    },
+    {
+     "key": "dev",
+     "label": "좌우 기울임",
+     "unit": "deg",
+     "min": -25,
+     "max": 25,
+     "default": 0,
+     "levels": {
+      "weak": 8,
+      "mid": 16,
+      "strong": 25
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "엄지 쪽",
+      "새끼 쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "pron",
+     "label": "전완 회전",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "안쪽 회전",
+      "바깥 회전"
+     ],
+     "note": ""
+    },
+    {
+     "key": "faceCamera",
+     "label": "카메라 향하기",
+     "unit": "bool",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": false,
+     "dirs": null,
+     "note": "손바닥 법선을 현재 카메라 쪽으로. 전신 회전 반영"
+    }
+   ],
+   "space": "가슴(chest) 기준 방향. faceCamera=1 이면 카메라 위치 기준"
+  },
+  "W07": {
+   "name": "손바닥을 사선 위·앞으로 세우기",
+   "normal": [
+    0,
+    0.88,
+    0.47
+   ],
+   "id": "W07",
+   "controls": [
+    {
+     "key": "roll",
+     "label": "손가락 방향(손바닥 면 회전)",
+     "unit": "deg",
+     "min": -90,
+     "max": 90,
+     "default": 0,
+     "levels": {
+      "weak": 30,
+      "mid": 60,
+      "strong": 90
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "몸 안쪽",
+      "바깥쪽"
+     ],
+     "note": "손바닥 방향은 유지하고 손가락이 가리키는 방향만 돌림. 최종 자세는 손목 가동 한계로 다시 제한"
+    },
+    {
+     "key": "flex",
+     "label": "손목 굽힘·펴기",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "굽힘(손바닥 쪽)",
+      "펴기(손등 쪽)"
+     ],
+     "note": ""
+    },
+    {
+     "key": "dev",
+     "label": "좌우 기울임",
+     "unit": "deg",
+     "min": -25,
+     "max": 25,
+     "default": 0,
+     "levels": {
+      "weak": 8,
+      "mid": 16,
+      "strong": 25
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "엄지 쪽",
+      "새끼 쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "pron",
+     "label": "전완 회전",
+     "unit": "deg",
+     "min": -60,
+     "max": 60,
+     "default": 0,
+     "levels": {
+      "weak": 20,
+      "mid": 40,
+      "strong": 60
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "안쪽 회전",
+      "바깥 회전"
+     ],
+     "note": ""
+    },
+    {
+     "key": "faceCamera",
+     "label": "카메라 향하기",
+     "unit": "bool",
+     "min": 0,
+     "max": 1,
+     "default": 0,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": false,
+     "dirs": null,
+     "note": "손바닥 법선을 현재 카메라 쪽으로. 전신 회전 반영"
+    }
+   ],
+   "space": "가슴(chest) 기준 방향. faceCamera=1 이면 카메라 위치 기준"
+  }
+ },
+ "fingers": {
+  "H01": {
+   "name": "힘 뺀 손",
+   "curls": {
+    "Index": [
+     12,
+     15,
+     8
+    ],
+    "Middle": [
+     18,
+     20,
+     10
+    ],
+    "Ring": [
+     24,
+     26,
+     12
+    ],
+    "Little": [
+     30,
+     30,
+     15
+    ],
+    "Thumb": [
+     8,
+     12,
+     8
+    ]
+   },
+   "spread": {},
+   "controls": [
+    {
+     "key": "amount",
+     "label": "자연스러운 굽힘",
+     "unit": "ratio",
+     "min": 0.5,
+     "max": 1.6,
+     "default": 1.0,
+     "levels": {
+      "weak": 0.7,
+      "mid": 1.0,
+      "strong": 1.6
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "H01"
+  },
+  "H02": {
+   "name": "편 손",
+   "curls": {
+    "Index": [
+     2,
+     3,
+     2
+    ],
+    "Middle": [
+     1,
+     2,
+     1
+    ],
+    "Ring": [
+     3,
+     4,
+     2
+    ],
+    "Little": [
+     5,
+     5,
+     3
+    ],
+    "Thumb": [
+     0,
+     5,
+     3
+    ]
+   },
+   "spread": {
+    "Index": -4,
+    "Ring": 3,
+    "Little": 6,
+    "Thumb": -10
+   },
+   "controls": [
+    {
+     "key": "open",
+     "label": "펴는 정도",
+     "unit": "ratio",
+     "min": 0.0,
+     "max": 1.0,
+     "default": 1.0,
+     "levels": {
+      "weak": 0.4,
+      "mid": 0.7,
+      "strong": 1.0
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": "0=힘 뺀 손, 1=완전히 편 손"
+    }
+   ],
+   "id": "H02"
+  },
+  "H03": {
+   "name": "손가락 벌린 손",
+   "curls": {
+    "Index": [
+     2,
+     3,
+     2
+    ],
+    "Middle": [
+     1,
+     2,
+     1
+    ],
+    "Ring": [
+     3,
+     4,
+     2
+    ],
+    "Little": [
+     5,
+     5,
+     3
+    ],
+    "Thumb": [
+     0,
+     5,
+     3
+    ]
+   },
+   "spread": {
+    "Index": -12,
+    "Middle": 0,
+    "Ring": 10,
+    "Little": 20,
+    "Thumb": -25
+   },
+   "controls": [
+    {
+     "key": "spread",
+     "label": "벌림 정도",
+     "unit": "ratio",
+     "min": 0.3,
+     "max": 1.3,
+     "default": 1.0,
+     "levels": {
+      "weak": 0.5,
+      "mid": 0.9,
+      "strong": 1.3
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "H03"
+  },
+  "H04": {
+   "name": "주먹",
+   "curls": {
+    "Index": [
+     65,
+     80,
+     55
+    ],
+    "Middle": [
+     70,
+     85,
+     55
+    ],
+    "Ring": [
+     75,
+     90,
+     55
+    ],
+    "Little": [
+     75,
+     90,
+     55
+    ],
+    "Thumb": [
+     30,
+     40,
+     25
+    ]
+   },
+   "spread": {
+    "Thumb": 55
+   },
+   "controls": [
+    {
+     "key": "grip",
+     "label": "쥐는 정도",
+     "unit": "ratio",
+     "min": 0.6,
+     "max": 1.15,
+     "default": 1.0,
+     "levels": {
+      "weak": 0.75,
+      "mid": 0.9,
+      "strong": 1.15
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "thumb",
+     "label": "엄지 위치",
+     "unit": "ratio",
+     "min": 0.0,
+     "max": 1.0,
+     "default": 0.0,
+     "levels": {
+      "weak": 0.0,
+      "mid": 0.5,
+      "strong": 1.0
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": "0=검지 위로 감싸기, 1=옆에 붙이기"
+    }
+   ],
+   "id": "H04"
+  },
+  "H05": {
+   "name": "브이",
+   "curls": {
+    "Index": [
+     2,
+     3,
+     2
+    ],
+    "Middle": [
+     2,
+     3,
+     2
+    ],
+    "Ring": [
+     65,
+     85,
+     55
+    ],
+    "Little": [
+     70,
+     90,
+     60
+    ],
+    "Thumb": [
+     30,
+     40,
+     25
+    ]
+   },
+   "spread": {
+    "Index": -12,
+    "Middle": 9,
+    "Thumb": 55
+   },
+   "gesture": [
+    "Index",
+    "Middle"
+   ],
+   "controls": [
+    {
+     "key": "vSpread",
+     "label": "검지·중지 벌림",
+     "unit": "deg",
+     "min": 4.0,
+     "max": 32.0,
+     "default": 21.0,
+     "levels": {
+      "weak": 12,
+      "mid": 21,
+      "strong": 32
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": "두 손가락 사이 각도. 4도 미만은 브이 아님으로 제한"
+    }
+   ],
+   "id": "H05"
+  },
+  "H06": {
+   "name": "검지 펴기",
+   "curls": {
+    "Index": [
+     0,
+     2,
+     2
+    ],
+    "Middle": [
+     70,
+     85,
+     55
+    ],
+    "Ring": [
+     75,
+     90,
+     55
+    ],
+    "Little": [
+     75,
+     90,
+     55
+    ],
+    "Thumb": [
+     30,
+     40,
+     25
+    ]
+   },
+   "spread": {
+    "Thumb": 55
+   },
+   "gesture": [
+    "Index"
+   ],
+   "controls": [
+    {
+     "key": "indexCurl",
+     "label": "검지 굽힘",
+     "unit": "ratio",
+     "min": 0.0,
+     "max": 0.5,
+     "default": 0.0,
+     "levels": {
+      "weak": 0.15,
+      "mid": 0.3,
+      "strong": 0.5
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": "0.5 초과는 가리킴 의미 상실로 제한"
+    },
+    {
+     "key": "fold",
+     "label": "나머지 손가락 접힘",
+     "unit": "ratio",
+     "min": 0.7,
+     "max": 1.1,
+     "default": 1.0,
+     "levels": {
+      "weak": 0.8,
+      "mid": 0.95,
+      "strong": 1.1
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "H06"
+  },
+  "H07": {
+   "name": "OK",
+   "curls": {
+    "Index": [
+     38,
+     55,
+     40
+    ],
+    "Middle": [
+     6,
+     8,
+     4
+    ],
+    "Ring": [
+     8,
+     10,
+     5
+    ],
+    "Little": [
+     10,
+     12,
+     6
+    ],
+    "Thumb": [
+     0,
+     0,
+     0
+    ]
+   },
+   "spread": {
+    "Middle": 4,
+    "Ring": 10,
+    "Little": 18
+   },
+   "gesture": [
+    "Thumb",
+    "Index"
+   ],
+   "ring": true,
+   "controls": [
+    {
+     "key": "ringGap",
+     "label": "엄지·검지 연결 간격",
+     "unit": "m",
+     "min": 0.0,
+     "max": 0.015,
+     "default": 0.0,
+     "levels": {
+      "weak": 0.0,
+      "mid": 0.007,
+      "strong": 0.015
+     },
+     "kind": "contact",
+     "signed": false,
+     "dirs": null,
+     "note": "엄지 끝-검지 끝 목표 거리"
+    },
+    {
+     "key": "othersSpread",
+     "label": "나머지 손가락 벌림",
+     "unit": "ratio",
+     "min": 0.3,
+     "max": 1.5,
+     "default": 1.0,
+     "levels": {
+      "weak": 0.5,
+      "mid": 1.0,
+      "strong": 1.5
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "H07"
+  },
+  "H08": {
+   "name": "세 손가락 제스처",
+   "curls": {
+    "Index": [
+     2,
+     3,
+     2
+    ],
+    "Middle": [
+     2,
+     3,
+     2
+    ],
+    "Ring": [
+     72,
+     88,
+     58
+    ],
+    "Little": [
+     75,
+     90,
+     60
+    ],
+    "Thumb": [
+     0,
+     4,
+     2
+    ]
+   },
+   "spread": {
+    "Index": -9,
+    "Middle": 7,
+    "Thumb": -28
+   },
+   "gesture": [
+    "Thumb",
+    "Index",
+    "Middle"
+   ],
+   "controls": [
+    {
+     "key": "spread",
+     "label": "세 손가락 벌림",
+     "unit": "ratio",
+     "min": 0.4,
+     "max": 1.4,
+     "default": 1.0,
+     "levels": {
+      "weak": 0.6,
+      "mid": 1.0,
+      "strong": 1.4
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "note": "PPPP 참고 이미지 확대 확인: 엄지·검지·중지 펴고 약지·새끼 접기",
+   "id": "H08"
+  },
+  "H09": {
+   "name": "반하트",
+   "curls": {
+    "Index": [
+     35,
+     45,
+     45
+    ],
+    "Middle": [
+     8,
+     60,
+     50
+    ],
+    "Ring": [
+     12,
+     65,
+     55
+    ],
+    "Little": [
+     18,
+     70,
+     60
+    ],
+    "Thumb": [
+     0,
+     10,
+     8
+    ]
+   },
+   "spread": {
+    "Thumb": -15
+   },
+   "thumbEuler": {
+    "ThumbMetacarpal": [
+     76,
+     -11,
+     -27
+    ],
+    "ThumbProximal": [
+     0,
+     0,
+     -84.5
+    ],
+    "ThumbDistal": [
+     0,
+     0,
+     -57.5
+    ]
+   },
+   "controls": [
+    {
+     "key": "curve",
+     "label": "하트 윤곽 곡률",
+     "unit": "ratio",
+     "min": 0.8,
+     "max": 1.2,
+     "default": 1.0,
+     "levels": {
+      "weak": 0.85,
+      "mid": 1.0,
+      "strong": 1.2
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": "0.8~1.2 밖은 윤곽 붕괴로 제한"
+    }
+   ],
+   "id": "H09"
+  },
+  "H10": {
+   "name": "양손 하트용 손",
+   "curls": {
+    "Index": [
+     35,
+     45,
+     45
+    ],
+    "Middle": [
+     15,
+     50,
+     50
+    ],
+    "Ring": [
+     20,
+     55,
+     55
+    ],
+    "Little": [
+     25,
+     60,
+     60
+    ],
+    "Thumb": [
+     0,
+     5,
+     5
+    ]
+   },
+   "spread": {
+    "Thumb": 30
+   },
+   "thumbEuler": {
+    "ThumbMetacarpal": [
+     76,
+     -11,
+     -27
+    ],
+    "ThumbProximal": [
+     0,
+     0,
+     -84.5
+    ],
+    "ThumbDistal": [
+     0,
+     0,
+     -57.5
+    ]
+   },
+   "controls": [
+    {
+     "key": "curve",
+     "label": "하트 윤곽 곡률",
+     "unit": "ratio",
+     "min": 0.8,
+     "max": 1.2,
+     "default": 1.0,
+     "levels": {
+      "weak": 0.85,
+      "mid": 1.0,
+      "strong": 1.2
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "H10"
+  },
+  "H12": {
+   "name": "감싸는 손 (추가 제안)",
+   "curls": {
+    "Index": [
+     12,
+     15,
+     8
+    ],
+    "Middle": [
+     18,
+     20,
+     10
+    ],
+    "Ring": [
+     24,
+     26,
+     12
+    ],
+    "Little": [
+     30,
+     30,
+     15
+    ],
+    "Thumb": [
+     8,
+     12,
+     8
+    ]
+   },
+   "spread": {
+    "Index": -5,
+    "Ring": 4,
+    "Little": 9,
+    "Thumb": -12
+   },
+   "wrapHand": true,
+   "controls": [
+    {
+     "key": "wrap",
+     "label": "감싸는 굽힘",
+     "unit": "deg",
+     "min": 0,
+     "max": 45,
+     "default": 18,
+     "levels": {
+      "weak": 10,
+      "mid": 18,
+      "strong": 45
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": "새끼 쪽이 더 굽음"
+    },
+    {
+     "key": "fit",
+     "label": "얼굴 표면에 맞춤",
+     "unit": "bool",
+     "min": 0,
+     "max": 1,
+     "default": 1,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": false,
+     "dirs": null,
+     "note": "손끝이 얼굴 메시 5cm 안이면 손가락별로 굽힘을 풀거나 더해 표면에 얹음(2mm 띄움)"
+    }
+   ],
+   "note": "요청 목록 H01~H11에 없던 항목. 꽃받침처럼 볼·턱을 감싸는 손",
+   "id": "H12"
+  },
+  "H11": {
+   "name": "원통 잡기",
+   "curls": {
+    "Index": [
+     55,
+     70,
+     45
+    ],
+    "Middle": [
+     58,
+     72,
+     45
+    ],
+    "Ring": [
+     60,
+     74,
+     45
+    ],
+    "Little": [
+     62,
+     76,
+     45
+    ],
+    "Thumb": [
+     25,
+     35,
+     20
+    ]
+   },
+   "spread": {
+    "Thumb": 50
+   },
+   "grip": true,
+   "controls": [
+    {
+     "key": "diameter",
+     "label": "소품 굵기",
+     "unit": "m",
+     "min": 0.02,
+     "max": 0.05,
+     "default": 0.034,
+     "levels": {
+      "weak": 0.025,
+      "mid": 0.034,
+      "strong": 0.045
+     },
+     "kind": "contact",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "curl",
+     "label": "손가락 굽힘 보정",
+     "unit": "ratio",
+     "min": 0.85,
+     "max": 1.1,
+     "default": 1.0,
+     "levels": {
+      "weak": 0.9,
+      "mid": 1.0,
+      "strong": 1.1
+     },
+     "kind": "shape",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "H11"
+  }
+ },
+ "head": {
+  "N01": {
+   "name": "머리 좌우 회전",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "deg",
+    "min": -35,
+    "max": 35,
+    "default": 0,
+    "levels": {
+     "weak": 10,
+     "mid": 20,
+     "strong": 35
+    },
+    "kind": "rotation",
+    "signed": true,
+    "dirs": [
+     "왼쪽",
+     "오른쪽"
+    ],
+    "note": ""
+   },
+   "id": "N01"
+  },
+  "N02": {
+   "name": "고개 옆으로 기울임",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "deg",
+    "min": -22,
+    "max": 22,
+    "default": 0,
+    "levels": {
+     "weak": 7,
+     "mid": 14,
+     "strong": 22
+    },
+    "kind": "rotation",
+    "signed": true,
+    "dirs": [
+     "왼쪽",
+     "오른쪽"
+    ],
+    "note": "+ = 캐릭터 왼쪽 귀가 어깨 쪽으로"
+   },
+   "id": "N02"
+  },
+  "N03": {
+   "name": "고개 들기·숙이기",
+   "control": {
+    "key": "value",
+    "label": "세기",
+    "unit": "deg",
+    "min": -25,
+    "max": 25,
+    "default": 0,
+    "levels": {
+     "weak": 8,
+     "mid": 15,
+     "strong": 25
+    },
+    "kind": "rotation",
+    "signed": true,
+    "dirs": [
+     "위",
+     "아래"
+    ],
+    "note": ""
+   },
+   "id": "N03"
+  }
+ },
+ "coop": {
+  "C01": {
+   "name": "완전 하트",
+   "arms": [
+    "A08",
+    "A08"
+   ],
+   "wrists": [
+    "W05",
+    "W05"
+   ],
+   "fingers": [
+    "H10",
+    "H10"
+   ],
+   "keep": "양손의 연결과 하트 윤곽",
+   "relation": {
+    "indexTipDistance": [
+     0.0,
+     0.025
+    ],
+    "thumbTipDistance": [
+     0.0,
+     0.03
+    ]
+   },
+   "controls": [
+    {
+     "key": "height",
+     "label": "높이",
+     "unit": "m",
+     "min": -0.1,
+     "max": 0.12,
+     "default": 0,
+     "levels": {
+      "weak": 0.04,
+      "mid": 0.08,
+      "strong": 0.12
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "fwd",
+     "label": "앞뒤",
+     "unit": "m",
+     "min": -0.04,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.05,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "앞",
+      "뒤"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "C01"
+  },
+  "C02": {
+   "name": "꽃받침",
+   "arms": [
+    "A07",
+    "A07"
+   ],
+   "wrists": [
+    "W05",
+    "W05"
+   ],
+   "fingers": [
+    "H12",
+    "H12"
+   ],
+   "keep": "손목을 턱 아래에 모으고 양 손바닥이 턱·볼을 감싸 받침(턱 위치는 얼굴 메시 측정)",
+   "relation": {
+    "handToChin": [
+     0.0,
+     0.085
+    ]
+   },
+   "controls": [
+    {
+     "key": "open",
+     "label": "손목 꺾임(손을 바깥으로 눕힘)",
+     "unit": "deg",
+     "min": 0,
+     "max": 25,
+     "default": 10,
+     "levels": {
+      "weak": 5,
+      "mid": 12,
+      "strong": 25
+     },
+     "kind": "rotation",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "height",
+     "label": "손 높이(볼 쪽으로)",
+     "unit": "m",
+     "min": -0.01,
+     "max": 0.03,
+     "default": 0.0,
+     "levels": {
+      "weak": 0.0,
+      "mid": 0.012,
+      "strong": 0.03
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    },
+    {
+     "key": "tilt",
+     "label": "고개 갸웃",
+     "unit": "deg",
+     "min": -15,
+     "max": 15,
+     "default": 8,
+     "levels": {
+      "weak": 4,
+      "mid": 8,
+      "strong": 15
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": [
+      "왼쪽",
+      "오른쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "note": "세트 없이도 A07 + W05 + H12 + N02 조합으로 같은 자세를 만들 수 있음. 세트는 손바닥을 턱에 정확히 맞추는 관계 풀이만 추가",
+   "id": "C02"
+  },
+  "C03": {
+   "name": "토끼 귀",
+   "arms": [
+    "A09",
+    "A09"
+   ],
+   "wrists": [
+    "W01",
+    "W01"
+   ],
+   "fingers": [
+    "H02",
+    "H02"
+   ],
+   "keep": "머리 위 양손의 위치·방향·간격",
+   "relation": {
+    "handDistance": [
+     0.12,
+     0.3
+    ],
+    "handsAboveHead": [
+     0.0,
+     0.2
+    ]
+   },
+   "controls": [
+    {
+     "key": "gap",
+     "label": "양손 간격",
+     "unit": "m",
+     "min": 0.14,
+     "max": 0.28,
+     "default": 0.2,
+     "levels": {
+      "weak": 0.16,
+      "mid": 0.2,
+      "strong": 0.26
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "bend",
+     "label": "손가락 귀 굽힘",
+     "unit": "deg",
+     "min": 0,
+     "max": 50,
+     "default": 25,
+     "levels": {
+      "weak": 12,
+      "mid": 25,
+      "strong": 50
+     },
+     "kind": "rotation",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "C03"
+  },
+  "C04": {
+   "name": "양손 가슴 앞 모으기",
+   "arms": [
+    "A08",
+    "A08"
+   ],
+   "wrists": [
+    "W05",
+    "W05"
+   ],
+   "fingers": [
+    "H01",
+    "H01"
+   ],
+   "keep": "양손 사이 거리와 가슴 앞 위치",
+   "relation": {
+    "handDistance": [
+     0.03,
+     0.12
+    ]
+   },
+   "controls": [
+    {
+     "key": "gap",
+     "label": "양손 간격",
+     "unit": "m",
+     "min": 0.04,
+     "max": 0.12,
+     "default": 0.06,
+     "levels": {
+      "weak": 0.04,
+      "mid": 0.06,
+      "strong": 0.1
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "height",
+     "label": "높이",
+     "unit": "m",
+     "min": -0.08,
+     "max": 0.08,
+     "default": 0,
+     "levels": {
+      "weak": 0.03,
+      "mid": 0.05,
+      "strong": 0.08
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "C04"
+  },
+  "C05": {
+   "name": "양손 몸 앞 낮게 모으기",
+   "arms": [
+    "A01",
+    "A01"
+   ],
+   "wrists": [
+    "W05",
+    "W05"
+   ],
+   "fingers": [
+    "H01",
+    "H01"
+   ],
+   "keep": "골반 앞 양손 위치",
+   "relation": {
+    "handDistance": [
+     0.02,
+     0.1
+    ],
+    "handsInFrontOfPelvis": [
+     0.06,
+     0.25
+    ]
+   },
+   "controls": [
+    {
+     "key": "gap",
+     "label": "양손 간격",
+     "unit": "m",
+     "min": 0.02,
+     "max": 0.1,
+     "default": 0.04,
+     "levels": {
+      "weak": 0.03,
+      "mid": 0.05,
+      "strong": 0.09
+     },
+     "kind": "position",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "height",
+     "label": "높이",
+     "unit": "m",
+     "min": -0.06,
+     "max": 0.06,
+     "default": 0,
+     "levels": {
+      "weak": 0.02,
+      "mid": 0.04,
+      "strong": 0.06
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "C05"
+  },
+  "C06": {
+   "name": "볼콕",
+   "arms": [
+    "A05",
+    null
+   ],
+   "wrists": [
+    "W04",
+    null
+   ],
+   "fingers": [
+    "H06",
+    null
+   ],
+   "keep": "검지 끝과 볼 표면의 관계(볼 위치는 얼굴 메시에 광선을 쏴 측정)",
+   "relation": {
+    "indexTipToCheek": [
+     0.0,
+     0.012
+    ]
+   },
+   "controls": [
+    {
+     "key": "side",
+     "label": "볼콕 손",
+     "unit": "side",
+     "min": -1,
+     "max": 1,
+     "default": -1,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": true,
+     "dirs": [
+      "왼쪽",
+      "오른쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "press",
+     "label": "누르는 정도",
+     "unit": "m",
+     "min": -0.004,
+     "max": 0.008,
+     "default": 0.003,
+     "levels": {
+      "weak": 0.0,
+      "mid": 0.003,
+      "strong": 0.008
+     },
+     "kind": "contact",
+     "signed": true,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "tilt",
+     "label": "고개 갸웃(손 쪽)",
+     "unit": "deg",
+     "min": 0,
+     "max": 18,
+     "default": 10,
+     "levels": {
+      "weak": 5,
+      "mid": 10,
+      "strong": 18
+     },
+     "kind": "rotation",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "turn",
+     "label": "고개 돌림(찌르는 볼이 보이게)",
+     "unit": "deg",
+     "min": -10,
+     "max": 20,
+     "default": 8,
+     "levels": {
+      "weak": 4,
+      "mid": 8,
+      "strong": 20
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "C06"
+  },
+  "C07": {
+   "name": "허리에 손 얹기",
+   "arms": [
+    "A12",
+    null
+   ],
+   "wrists": [
+    "W05",
+    null
+   ],
+   "fingers": [
+    "H02",
+    null
+   ],
+   "keep": "손과 골반 옆의 접촉",
+   "relation": {
+    "palmToHip": [
+     0.0,
+     0.03
+    ]
+   },
+   "controls": [
+    {
+     "key": "side",
+     "label": "손",
+     "unit": "side",
+     "min": -1,
+     "max": 1,
+     "default": 1,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": true,
+     "dirs": [
+      "왼쪽",
+      "오른쪽",
+      "양쪽"
+     ],
+     "note": ""
+    }
+   ],
+   "id": "C07"
+  },
+  "C08": {
+   "name": "대파 잡기",
+   "arms": [
+    "A08",
+    null
+   ],
+   "wrists": [
+    "W05",
+    null
+   ],
+   "fingers": [
+    "H11",
+    null
+   ],
+   "keep": "손과 소품의 위치·방향·그립",
+   "relation": {
+    "propInHand": [
+     0.0,
+     0.02
+    ]
+   },
+   "prop": "leek",
+   "controls": [
+    {
+     "key": "side",
+     "label": "잡는 손",
+     "unit": "side",
+     "min": -1,
+     "max": 1,
+     "default": -1,
+     "levels": {
+      "weak": 1,
+      "mid": 1,
+      "strong": 1
+     },
+     "kind": "choice",
+     "signed": true,
+     "dirs": [
+      "왼쪽",
+      "오른쪽"
+     ],
+     "note": ""
+    },
+    {
+     "key": "tilt",
+     "label": "대파 기울기",
+     "unit": "deg",
+     "min": -40,
+     "max": 40,
+     "default": 10,
+     "levels": {
+      "weak": 10,
+      "mid": 20,
+      "strong": 40
+     },
+     "kind": "rotation",
+     "signed": true,
+     "dirs": null,
+     "note": ""
+    }
+   ],
+   "id": "C08"
+  },
+  "C09": {
+   "name": "GDG < > (추가 제안)",
+   "arms": [
+    "A06",
+    "A06"
+   ],
+   "wrists": [
+    "W02",
+    "W02"
+   ],
+   "fingers": [
+    "H05",
+    "H05"
+   ],
+   "keep": "입 양옆에서 브이를 옆으로 눕혀 < > 모양, 얼굴에서 살짝 띄움",
+   "relation": {
+    "tipToMouthCorner": [
+     0.012,
+     0.06
+    ],
+    "tipsApart": [
+     0.05,
+     0.16
+    ]
+   },
+   "controls": [
+    {
+     "key": "gap",
+     "label": "입꼬리에서 띄우는 거리",
+     "unit": "m",
+     "min": 0.01,
+     "max": 0.05,
+     "default": 0.025,
+     "levels": {
+      "weak": 0.015,
+      "mid": 0.025,
+      "strong": 0.04
+     },
+     "kind": "contact",
+     "signed": false,
+     "dirs": null,
+     "note": ""
+    },
+    {
+     "key": "height",
+     "label": "높이",
+     "unit": "m",
+     "min": -0.02,
+     "max": 0.03,
+     "default": 0.0,
+     "levels": {
+      "weak": 0.01,
+      "mid": 0.02,
+      "strong": 0.03
+     },
+     "kind": "position",
+     "signed": true,
+     "dirs": [
+      "위",
+      "아래"
+     ],
+     "note": ""
+    }
+   ],
+   "note": "요청 목록(C01~C08)에 없던 항목. v0.5 컬렉션 GDG를 잇는 추가 세트",
+   "id": "C09"
+  }
+ },
+ "expressions": {
+  "E00": {
+   "name": "기본",
+   "values": {},
+   "id": "E00"
+  },
+  "E01": {
+   "name": "미소",
+   "values": {
+    "happy": 0.35
+   },
+   "id": "E01"
+  },
+  "E02": {
+   "name": "> < 눈 (eye_hau)",
+   "values": {
+    "eye_hau": 1.0
+   },
+   "note": "모델 custom expression eye_hau 사용",
+   "id": "E02"
+  },
+  "E03": {
+   "name": "양눈 감기",
+   "values": {
+    "blink": 1.0
+   },
+   "id": "E03"
+  },
+  "E04": {
+   "name": "뽀뽀 대안",
+   "values": {
+    "blink": 1.0,
+    "ou": 0.8
+   },
+   "note": "입술 돌출 morph 없음",
+   "id": "E04"
+  },
+  "E05": {
+   "name": "부끄러움",
+   "values": {
+    "happy": 0.2,
+    "relaxed": 0.5
+   },
+   "id": "E05"
+  },
+  "E06": {
+   "name": "놀람 / 혀 대체",
+   "values": {
+    "aa": 0.6,
+    "surprised": 0.5
+   },
+   "id": "E06"
+  },
+  "E07": {
+   "name": "게슴츠레",
+   "values": {
+    "blink": 0.45,
+    "relaxed": 0.3
+   },
+   "id": "E07"
+  },
+  "E09": {
+   "name": "올려다보는 눈",
+   "values": {
+    "lookUp": 0.7
+   },
+   "id": "E09"
+  },
+  "E10": {
+   "name": "눈 크게 뜬 미소",
+   "values": {
+    "surprised": 0.0
+   },
+   "morphs": {
+    "びっくり": 0.35,
+    "わらい口": 0.0,
+    "∧": 0.8,
+    "にこり": 0.6
+   },
+   "note": "모델 원본 모프(びっくり·∧·にこり) 직접 사용: 눈은 뜨고 입·눈썹만 웃음",
+   "id": "E10"
+  },
+  "E11": {
+   "name": "눈 크게 뜬 활짝 웃음",
+   "values": {},
+   "morphs": {
+    "びっくり": 0.45,
+    "わらい口": 1.0,
+    "にこり": 0.7
+   },
+   "note": "원본 모프 びっくり(눈 크게)·わらい口(웃는 입)·にこり(웃는 눈썹). 눈은 감지 않음",
+   "id": "E11"
+  },
+  "E08": {
+   "name": "윙크 (미지원)",
+   "values": {},
+   "supported": false,
+   "note": "blinkLeft/Right 바인딩 없음",
+   "id": "E08"
+  }
+ },
+ "gazeTargets": {
+  "camera": "현재 보기 카메라",
+  "forward": "몸 기준 정면",
+  "leftHand": "왼손",
+  "rightHand": "오른손",
+  "person": "사람 프록시(앞 1.2m)",
+  "point": "지정 사물(좌표)"
+ },
+ "combos": {
+  "MV01": {
+   "base": {
+    "id": "B01",
+    "params": {
+     "footGap": 0.02
+    }
+   },
+   "torso": {
+    "T06": 15,
+    "T02": -0.02
+   },
+   "head": {
+    "N02": 14,
+    "N01": 0
+   },
+   "arms": {
+    "left": {
+     "id": "A02",
+     "params": {
+      "fwd": -0.06,
+      "side": 0.02,
+      "reach": 0.1
+     }
+    },
+    "right": {
+     "id": "A02",
+     "params": {
+      "fwd": -0.06,
+      "side": 0.02,
+      "reach": 0.1
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W02",
+     "params": {}
+    },
+    "right": {
+     "id": "W02",
+     "params": {}
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H02",
+     "params": {
+      "open": 1.0
+     }
+    },
+    "right": {
+     "id": "H02",
+     "params": {
+      "open": 1.0
+     }
+    }
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E00"
+   },
+   "camera": {
+    "view": "upper",
+    "position": [
+     0,
+     0.95,
+     4
+    ],
+    "framing": "tight-face",
+    "note": "얼굴이 화면 높이의 60% 이상"
+   },
+   "reference": {
+    "title": "모니터링",
+    "figmaNode": "1:12",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=1-12",
+    "images": [
+     "MV01_monitoring_a.png",
+     "MV01_monitoring_b.png",
+     "MV01_monitoring_c.png"
+    ],
+    "memo": "1. 약간 앞쪽으로 기울인 상체 2. 한쪽으로 꺽인 고개 , 눈 강조 3. 미쿠가 화면을 꽤 꽉 채움 4. 팔은 뒤로 쭉 빼기(엉덩이 쪽으로) 5. 손은 펴기",
+    "imageVsMemo": "이미지는 얼굴 클로즈업(어안 렌즈)이라 팔은 보이지 않음. 팔·손은 메모 기준. '눈 강조'는 표정 morph가 아니라 카메라 연출로 분리"
+   },
+   "meta": {
+    "id": "MV01",
+    "name": "모니터링",
+    "status": "시각 검수 완료",
+    "notes": "화면 점유율('꽉 채움')은 camera.framing 으로 별도 저장(관절 자세와 분리).",
+    "remaining": "팔을 뒤로 최대로 빼서 손 목표가 팔 길이를 7.6cm 넘음(자동 당김). '화면 꽉 채움'은 camera.framing 으로만 저장, 카메라 자동 구도 미구현. 눈 강조 morph 없음."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV02": {
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "torso": {
+    "T06": 18
+   },
+   "arms": {
+    "left": {
+     "id": "A03",
+     "params": {
+      "up": -0.03,
+      "side": -0.03,
+      "fwd": 0.04,
+      "elbow": -20
+     }
+    },
+    "right": {
+     "id": "A08",
+     "params": {
+      "up": 0.02,
+      "side": 0.06,
+      "fwd": -0.02,
+      "elbow": 30
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W05",
+     "params": {}
+    },
+    "right": {
+     "id": "W05",
+     "params": {
+      "flex": 20
+     }
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H04",
+     "params": {}
+    },
+    "right": {
+     "id": "H04",
+     "params": {}
+    }
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E02"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "미쿠미쿠하게 해줄게 v1",
+    "figmaNode": "2:22",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-22",
+    "images": [
+     "MV02_mikumiku_v1_a.png",
+     "MV02_mikumiku_v1_b.png"
+    ],
+    "memo": "1. 상체를 앞으로 숙이 모습 2. 얼굴은 정면 3. 팔은 애매하긴 한데, 춤 추듯, 비대칭으로 다르게 구부려진게 포인트 4. 다리는 안나와있어서 알 수 없지만 자연스럽게 서있게 5. 표정은 저 > < 표정",
+    "imageVsMemo": "이미지에는 마이크를 쥔 주먹. 마이크 소품은 제외(요청 목록에 없음)"
+   },
+   "meta": {
+    "id": "MV02",
+    "name": "미쿠미쿠하게 해줄게 v1",
+    "status": "시각 검수 완료",
+    "notes": "왼팔=얼굴 옆 높게, 오른팔=가슴 앞 낮게 → 비대칭.",
+    "remaining": "마이크 소품 제외. 비대칭 팔은 작성자 해석."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV03": {
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "torso": {
+    "T02": -0.12,
+    "T05": 25,
+    "T06": 23,
+    "T09": 24
+   },
+   "arms": {
+    "left": {
+     "id": "A13",
+     "params": {
+      "up": 0.08,
+      "fwd": -0.04,
+      "side": 0.035,
+      "reach": 0.13,
+      "elbow": -45
+     }
+    },
+    "right": {
+     "id": "A13",
+     "params": {
+      "up": 0.08,
+      "fwd": -0.098,
+      "side": 0.045,
+      "reach": 0.19,
+      "elbow": -45
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W07",
+     "params": {}
+    },
+    "right": {
+     "id": "W07",
+     "params": {}
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H02",
+     "params": {}
+    },
+    "right": {
+     "id": "H02",
+     "params": {}
+    }
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     1.5,
+     4
+    ]
+   },
+   "reference": {
+    "title": "미쿠미쿠하게 해줄게v2",
+    "figmaNode": "2:33",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-33",
+    "images": [
+     "MV03_mikumiku_v2_a.png",
+     "MV03_mikumiku_v2_b.png",
+     "MV03_mikumiku_v2_c.png"
+    ],
+    "memo": "1. 상반신을 ㅋ크게 숙이고, 엉덩이를 뒤로 뺸다. 2. 팔은 두 쪽다 엉덩이 반대쪽으로 피는데, 팔 높이가 약간 다르다. 3. 눈은 그냥 여러 개로 해도 될듯, 한쪽 눈 윙크, 게슴츠레, 초롱초롱 4. 얼굴은 카메라 보기",
+    "imageVsMemo": "이미지 한 장(a)은 한쪽 다리를 뒤로 든 자세. 메모에 다리 언급이 없어 양발 서기로 둠. 윙크는 모델 미지원 → E01 미소/E07 게슴츠레로 대체 가능"
+   },
+   "meta": {
+    "id": "MV03",
+    "name": "미쿠미쿠하게 해줄게 v2",
+    "status": "참고 이미지 비교 조정",
+    "notes": "B01 서기 + T09 고관절 접기 + A13 전방 밀기 + W07 사선 손바닥. 양쪽 팔 높이와 팔꿈치 방향을 개별 조절.",
+    "remaining": "윙크 미지원. 모델 비율과 의상 차이로 원본 완전 일치는 아님."
+   },
+   "bodyYaw": -72,
+   "head": {
+    "N02": 22,
+    "N01": -32,
+    "N03": 25
+   },
+   "legs": {
+    "left": {
+     "id": "L01",
+     "params": {
+      "footZ": 0.075,
+      "footX": -0.02
+     }
+    },
+    "right": {
+     "id": "L01",
+     "params": {
+      "footZ": 0.075,
+      "footX": -0.02
+     }
+    }
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV04": {
+   "base": {
+    "id": "B02",
+    "params": {
+     "supportSide": -1,
+     "shift": 0.03
+    }
+   },
+   "legs": {
+    "right": {
+     "id": "L01",
+     "params": {
+      "footX": -0.01
+     }
+    }
+   },
+   "coop": {
+    "id": "C03",
+    "params": {
+     "gap": 0.22,
+     "bend": 30
+    }
+   },
+   "head": {
+    "N02": -8
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "래빗홀",
+    "figmaNode": "2:44",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-44",
+    "images": [
+     "MV04_rabbithole_a.png",
+     "MV04_rabbithole_b.png",
+     "MV04_rabbithole_c.png"
+    ],
+    "memo": "1. 양 손 토끼 귀 (가장 중요함, 이거 부분은 바뀌면 안됨) , 근데 나중에 외계인 포즈를 만들때, 그냥 손가락만 하나만 펴기 vs 전부 펴기로 통잃가면 편할 듯 다리, 요염한 다리 느낌, 근데 이건 필수는 아니고",
+    "imageVsMemo": "외계인 제스처: 같은 C03 관계에서 손가락만 H06(하나 펴기) / H02(전부 펴기)로 바꾸는 방식 제안(추가 ID 불필요)"
+   },
+   "meta": {
+    "id": "MV04",
+    "name": "래빗홀",
+    "status": "시각 검수 완료",
+    "notes": "토끼 귀 관계(C03)를 세트로 고정. 다리는 B02 체중 이동으로 약하게 표현(필수 아님).",
+    "remaining": "토끼 귀 손가락은 편 손+손가락 뿌리 굽힘 근사. 요염한 다리는 B02 체중 이동으로 약하게만."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV05": {
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "legs": {
+    "left": {
+     "id": "L01",
+     "params": {}
+    },
+    "right": {
+     "id": "L07",
+     "params": {
+      "cross": 0.07,
+      "gapZ": 0.05
+     }
+    }
+   },
+   "torso": {
+    "T04": 6,
+    "T07": -5
+   },
+   "coop": {
+    "id": "C07",
+    "params": {
+     "side": 1
+    }
+   },
+   "arms": {
+    "right": {
+     "id": "A03",
+     "params": {
+      "up": 0.015,
+      "side": -0.015,
+      "fwd": 0.05,
+      "elbow": -30
+     }
+    }
+   },
+   "wrists": {
+    "right": {
+     "id": "W01",
+     "params": {
+      "faceCamera": 1,
+      "roll": -75,
+      "flex": 10,
+      "pron": 45
+     }
+    }
+   },
+   "fingers": {
+    "right": {
+     "id": "H07",
+     "params": {
+      "ringGap": 0.003
+     }
+    }
+   },
+   "head": {
+    "N02": 10
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "체리팝",
+    "figmaNode": "2:49",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-49",
+    "images": [
+     "MV05_cherrypop_a.png"
+    ],
+    "memo": "한쪽 손은 허리에 안착 한쪽 손은 얼굴쪽로 고개 위로 든 손은 ok 손가락 허리는 약간 삐딱 다리꼬기",
+    "imageVsMemo": "사용자 요청에 따라 OK 고리를 눈·이마 옆으로 배치하고 손가락이 얼굴 안쪽을 향하도록 구성."
+   },
+   "meta": {
+    "id": "MV05",
+    "name": "체리팝",
+    "status": "시각 검수 완료",
+    "notes": "기존 A03 얼굴 옆 팔 + W01 손목 안쪽 회전 + H07 OK 조합. 고리가 얼굴 눈·이마 옆에 오도록 손 목표 조절.",
+    "remaining": "다리 교차 무릎 간격 6.7cm로 겹침 경고(렌더상 관통은 보이지 않음). 골반 1.4cm 자동 하강."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV06": {
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "torso": {
+    "T02": -0.04,
+    "T05": 6
+   },
+   "arms": {
+    "left": {
+     "id": "A11",
+     "params": {
+      "fwd": 0.15,
+      "up": -0.14,
+      "elbow": -25,
+      "reach": -0.12
+     }
+    },
+    "right": {
+     "id": "A11",
+     "params": {
+      "fwd": 0.15,
+      "up": -0.14,
+      "elbow": -25,
+      "reach": -0.12
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W01",
+     "params": {}
+    },
+    "right": {
+     "id": "W01",
+     "params": {}
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H02",
+     "params": {}
+    },
+    "right": {
+     "id": "H02",
+     "params": {}
+    }
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "멜트",
+    "figmaNode": "2:55",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-55",
+    "images": [
+     "MV06_melt_a.png"
+    ],
+    "memo": "양 팔 벌리고 허그 포즈 골바은 살짝 뒤로 얼굴은 카메라쪽",
+    "imageVsMemo": null
+   },
+   "meta": {
+    "id": "MV06",
+    "name": "멜트",
+    "status": "시각 검수 완료",
+    "notes": "",
+    "remaining": "포옹 팔 끝이 팔 길이를 2.4cm 넘어 자동 당김."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV07": {
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "legs": {
+    "left": {
+     "id": "L01",
+     "params": {
+      "footZ": 0.05
+     }
+    },
+    "right": {
+     "id": "L01",
+     "params": {
+      "footZ": 0.05
+     }
+    }
+   },
+   "torso": {
+    "T02": -0.08,
+    "T05": 10,
+    "T06": 22
+   },
+   "coop": {
+    "id": "C06",
+    "params": {
+     "side": -1
+    }
+   },
+   "arms": {
+    "left": {
+     "id": "A11",
+     "params": {
+      "up": -0.06,
+      "fwd": 0.08
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W01",
+     "params": {}
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H03",
+     "params": {}
+    }
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E02"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "미라클 페인트",
+    "figmaNode": "2:60",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-60",
+    "images": [
+     "MV07_miracle_paint_a.png"
+    ],
+    "memo": "뒤로 골반이 빠진다 그애 따라 상체 숙임 발 도 그에 맞춰서 골반 방향과 반대로 앞으로 한쪽 손은 볼 콕 한쪽 손은 손 펼치기",
+    "imageVsMemo": "이미지 표정은 > < 로 보여 E02 적용"
+   },
+   "meta": {
+    "id": "MV07",
+    "name": "미라클 페인트",
+    "status": "시각 검수 완료",
+    "notes": "오른손 볼콕(C06), 왼손 펼치기(A11+H03), 발은 앞으로(L01 footZ).",
+    "remaining": "볼콕을 얼굴 메시에서 측정한 실제 볼 표면에 맞춤(이전 기준점은 턱 아래였음). 손 쪽으로 고개 갸웃 10°, 볼이 보이게 8° 돌림. 왼손 펼침 목표 2.7cm 당김."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV08": {
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "legs": {
+    "left": {
+     "id": "L01",
+     "params": {
+      "footX": -0.012
+     }
+    },
+    "right": {
+     "id": "L01",
+     "params": {
+      "footX": -0.012
+     }
+    }
+   },
+   "arms": {
+    "left": {
+     "id": "A01",
+     "params": {
+      "reach": 0.05,
+      "side": 0.01
+     }
+    },
+    "right": {
+     "id": "A09",
+     "params": {
+      "up": 0.08,
+      "side": -0.03,
+      "reach": 0.25
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W05",
+     "params": {}
+    },
+    "right": {
+     "id": "W01",
+     "params": {}
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H02",
+     "params": {
+      "open": 0.6
+     }
+    },
+    "right": {
+     "id": "H02",
+     "params": {}
+    }
+   },
+   "head": {
+    "N03": 25
+   },
+   "gaze": {
+    "target": "forward"
+   },
+   "expression": {
+    "id": "E09"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "심해 소녀",
+    "figmaNode": "2:68",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-68",
+    "images": [
+     "MV08_deep_sea_girl_a.png",
+     "MV08_deep_sea_girl_b.png"
+    ],
+    "memo": "하늘을 올려다 보는 얼굴 각도 한쪽 위로 뻗어야함 나머지 한쪽 손은, 별다른 포즈 취하지 않은채 그냥 아래로 쭉 펴져있기 다리는 매우 오므린 상태로 서 있ㄴ는 포즈",
+    "imageVsMemo": null
+   },
+   "meta": {
+    "id": "MV08",
+    "name": "심해 소녀",
+    "status": "시각 검수 완료",
+    "notes": "위를 보는 얼굴: N03 위 25° + 눈 lookUp(E09).",
+    "remaining": "위로 뻗은 팔은 최대 도달로 10.9cm 당김(=완전히 편 팔). 얼굴 위 25° + 눈 lookUp."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV09": {
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "wall": true,
+   "legs": {
+    "left": {
+     "id": "L01",
+     "params": {
+      "footX": -0.012,
+      "footZ": 0.06
+     }
+    },
+    "right": {
+     "id": "L01",
+     "params": {
+      "footX": -0.012,
+      "footZ": 0.06
+     }
+    }
+   },
+   "torso": {
+    "T02": -0.03,
+    "T06": -4
+   },
+   "coop": {
+    "id": "C04",
+    "params": {
+     "gap": 0.05,
+     "height": 0.0
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H01",
+     "params": {
+      "amount": 1.3
+     }
+    },
+    "right": {
+     "id": "H01",
+     "params": {
+      "amount": 1.3
+     }
+    }
+   },
+   "head": {
+    "N02": 6
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "월드 이즈 마인",
+    "figmaNode": "2:73",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-73",
+    "images": [
+     "MV09_world_is_mine_a.png"
+    ],
+    "memo": "살짝 기댈 때 나오는 포즈 양 손을 가슴 팍으로 모으기 손은 약간 덜 펴진 느낌 서 있기는 하는데 약간 기대는 느낌으로 다리 오므리기",
+    "imageVsMemo": "원본 이미지는 바닥에 누운(기댄) 자세. 메모는 '서 있기는 하는데 약간 기대는 느낌' → 서기+벽 기대기 변형으로 구현. 누운 원본 자세는 구현하지 않음(기본 자세 목록에 눕기 없음)"
+   },
+   "meta": {
+    "id": "MV09",
+    "name": "월드 이즈 마인 (메모 서기 변형)",
+    "status": "시각 검수 완료",
+    "notes": "벽 접촉 조건(wall) + 양손 가슴 앞 모으기(C04) + 덜 편 손(H01 1.3).",
+    "remaining": "메모의 '서서 기대는' 변형. 원본 이미지의 누운 자세는 구현하지 않음. 벽은 제작용 프록시이며 등-벽 접촉 메시 검증 아님."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV10": {
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "bodyYaw": -25,
+   "arms": {
+    "left": {
+     "id": "A01",
+     "params": {}
+    },
+    "right": {
+     "id": "A10",
+     "params": {
+      "up": 0.05,
+      "side": 0.03,
+      "reach": 0.05
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W05",
+     "params": {}
+    },
+    "right": {
+     "id": "W05",
+     "params": {}
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H01",
+     "params": {}
+    },
+    "right": {
+     "id": "H06",
+     "params": {}
+    }
+   },
+   "head": {
+    "N01": -35
+   },
+   "gaze": {
+    "target": "forward"
+   },
+   "expression": {
+    "id": "E00"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "연애재판",
+    "figmaNode": "2:78",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-78",
+    "images": [
+     "MV10_love_trial_a.png"
+    ],
+    "memo": "얼굴 은 옆 보기 판사봉은 없고 대신 그냥 손가락으로 삿대질 하는 느낌 나머지 손은 그냥 가만히",
+    "imageVsMemo": "판사봉 소품 제외(메모)"
+   },
+   "meta": {
+    "id": "MV10",
+    "name": "연애재판",
+    "status": "시각 검수 완료",
+    "notes": "몸 -25° + 머리 -35° = 카메라 기준 얼굴 옆 방향. 오른손 검지 가리키기.",
+    "remaining": "판사봉 제외. 몸 -25° + 머리 -35°로 얼굴 옆."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV11": {
+   "base": {
+    "id": "B01",
+    "params": {
+     "footGap": 0.06
+    }
+   },
+   "coop": {
+    "id": "C05",
+    "params": {
+     "gap": 0.03,
+     "height": 0.0
+    }
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E00"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "익명 M",
+    "figmaNode": "3:2",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=3-2",
+    "images": [
+     "MV11_anonymous_m_a.png"
+    ],
+    "memo": "다리는 약간 벌리고 서기 손은 치마 앞쪽으로 꼭 모으기 그냥 서있기",
+    "imageVsMemo": null
+   },
+   "meta": {
+    "id": "MV11",
+    "name": "익명 M",
+    "status": "문제 있음",
+    "notes": "",
+    "remaining": "양손을 치마 앞에 모으면 전완이 몸통 캡슐에 2.6cm 겹침(근사 검사). 렌더상 큰 관통은 보이지 않으나 미해결로 둠."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV12": {
+   "base": {
+    "id": "B13",
+    "params": {
+     "kneeBend": 0.57,
+     "footBack": 0.16,
+     "lean": 13,
+     "airHeight": 0.2,
+     "skirtFollow": 0
+    }
+   },
+   "arms": {
+    "left": {
+     "id": "A11",
+     "params": {
+      "side": -0.06,
+      "up": 0.015,
+      "fwd": 0.07,
+      "elbow": 0,
+      "reach": -0.01
+     }
+    },
+    "right": {
+     "id": "A11",
+     "params": {
+      "side": -0.06,
+      "up": 0.015,
+      "fwd": 0.07,
+      "elbow": 0,
+      "reach": -0.01
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W04",
+     "params": {}
+    },
+    "right": {
+     "id": "W04",
+     "params": {}
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H03",
+     "params": {}
+    },
+    "right": {
+     "id": "H03",
+     "params": {}
+    }
+   },
+   "head": {
+    "N01": 10,
+    "N03": 15,
+    "N02": -3
+   },
+   "gaze": {
+    "target": "forward"
+   },
+   "expression": {
+    "id": "E00"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "갯나리 해저담",
+    "figmaNode": "4:3",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=4-3",
+    "images": [
+     "MV12_sea_lily_a.png"
+    ],
+    "memo": "점프하는 듯한 자세 . 두 다리가 모두 골반 아래 즈음에 닿게 팔은 약간 벌리고 어정쩌아게 고개는 야간 밑에 보기",
+    "imageVsMemo": null
+   },
+   "meta": {
+    "id": "MV12",
+    "name": "갯나리 해저담",
+    "status": "시각 검수 완료",
+    "notes": "B13 공중 자세의 skirtFollow=0으로 치마 자연 낙하. L06 뒤로 접기+heelLift로 발 높이, anklePitch로 발목 방향을 조절.",
+    "remaining": "공중 자세라 바닥 접지 검사 대상 아님. 균형·물리 미검증."
+   },
+   "bodyYaw": -72,
+   "torso": {
+    "T05": 8,
+    "T06": 9,
+    "T08": -7
+   },
+   "legs": {
+    "left": {
+     "id": "L06",
+     "params": {
+      "thigh": 0.1,
+      "knee": 1,
+      "heelLift": 0.32,
+      "anklePitch": 120
+     }
+    },
+    "right": {
+     "id": "L06",
+     "params": {
+      "thigh": 0.13,
+      "knee": 1,
+      "heelLift": 0.29,
+      "anklePitch": 120
+     }
+    }
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV13": {
+   "base": {
+    "id": "B01",
+    "params": {
+     "footGap": 0.05
+    }
+   },
+   "coop": {
+    "id": "C07",
+    "params": {
+     "side": 1
+    }
+   },
+   "arms": {
+    "right": {
+     "id": "A04",
+     "params": {}
+    }
+   },
+   "wrists": {
+    "right": {
+     "id": "W04",
+     "params": {}
+    }
+   },
+   "fingers": {
+    "right": {
+     "id": "H02",
+     "params": {}
+    }
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E11"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "메스머라이저",
+    "figmaNode": "4:11",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=4-11",
+    "images": [
+     "MV13_mesmerizer_a.png",
+     "MV13_mesmerizer_b.png"
+    ],
+    "memo": "한쪽 손을 얼굴 충성 포즈 나모지 한쪽 손은 허라에다가 대기 서는 모습은 완전 다리를 모으지 않고, 자연스럽게 약간 벌려서 서있기",
+    "imageVsMemo": "이미지 a는 눈 옆 브이(V)로 보임. 메모·요청서는 '경례(충성)' → A04+H02 경례로 구현. 브이 변형은 오른손가락만 H05로 바꾸면 됨"
+   },
+   "meta": {
+    "id": "MV13",
+    "name": "메스머라이저",
+    "status": "시각 검수 완료",
+    "notes": "",
+    "remaining": "메모·요청서의 경례로 구현. 표정 E11(눈 크게 뜨고 웃는 입: 원본 모프 びっくり·わらい口·にこり). 이미지의 눈 옆 브이는 오른손가락만 H05로 바꾸면 됨."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV14": {
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "legs": {
+    "left": {
+     "id": "L01",
+     "params": {
+      "footX": -0.012
+     }
+    },
+    "right": {
+     "id": "L01",
+     "params": {
+      "footX": -0.012
+     }
+    }
+   },
+   "arms": {
+    "left": {
+     "id": "A08",
+     "params": {
+      "up": 0.03,
+      "side": 0.05,
+      "fwd": -0.125,
+      "elbow": -40
+     }
+    },
+    "right": {
+     "id": "A08",
+     "params": {
+      "up": 0.03,
+      "side": 0.05,
+      "fwd": -0.125,
+      "elbow": -40
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W01",
+     "params": {
+      "flex": 20
+     }
+    },
+    "right": {
+     "id": "W01",
+     "params": {
+      "flex": 20
+     }
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H04",
+     "params": {}
+    },
+    "right": {
+     "id": "H04",
+     "params": {}
+    }
+   },
+   "head": {
+    "N02": 6
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E05"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "지금 당장 윤회",
+    "figmaNode": "6:2",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=6-2",
+    "images": [
+     "MV14_rinne_a.png"
+    ],
+    "memo": "팔꿈치를 안쪽으로 모으고, 팔을 바깥쪽으로 빼기 주먹 쥐기 다리는 그냥 모아서 얼굴은 약간 부끄러운 느낌?",
+    "imageVsMemo": null
+   },
+   "meta": {
+    "id": "MV14",
+    "name": "지금 당장 윤회",
+    "status": "시각 검수 완료",
+    "notes": "A08 가슴 앞 팔을 몸 쪽으로 당기고(fwd -12.5cm) 팔꿈치 안쪽(elbow -40°), 주먹.",
+    "remaining": "팔꿈치 굽힘 154°로 팔토시 겹침 경고(렌더상 커프가 손목을 일부 가림)."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "MV15": {
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "arms": {
+    "left": {
+     "id": "A03",
+     "params": {
+      "up": -0.05,
+      "side": 0.06,
+      "fwd": 0.06,
+      "elbow": 60
+     }
+    },
+    "right": {
+     "id": "A03",
+     "params": {
+      "up": -0.03,
+      "side": 0.06,
+      "fwd": 0.05,
+      "elbow": 60
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W01",
+     "params": {
+      "roll": 90
+     }
+    },
+    "right": {
+     "id": "W01",
+     "params": {
+      "roll": 90
+     }
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H08",
+     "params": {}
+    },
+    "right": {
+     "id": "H08",
+     "params": {}
+    }
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E06"
+   },
+   "camera": {
+    "view": "front",
+    "position": [
+     0,
+     0.95,
+     4
+    ]
+   },
+   "reference": {
+    "title": "PPPP",
+    "figmaNode": "6:7",
+    "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=6-7",
+    "images": [
+     "MV15_pppp_a.png"
+    ],
+    "memo": "일반 기본 자세 표정 참고 사진 처럼 손가락 세개 펴고 팔 독특하게 펼치기",
+    "imageVsMemo": "이미지 확대 확인: 엄지·검지·중지 펴고 약지·새끼 접음(H08 수정). 팔은 어깨 높이로 팔꿈치를 바깥으로 들고 손은 얼굴 옆, 손가락이 얼굴 쪽을 향함. 혀 내민 표정 morph 없음 → E06 대체"
+   },
+   "meta": {
+    "id": "MV15",
+    "name": "PPPP",
+    "status": "시각 검수 완료",
+    "notes": "",
+    "remaining": "H08을 엄지·검지·중지로 수정(참고 이미지 확대 확인). 팔을 어깨 높이로 올리고 손가락이 얼굴 쪽. 혀 내민 표정 morph 없음(E06 대체)."
+   },
+   "schema": "micut-pose-combo/0.6"
+  },
+  "COL_GYARU": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_GYARU",
+    "name": "갸루 피스",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "arms": {
+    "right": {
+     "id": "A03",
+     "params": {
+      "up": -0.05,
+      "fwd": 0.06
+     }
+    }
+   },
+   "wrists": {
+    "right": {
+     "id": "W01",
+     "params": {
+      "roll": 90,
+      "faceCamera": 1
+     }
+    }
+   },
+   "fingers": {
+    "right": {
+     "id": "H05",
+     "params": {}
+    }
+   }
+  },
+  "COL_V": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_V",
+    "name": "브이",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "arms": {
+    "right": {
+     "id": "A03",
+     "params": {}
+    }
+   },
+   "wrists": {
+    "right": {
+     "id": "W01",
+     "params": {
+      "faceCamera": 1
+     }
+    }
+   },
+   "fingers": {
+    "right": {
+     "id": "H05",
+     "params": {}
+    }
+   }
+  },
+  "COL_HALF": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_HALF",
+    "name": "반하트",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "arms": {
+    "right": {
+     "id": "A03",
+     "params": {}
+    }
+   },
+   "wrists": {
+    "right": {
+     "id": "W01",
+     "params": {
+      "faceCamera": 1
+     }
+    }
+   },
+   "fingers": {
+    "right": {
+     "id": "H09",
+     "params": {}
+    }
+   }
+  },
+  "COL_HEART": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_HEART",
+    "name": "완전 하트",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "coop": {
+    "id": "C01",
+    "params": {}
+   }
+  },
+  "COL_WAVE": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_WAVE",
+    "name": "손 인사",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "arms": {
+    "right": {
+     "id": "A03",
+     "params": {
+      "up": 0.03,
+      "side": 0.04
+     }
+    }
+   },
+   "wrists": {
+    "right": {
+     "id": "W01",
+     "params": {
+      "faceCamera": 1
+     }
+    }
+   },
+   "fingers": {
+    "right": {
+     "id": "H03",
+     "params": {}
+    }
+   }
+  },
+  "COL_MIKU": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_MIKU",
+    "name": "미쿠 양팔",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "arms": {
+    "left": {
+     "id": "A11",
+     "params": {
+      "up": 0.15
+     }
+    },
+    "right": {
+     "id": "A11",
+     "params": {
+      "up": 0.15
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W01",
+     "params": {}
+    },
+    "right": {
+     "id": "W01",
+     "params": {}
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H03",
+     "params": {}
+    },
+    "right": {
+     "id": "H03",
+     "params": {}
+    }
+   }
+  },
+  "COL_KISS": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E04"
+   },
+   "meta": {
+    "id": "COL_KISS",
+    "name": "뽀뽀",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "arms": {
+    "right": {
+     "id": "A06",
+     "params": {}
+    }
+   },
+   "wrists": {
+    "right": {
+     "id": "W05",
+     "params": {}
+    }
+   },
+   "fingers": {
+    "right": {
+     "id": "H02",
+     "params": {}
+    }
+   }
+  },
+  "COL_CHEEK": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_CHEEK",
+    "name": "볼콕",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "coop": {
+    "id": "C06",
+    "params": {
+     "side": -1
+    }
+   }
+  },
+  "COL_FLOWER": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_FLOWER",
+    "name": "꽃받침",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "coop": {
+    "id": "C02",
+    "params": {}
+   }
+  },
+  "COL_GDG": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_GDG",
+    "name": "GDG 포즈",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "arms": {
+    "left": {
+     "id": "A06",
+     "params": {
+      "side": 0.04,
+      "fwd": 0.02
+     }
+    },
+    "right": {
+     "id": "A06",
+     "params": {
+      "side": 0.04,
+      "fwd": 0.02
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W01",
+     "params": {
+      "roll": -70,
+      "faceCamera": 1
+     }
+    },
+    "right": {
+     "id": "W01",
+     "params": {
+      "roll": -70,
+      "faceCamera": 1
+     }
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H05",
+     "params": {}
+    },
+    "right": {
+     "id": "H05",
+     "params": {}
+    }
+   }
+  },
+  "COL_ALIEN": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_ALIEN",
+    "name": "손가락으로 외계인 따라하기",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "arms": {
+    "left": {
+     "id": "A04",
+     "params": {
+      "side": 0.06,
+      "up": 0.03
+     }
+    },
+    "right": {
+     "id": "A04",
+     "params": {
+      "side": 0.06,
+      "up": 0.03
+     }
+    }
+   },
+   "wrists": {
+    "left": {
+     "id": "W01",
+     "params": {
+      "faceCamera": 1
+     }
+    },
+    "right": {
+     "id": "W01",
+     "params": {
+      "faceCamera": 1
+     }
+    }
+   },
+   "fingers": {
+    "left": {
+     "id": "H06",
+     "params": {}
+    },
+    "right": {
+     "id": "H06",
+     "params": {}
+    }
+   }
+  },
+  "COL_LEEK": {
+   "schema": "micut-pose-combo/0.6",
+   "base": {
+    "id": "B01",
+    "params": {}
+   },
+   "gaze": {
+    "target": "camera"
+   },
+   "expression": {
+    "id": "E01"
+   },
+   "meta": {
+    "id": "COL_LEEK",
+    "name": "대파 들기 · 시크릿",
+    "status": "시각 검토용",
+    "notes": "기존 컬렉션 12종 · v0.6 파츠 조합"
+   },
+   "coop": {
+    "id": "C08",
+    "params": {
+     "side": -1
+    }
+   }
+  }
+ },
+ "_source": "노션 '01-preset-library-import'·'02-pose-combinations-import' 스냅샷(2026-11-15)에서 옮김. 원본 파일을 받으면 교체"
+}

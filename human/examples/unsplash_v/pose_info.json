@@ -1,0 +1,655 @@
+{
+  "image": {
+    "file": "pub_oTweoxMKdkA.jpg",
+    "width": 683,
+    "height": 1024,
+    "original_size": [
+      3432,
+      5146
+    ],
+    "scale": 0.19899
+  },
+  "camera": {
+    "fx": 682.667,
+    "fy": 682.667,
+    "cx": 341.366,
+    "cy": 512.0,
+    "focal_35mm": 24.0,
+    "assumed": true
+  },
+  "person_id": "p0",
+  "user": {
+    "joints": [
+      {
+        "id": 0,
+        "name": "nose",
+        "px": [
+          392.5,
+          443.0
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.1225,
+          -0.3984,
+          -0.7046
+        ]
+      },
+      {
+        "id": 1,
+        "name": "left_eye_inner",
+        "px": [
+          429.0,
+          421.8
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.1611,
+          -0.4098,
+          -0.6931
+        ]
+      },
+      {
+        "id": 2,
+        "name": "left_eye",
+        "px": [
+          444.7,
+          432.9
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.1576,
+          -0.4106,
+          -0.6806
+        ]
+      },
+      {
+        "id": 3,
+        "name": "left_eye_outer",
+        "px": [
+          459.0,
+          443.9
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.1569,
+          -0.4126,
+          -0.6822
+        ]
+      },
+      {
+        "id": 4,
+        "name": "right_eye_inner",
+        "px": [
+          388.4,
+          394.6
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.1279,
+          -0.4383,
+          -0.7071
+        ]
+      },
+      {
+        "id": 5,
+        "name": "right_eye",
+        "px": [
+          372.8,
+          386.2
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.1312,
+          -0.4374,
+          -0.727
+        ]
+      },
+      {
+        "id": 6,
+        "name": "right_eye_outer",
+        "px": [
+          354.7,
+          378.8
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.1255,
+          -0.4244,
+          -0.7013
+        ]
+      },
+      {
+        "id": 7,
+        "name": "left_ear",
+        "px": [
+          472.0,
+          473.5
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.2336,
+          -0.3712,
+          -0.5462
+        ]
+      },
+      {
+        "id": 8,
+        "name": "right_ear",
+        "px": [
+          318.3,
+          389.2
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.031,
+          -0.4341,
+          -0.5555
+        ]
+      },
+      {
+        "id": 9,
+        "name": "mouth_left",
+        "px": [
+          396.3,
+          500.1
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.147,
+          -0.3682,
+          -0.6405
+        ]
+      },
+      {
+        "id": 10,
+        "name": "mouth_right",
+        "px": [
+          332.4,
+          473.4
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.089,
+          -0.3708,
+          -0.6715
+        ]
+      },
+      {
+        "id": 11,
+        "name": "left_shoulder",
+        "px": [
+          492.6,
+          605.6
+        ],
+        "visibility": 1.0,
+        "presence": 1.0,
+        "mp_world": [
+          0.2589,
+          -0.2469,
+          -0.401
+        ]
+      },
+      {
+        "id": 12,
+        "name": "right_shoulder",
+        "px": [
+          168.5,
+          476.0
+        ],
+        "visibility": 0.998,
+        "presence": 0.997,
+        "mp_world": [
+          -0.0148,
+          -0.4551,
+          -0.3347
+        ]
+      },
+      {
+        "id": 13,
+        "name": "left_elbow",
+        "px": [
+          660.5,
+          726.1
+        ],
+        "visibility": 0.972,
+        "presence": 0.92,
+        "mp_world": [
+          0.4335,
+          -0.1296,
+          -0.5638
+        ]
+      },
+      {
+        "id": 14,
+        "name": "right_elbow",
+        "px": [
+          3.5,
+          391.0
+        ],
+        "visibility": 0.535,
+        "presence": 0.878,
+        "mp_world": [
+          -0.1901,
+          -0.4996,
+          -0.4843
+        ]
+      },
+      {
+        "id": 15,
+        "name": "left_wrist",
+        "px": [
+          600.3,
+          629.8
+        ],
+        "visibility": 0.788,
+        "presence": 0.99,
+        "mp_world": [
+          0.3534,
+          -0.2268,
+          -0.658
+        ]
+      },
+      {
+        "id": 16,
+        "name": "right_wrist",
+        "px": [
+          -17.5,
+          342.7
+        ],
+        "visibility": 0.218,
+        "presence": 0.623,
+        "mp_world": [
+          -0.268,
+          -0.5649,
+          -0.6209
+        ]
+      },
+      {
+        "id": 17,
+        "name": "left_pinky",
+        "px": [
+          598.4,
+          592.0
+        ],
+        "visibility": 0.66,
+        "presence": 0.984,
+        "mp_world": [
+          0.3278,
+          -0.2787,
+          -0.6744
+        ]
+      },
+      {
+        "id": 18,
+        "name": "right_pinky",
+        "px": [
+          -38.7,
+          312.3
+        ],
+        "visibility": 0.161,
+        "presence": 0.441,
+        "mp_world": [
+          -0.2472,
+          -0.5935,
+          -0.6838
+        ]
+      },
+      {
+        "id": 19,
+        "name": "left_index",
+        "px": [
+          566.1,
+          558.7
+        ],
+        "visibility": 0.644,
+        "presence": 0.99,
+        "mp_world": [
+          0.3051,
+          -0.3134,
+          -0.6666
+        ]
+      },
+      {
+        "id": 20,
+        "name": "right_index",
+        "px": [
+          -2.7,
+          325.5
+        ],
+        "visibility": 0.161,
+        "presence": 0.608,
+        "mp_world": [
+          -0.1853,
+          -0.6064,
+          -0.6735
+        ]
+      },
+      {
+        "id": 21,
+        "name": "left_thumb",
+        "px": [
+          554.9,
+          573.8
+        ],
+        "visibility": 0.548,
+        "presence": 0.993,
+        "mp_world": [
+          0.3385,
+          -0.2285,
+          -0.6578
+        ]
+      },
+      {
+        "id": 22,
+        "name": "right_thumb",
+        "px": [
+          10.3,
+          346.8
+        ],
+        "visibility": 0.153,
+        "presence": 0.713,
+        "mp_world": [
+          -0.25,
+          -0.5682,
+          -0.6303
+        ]
+      },
+      {
+        "id": 23,
+        "name": "left_hip",
+        "px": [
+          326.2,
+          848.6
+        ],
+        "visibility": 0.99,
+        "presence": 0.994,
+        "mp_world": [
+          0.0807,
+          0.0152,
+          0.019
+        ]
+      },
+      {
+        "id": 24,
+        "name": "right_hip",
+        "px": [
+          170.6,
+          829.3
+        ],
+        "visibility": 0.99,
+        "presence": 0.992,
+        "mp_world": [
+          -0.0777,
+          -0.0192,
+          -0.02
+        ]
+      },
+      {
+        "id": 25,
+        "name": "left_knee",
+        "px": [
+          328.0,
+          1011.6
+        ],
+        "visibility": 0.024,
+        "presence": 0.703,
+        "mp_world": [
+          0.0737,
+          0.2929,
+          0.1661
+        ]
+      },
+      {
+        "id": 26,
+        "name": "right_knee",
+        "px": [
+          187.6,
+          1002.4
+        ],
+        "visibility": 0.015,
+        "presence": 0.637,
+        "mp_world": [
+          -0.0603,
+          0.2334,
+          0.1727
+        ]
+      },
+      {
+        "id": 27,
+        "name": "left_ankle",
+        "px": [
+          288.0,
+          1176.4
+        ],
+        "visibility": 0.019,
+        "presence": 0.698,
+        "mp_world": [
+          0.0567,
+          0.4571,
+          0.4355
+        ]
+      },
+      {
+        "id": 28,
+        "name": "right_ankle",
+        "px": [
+          157.3,
+          1196.8
+        ],
+        "visibility": 0.023,
+        "presence": 0.632,
+        "mp_world": [
+          -0.1122,
+          0.4793,
+          0.4583
+        ]
+      },
+      {
+        "id": 29,
+        "name": "left_heel",
+        "px": [
+          289.9,
+          1197.3
+        ],
+        "visibility": 0.034,
+        "presence": 0.563,
+        "mp_world": [
+          0.0395,
+          0.4659,
+          0.4712
+        ]
+      },
+      {
+        "id": 30,
+        "name": "right_heel",
+        "px": [
+          157.3,
+          1219.6
+        ],
+        "visibility": 0.031,
+        "presence": 0.627,
+        "mp_world": [
+          -0.1108,
+          0.495,
+          0.447
+        ]
+      },
+      {
+        "id": 31,
+        "name": "left_foot_index",
+        "px": [
+          228.5,
+          1238.6
+        ],
+        "visibility": 0.023,
+        "presence": 0.647,
+        "mp_world": [
+          0.0089,
+          0.4958,
+          0.464
+        ]
+      },
+      {
+        "id": 32,
+        "name": "right_foot_index",
+        "px": [
+          155.4,
+          1285.5
+        ],
+        "visibility": 0.015,
+        "presence": 0.54,
+        "mp_world": [
+          -0.108,
+          0.5314,
+          0.4152
+        ]
+      }
+    ],
+    "joints_note": {
+      "px": "683x1024 이미지 픽셀 (u 오른쪽, v 아래)",
+      "mp_world": "MediaPipe pose_world_landmarks 원본: m, 원점 = 양 엉덩이 중앙, x 오른쪽, y 아래, z 카메라에서 멀어짐 (Kalidokit 입력 그대로)",
+      "left/right": "사람 본인 기준 (정면 사진에서 left_*는 화면 오른쪽)"
+    },
+    "feet": {
+      "left_heel_px": [
+        289.9,
+        1197.3
+      ],
+      "right_heel_px": [
+        157.3,
+        1219.6
+      ],
+      "left_toe_px": [
+        228.5,
+        1238.6
+      ],
+      "right_toe_px": [
+        155.4,
+        1285.5
+      ],
+      "min_visibility": 0.015,
+      "feet_ok": false
+    },
+    "body_height_px": null,
+    "body_height_note": "인물 마스크 맨 윗줄 ~ 가장 낮은 뒤꿈치/발끝 관절 (정수리 관절 없음)",
+    "mask_png": "person_mask.png (255 = 사람)",
+    "world": null,
+    "hands": {
+      "left": {
+        "detected": true,
+        "gesture": "Victory",
+        "mp_gesture": "Victory",
+        "fingers": {
+          "index": true,
+          "middle": true,
+          "ring": false,
+          "pinky": false,
+          "thumb": true,
+          "tip_gap_ratio": 2.63
+        },
+        "raised": false,
+        "crop_px": [
+          323,
+          308,
+          796,
+          781
+        ]
+      },
+      "right": {
+        "detected": false,
+        "gesture": null,
+        "mp_gesture": null,
+        "fingers": null,
+        "raised": true,
+        "crop_px": null
+      },
+      "two_hand_heart": false
+    },
+    "face": {
+      "detected": true,
+      "preset": "happy",
+      "scores": {
+        "happy": 0.644,
+        "surprised": 0.143,
+        "angry": 0.008,
+        "sad": 0.003
+      },
+      "head_deg": {
+        "yaw": 8.7,
+        "pitch": 9.0,
+        "roll": 35.7
+      },
+      "blendshapes": {
+        "browDownLeft": 0.033,
+        "browDownRight": 0.012,
+        "browInnerUp": 0.137,
+        "browOuterUpLeft": 0.133,
+        "browOuterUpRight": 0.228,
+        "cheekPuff": 0.001,
+        "cheekSquintLeft": 0.0,
+        "cheekSquintRight": 0.0,
+        "eyeBlinkLeft": 0.176,
+        "eyeBlinkRight": 0.149,
+        "eyeLookDownLeft": 0.375,
+        "eyeLookDownRight": 0.385,
+        "eyeLookInLeft": 0.017,
+        "eyeLookInRight": 0.293,
+        "eyeLookOutLeft": 0.289,
+        "eyeLookOutRight": 0.008,
+        "eyeLookUpLeft": 0.035,
+        "eyeLookUpRight": 0.03,
+        "eyeSquintLeft": 0.309,
+        "eyeSquintRight": 0.313,
+        "eyeWideLeft": 0.012,
+        "eyeWideRight": 0.009,
+        "jawForward": 0.002,
+        "jawLeft": 0.002,
+        "jawOpen": 0.414,
+        "jawRight": 0.011,
+        "mouthClose": 0.0,
+        "mouthDimpleLeft": 0.053,
+        "mouthDimpleRight": 0.15,
+        "mouthFrownLeft": 0.003,
+        "mouthFrownRight": 0.003,
+        "mouthFunnel": 0.233,
+        "mouthLeft": 0.0,
+        "mouthLowerDownLeft": 0.929,
+        "mouthLowerDownRight": 0.882,
+        "mouthPressLeft": 0.008,
+        "mouthPressRight": 0.006,
+        "mouthPucker": 0.059,
+        "mouthRight": 0.001,
+        "mouthRollLower": 0.001,
+        "mouthRollUpper": 0.003,
+        "mouthShrugLower": 0.0,
+        "mouthShrugUpper": 0.015,
+        "mouthSmileLeft": 0.654,
+        "mouthSmileRight": 0.635,
+        "mouthStretchLeft": 0.025,
+        "mouthStretchRight": 0.011,
+        "mouthUpperUpLeft": 0.336,
+        "mouthUpperUpRight": 0.485,
+        "noseSneerLeft": 0.0,
+        "noseSneerRight": 0.0
+      },
+      "crop_px": [
+        130,
+        180,
+        655,
+        706
+      ]
+    },
+    "hands_face_note": "hands: 사람 본인 기준 좌/우. gesture = 손가락 랜드마크 규칙(Victory, Open_Palm, Closed_Fist) 또는 null, mp_gesture = MediaPipe 기본 분류기 결과(참고용, 불안정), fingers = 손가락별 펴짐, raised = 손목이 어깨보다 위, two_hand_heart = 양손 하트. face.preset은 VRM 1.0 표정 이름(happy/surprised/angry/sad/neutral). 규칙·임계값은 임시"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "tags": [
+    "outdoor",
+    "sea",
+    "sky"
+  ],
+  "probs": {
+    "place": {
+      "indoor": 0.001,
+      "outdoor": 0.999
+    },
+    "time": {
+      "day": 1.0,
+      "night": 0.0
+    },
+    "water": {
+      "sea": 0.999,
+      "lake": 0.0,
+      "none": 0.001
+    },
+    "sky": {
+      "sky": 0.914,
+      "none": 0.086
+    },
+    "stage": {
+      "stage": 0.001,
+      "none": 0.999
+    }
+  },
+  "model": {
+    "name": "ViT-B-32",
+    "pretrained": "laion2b_s34b_b79k"
+  },
+  "error": null
+}

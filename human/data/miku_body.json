@@ -1,0 +1,18 @@
+{
+ "_note": "미쿠(appearance-miku-vrm1) 몸 치수 근사. VRM 파일을 못 받아서 프리셋 라이브러리 v0.6.0 수치에서 역산하거나 추정한 값. candidates.py(팔 매칭)와 preview.py(확인 그림)가 함께 읽음. 실제 뼈 위치를 받으면 이 파일만 교체. 단위 m, 바닥 y=0, 서 있는 기본 자세",
+ "approx": true,
+ "height": {"value": 1.58, "basis": "팀 설정값(model_profile.json target_height_m)"},
+ "arm_length": {"value": 0.398, "basis": "역산: 저장 조합 MV01·MV06·MV08의 '손 목표가 팔 길이를 N cm 넘음' 기록 3건이 모두 0.398로 일치"},
+ "upper_arm": {"value": 0.199, "basis": "추정: 팔 길이의 절반(팔꿈치 위치는 그림용)"},
+ "shoulder_y": {"value": 1.24, "basis": "추정: A09(머리 위로, 토끼 귀)의 손이 어깨 +0.32 → 정수리 근처라는 점에서"},
+ "shoulder_half_width": {"value": 0.11, "basis": "추정(그림용). A01 내린 손이 어깨 바깥 0.065"},
+ "head_anchor_y": {"value": 1.33, "basis": "추정: A07(턱 아래) 손목이 기준점 -0.038, A04(이마 앞) +0.11 → 기준점은 턱보다 조금 위(목 윗부분)"},
+ "head_center_y": {"value": 1.43, "basis": "추정(그림용)"},
+ "head_radius": {"value": 0.12, "basis": "추정(그림용). 머리가 큰 체형"},
+ "chest_anchor_y": {"value": 1.09, "basis": "추정: A08(가슴 앞) 손목이 기준점 +0.06 → 명치~가슴 높이"},
+ "hips_anchor_y": {"value": 0.74, "basis": "추정: A12(허리에 얹기) 손목이 기준점 +0.29 → 허리 높이 약 1.03이 되도록. 사람보다 어깨~엉덩이 기준점 거리가 팔 길이에 비해 긺"},
+ "hip_joint_y": {"value": 0.78, "basis": "추정(그림용)"},
+ "hip_half_width": {"value": 0.07, "basis": "추정(그림용)"},
+ "knee_y": {"value": 0.42, "basis": "추정(그림용)"},
+ "ankle_y": {"value": 0.06, "basis": "추정(그림용)"}
+}

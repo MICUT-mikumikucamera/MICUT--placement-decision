@@ -1,0 +1,97 @@
+{
+ "_note": "노래 상징 포즈 ↔ 장면 태그 표 (초안). 포즈 자체는 presets_v060.json의 combos[ID]. tags가 빈 곡은 미정 → 팀과 채울 것. 지금 채운 태그는 곡 제목·메모에서 바로 읽히는 것만(심해 소녀·갯나리 해저담 = 바다, 월드 이즈 마인 = 벽 기대기 변형). 태그 이름은 scene_tags.py가 내는 이름과 같아야 함",
+ "tag_vocabulary": [
+  "seat",
+  "indoor",
+  "outdoor",
+  "sea",
+  "sky",
+  "night",
+  "stage",
+  "wall"
+ ],
+ "songs": {
+  "MV01": {
+   "title": "모니터링",
+   "status": "시각 검수 완료",
+   "tags": []
+  },
+  "MV02": {
+   "title": "미쿠미쿠하게 해줄게 v1",
+   "status": "시각 검수 완료",
+   "tags": []
+  },
+  "MV03": {
+   "title": "미쿠미쿠하게 해줄게 v2",
+   "status": "참고 이미지 비교 조정",
+   "tags": []
+  },
+  "MV04": {
+   "title": "래빗홀",
+   "status": "시각 검수 완료",
+   "tags": []
+  },
+  "MV05": {
+   "title": "체리팝",
+   "status": "시각 검수 완료",
+   "tags": []
+  },
+  "MV06": {
+   "title": "멜트",
+   "status": "시각 검수 완료",
+   "tags": []
+  },
+  "MV07": {
+   "title": "미라클 페인트",
+   "status": "시각 검수 완료",
+   "tags": []
+  },
+  "MV08": {
+   "title": "심해 소녀",
+   "status": "시각 검수 완료",
+   "tags": [
+    "sea",
+    "sky"
+   ]
+  },
+  "MV09": {
+   "title": "월드 이즈 마인 (메모 서기 변형)",
+   "status": "시각 검수 완료",
+   "tags": [
+    "wall"
+   ]
+  },
+  "MV10": {
+   "title": "연애재판",
+   "status": "시각 검수 완료",
+   "tags": []
+  },
+  "MV11": {
+   "title": "익명 M",
+   "status": "문제 있음",
+   "tags": []
+  },
+  "MV12": {
+   "title": "갯나리 해저담",
+   "status": "시각 검수 완료",
+   "tags": [
+    "sea"
+   ]
+  },
+  "MV13": {
+   "title": "메스머라이저",
+   "status": "시각 검수 완료",
+   "tags": []
+  },
+  "MV14": {
+   "title": "지금 당장 윤회",
+   "status": "시각 검수 완료",
+   "tags": []
+  },
+  "MV15": {
+   "title": "PPPP",
+   "status": "시각 검수 완료",
+   "tags": []
+  }
+ }
+}

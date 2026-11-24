@@ -1,0 +1,7 @@
+# 라벨 예시 (eval.py 입력). 내 사진용 라벨은 labels.csv로 따로 만들고 저장소에 올리지 않음.
+# photo = photos/ 안 파일 이름, split = tune(조절용) / test(시험용), people = 사진 속 사람 수
+# left/right = 사람 본인 기준 손동작: Victory / Open_Palm / Closed_Fist / none(해당 없음) / 빈 칸(모름)
+# heart = 양손 하트 1/0, face = happy / surprised / angry / sad / neutral / 빈 칸(모름)
+photo,split,people,left,right,heart,face,note
+pub_oTweoxMKdkA.jpg,tune,1,Victory,Victory,0,happy,Unsplash Brooke Cagle. 오른손 브이는 화면 끝에 걸림
+mp_pose.jpg,tune,1,,,0,,MediaPipe 샘플. 양팔 옆으로 벌림

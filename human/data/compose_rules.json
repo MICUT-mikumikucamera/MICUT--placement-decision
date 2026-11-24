@@ -1,0 +1,49 @@
+{
+  "_note": "단독샷 부품 조합 규칙(candidates.py from_scene). 후보 = 손짓 × 서는 자세 × 분위기. 장면 태그(scene_tags.py)가 손짓 순위와 분위기를 바꿈. 값은 전부 임시(사람이 판단해 넣은 것, 실제 미쿠 렌더로 확인 전). 파라미터 값은 presets_v060.json의 levels(weak/mid/strong) 중에서 고름 → tests/test_candidates.py가 범위 안인지 검사",
+  "gestures": [
+    {"id": "wave", "name": "손 인사", "tags": {"outdoor": 1, "sea": 1},
+     "parts": {"arms": {"left": {"id": "A01", "params": {}}, "right": {"id": "A03", "params": {}}},
+               "wrists": {"right": {"id": "W01", "params": {"faceCamera": 1}}},
+               "fingers": {"left": {"id": "H01", "params": {}}, "right": {"id": "H03", "params": {}}}}},
+    {"id": "hip_v", "name": "허리에 손 + 브이", "tags": {"indoor": 1, "stage": 1},
+     "parts": {"arms": {"left": {"id": "A12", "params": {}}, "right": {"id": "A03", "params": {}}},
+               "wrists": {"right": {"id": "W01", "params": {"faceCamera": 1}}},
+               "fingers": {"left": {"id": "H01", "params": {}}, "right": {"id": "H05", "params": {}}}}},
+    {"id": "hands_chest", "name": "가슴 앞 두 손 모으기", "tags": {"indoor": 1, "night": 1}, "expression": "E05",
+     "parts": {"coop": {"id": "C04", "params": {}}}},
+    {"id": "open_arms", "name": "양팔 벌리기", "tags": {"sky": 1, "sea": 1, "outdoor": 1, "stage": 1}, "expression": "E11", "seat": false,
+     "parts": {"arms": {"left": {"id": "A11", "params": {}}, "right": {"id": "A11", "params": {}}},
+               "wrists": {"left": {"id": "W01", "params": {}}, "right": {"id": "W01", "params": {}}},
+               "fingers": {"left": {"id": "H03", "params": {}}, "right": {"id": "H03", "params": {}}}}},
+    {"id": "point_sky", "name": "하늘 가리키기", "tags": {"sky": 2}, "head": {"N03": 15}, "seat": false,
+     "parts": {"arms": {"left": {"id": "A12", "params": {}}, "right": {"id": "A09", "params": {}}},
+               "fingers": {"left": {"id": "H01", "params": {}}, "right": {"id": "H06", "params": {}}}}},
+    {"id": "reach_out", "name": "손 내밀기", "tags": {"outdoor": 1, "sea": 1},
+     "parts": {"arms": {"left": {"id": "A01", "params": {}}, "right": {"id": "A10", "params": {}}},
+               "wrists": {"right": {"id": "W03", "params": {}}},
+               "fingers": {"left": {"id": "H01", "params": {}}, "right": {"id": "H02", "params": {}}}}},
+    {"id": "bunny", "name": "토끼 귀", "tags": {"indoor": 1, "stage": 1}, "expression": "E02",
+     "parts": {"coop": {"id": "C03", "params": {}}}},
+    {"id": "hands_low", "name": "몸 앞 낮게 두 손 모으기", "tags": {"seat": 2, "indoor": 1},
+     "parts": {"coop": {"id": "C05", "params": {}}}},
+    {"id": "point_camera", "name": "카메라 가리키기", "tags": {"stage": 2},
+     "parts": {"arms": {"left": {"id": "A12", "params": {}}, "right": {"id": "A10", "params": {}}},
+               "fingers": {"left": {"id": "H01", "params": {}}, "right": {"id": "H06", "params": {}}}}}
+  ],
+  "stances": [
+    {"id": "B01", "params": {}},
+    {"id": "B02", "params": {"supportSide": 1}},
+    {"id": "B03", "params": {"frontSide": -1}},
+    {"id": "B02", "params": {"supportSide": -1}}
+  ],
+  "moods": [
+    {"when": "stage", "expression": "E11", "head": {"N02": 7}},
+    {"when": "sky", "expression": "E10", "head": {"N03": 8}},
+    {"when": "sea", "expression": "E10", "head": {"N02": 7}},
+    {"when": "night", "expression": "E01", "head": {"N02": 7}},
+    {"when": "indoor", "expression": "E01", "head": {"N02": 14}},
+    {"when": null, "expression": "E01", "head": {"N02": 7}}
+  ],
+  "count": 4,
+  "score": {"base": 0.5, "per_tag": 0.05, "rank_step": 0.01}
+}

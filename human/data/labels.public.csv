@@ -1,0 +1,12 @@
+# 공개 사진(docs/photo_sources.md) 시험용 10장 라벨. 사진 설명 표를 보고 작성. 빈 칸 = 애매해서 채점 제외
+photo,split,people,left,right,heart,face,note
+pub_SN0tgealyys.jpg,test,,none,none,1,happy,머리 위 양손 하트(팔 전체). 배경에 흐린 사람 2명이라 사람 수는 제외
+pub_dx-ydx8FJwI.jpg,test,1,,,0,happy,느슨하게 쥔 손이라 손동작 제외
+pub_8U7HZ0BiAKE.jpg,test,1,none,none,0,neutral,의자에 앉음
+pub_Kkof6AgLPIQ.jpg,test,1,none,none,0,neutral,의자에 앉아 다리 꼼
+pub_IODEOz4kDTA.jpg,test,1,,none,0,,왼손은 주머니 속
+pub_cp0OklPokzs.jpg,test,2,,,0,,두 명. 추천 인물이 누구인지에 따라 손동작이 달라 제외
+pub_y9sCfjmnnaM.jpg,test,3,,,0,,세 명
+pub_OBP_KLYsXbc.jpg,test,0,,,,,공원 벤치
+pub_Ct_Fneq-wLY.jpg,test,0,,,,,모래사장
+pub_8T51V8xri94.jpg,test,1,none,none,0,happy,두 손을 가슴 앞에서 맞잡음
