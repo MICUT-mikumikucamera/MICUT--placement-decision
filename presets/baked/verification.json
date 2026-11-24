@@ -1,0 +1,265 @@
+{
+  "cases": [
+    {
+      "id": "MV01",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "5aa317b0c58090fc2a35b42fe1b9b7852653fa75e3e21b0bb0102df24172ff46"
+    },
+    {
+      "id": "MV02",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "e7b03225dd6eba4624534eac4691bf2008ac66f28e76e3b7a4b7755c1dfb4508"
+    },
+    {
+      "id": "MV03",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "6e77da9fa16fbe440c1c275121b5efc7f9a8509d4a456ef33ccac6cd33cb9363"
+    },
+    {
+      "id": "MV04",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "3dc72b1349368628808cc3ef139f2161a5d55e974140b8f24a26d153da4f3089"
+    },
+    {
+      "id": "MV05",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "4a3c7122533db1a954be8d0cfcb5fc789ccaacf8505ee2647b9b5cb125608dde"
+    },
+    {
+      "id": "MV06",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "a562db1cd31d8479121fce7284eed1d3821011ed0975f38f05236506ae4ffc6c"
+    },
+    {
+      "id": "MV07",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "19ad0ec6f90cea2d4478f7e9ca3aff7a4de1a3f5a747ff2b630d6841deaf6fb9"
+    },
+    {
+      "id": "MV08",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "8c43bd3f0d8a64516f8533a6f772c650ef454d407801a0cc770605b183be1d3f"
+    },
+    {
+      "id": "MV09",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "1995dd46dc4d9e99ceeae04a6e02bd0e5c6c9b6924cd72de348f3ff29e42ec13"
+    },
+    {
+      "id": "MV10",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "9332de0f26bf50ce268d8e1657152c017c83c7477fbd0749ff43114b2d08f321"
+    },
+    {
+      "id": "MV11",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "49d5bc50a4d8b237d4a4fe86bf0688c137ea9604695b7372ad1d2de9ac24c040"
+    },
+    {
+      "id": "MV12",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "e16c71a2d18254f9ef247247f761ba58bb82fa2dacfa523b0cb5d44feecefb8b"
+    },
+    {
+      "id": "MV13",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "10e597680010de175a2d6f73e511ee192e0b4c2314a7e620c4b9339242ef6758"
+    },
+    {
+      "id": "MV14",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "623d8292efc00793213f58e32c7097866c5c01c841c23f182e169ad26fb025e3"
+    },
+    {
+      "id": "MV15",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "c1ef10ea44dadf8c94a75dfacce5fbdc523edf1119d2c72fc844966295aea5e7"
+    },
+    {
+      "id": "COL_GYARU",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "9350059a166c96f86357528a9ff02eb705157296c47d2635fd12394e4062dff8"
+    },
+    {
+      "id": "COL_V",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "90ff5b5c49b22c9020355b85e359021ed978b67265384f422738fec1d0fa552c"
+    },
+    {
+      "id": "COL_HALF",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "1affbb4d238f71cdade7c279d867740016d0d209cf36ed825ff268156ed222da"
+    },
+    {
+      "id": "COL_HEART",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "144ae651bd5b1cc2aee31c4d3fdcf34524261d57df0005bf6b52b7fd4e27f023"
+    },
+    {
+      "id": "COL_WAVE",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "a1e53d1eb58504cdd3cb942739932bbded657ad277519cb48cc3871f6fde6dae"
+    },
+    {
+      "id": "COL_MIKU",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "9a40ee6efe79cb9ee2ccd7486d30ca7f6b5454985b7ce54e3347cc0ea8056b7d"
+    },
+    {
+      "id": "COL_KISS",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "fe570c873bedb2ae7d787a2953f80ed24ced2c00cc062ed38b8adb6c91a461cb"
+    },
+    {
+      "id": "COL_CHEEK",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "701513aad3e37fb91946a0b68143119ea354ebc599892237171c7b63094b5b74"
+    },
+    {
+      "id": "COL_FLOWER",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "27e57d779f920013afef35a9715c456ef1620fb5dad0ecf7ee00055c0d6cbc2b"
+    },
+    {
+      "id": "COL_GDG",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "4587af46be4c26f4fff76e405701e609a6b9831faefb598b12b363004cd30dcc"
+    },
+    {
+      "id": "COL_ALIEN",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "86f39947f7ccd68d150d7e80294365287f8b9b44e62f59ff481c2eae84f4b2bd"
+    },
+    {
+      "id": "COL_LEEK",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "7531fc5182e4fd5d00bb9afe628aa30ed5ed8db4d668ffe47b5ca3d9f6d342c8"
+    },
+    {
+      "id": "EX01",
+      "max_normalized_component_error": 0,
+      "bone_count": 51,
+      "finger_bone_count": 30,
+      "pixel_equal": true,
+      "preview_sha256": "e72dab06d38f7fb7d00be4203bc32438b6e1e83aa417c42a2e2894f5f3c485bb"
+    }
+  ],
+  "page_errors": [],
+  "sources": {
+    "library.json": "5709307af2f8aca06c9abe56ac2b283333158d587dfe179e1ff6821e30b1c8bd",
+    "engine.js": "f106d357b3c5de495fd1aee372af788ff275681d9edfaf9e4444db11e1333bfd",
+    "scene.js": "66330714108c9cffe32669e70e84650063a3c15580aaa9c151664ce3452531a2",
+    "sleeve.js": "6828e9bd6ca431e5cfa63c970d362752e15a40a50ed005d7f69277628300d3a1",
+    "model_profile.json": "22e8eb1e8321716129825bfb7ba777a09ab5547c4069a4094a925b5d0504050b",
+    "mv/index.json": "d004cd39c62c87d93db8bfc74ba9503090f2fc30110063ca8cdaaf1a830373da",
+    "mv/MV01.json": "941b054693526ae24ebd81adecd478441a2e745c1521f9174078075787ba1c11",
+    "mv/MV02.json": "e6a357b7f752ab1338f345fef2a06edfdd5d4893ecd78c92431078af84ee9573",
+    "mv/MV03.json": "5f2f52749a3053ed0b37f97f76d37292b4a648b5615e843074111ba8f4439c97",
+    "mv/MV04.json": "3e62f31c4080d2872b3f6fabb018eb783014659315535348667179a28f60ce21",
+    "mv/MV05.json": "8c0aeb9abf8a44517969a3ae7501cc4bc24d2e239cab7c4d13080eef37e7b284",
+    "mv/MV06.json": "45ad597f739483f19c3f79b7a703b91221c70fa16057a8170d253cbf17fd3948",
+    "mv/MV07.json": "98537c24fc190b8fbdf223f05a30423206a9b21f4eaf43a9c2847f300087bcaa",
+    "mv/MV08.json": "2d7cfc00da6adb75c535f35d4a56036282ba83d4d28d9f293a3969f7625ac899",
+    "mv/MV09.json": "1a12c188643c26f8e9966cac16a18698edf42ef78997f624f764af84b2a0a4fe",
+    "mv/MV10.json": "bfad9590faf9c9423cd8bcb36d10e63aca9865a44fcf7cbefb1effae2b9a910f",
+    "mv/MV11.json": "adcfa64aceb9601308e6f5d05a2bd8349b6783b18f8f995987d1536a19744b48",
+    "mv/MV12.json": "99c932c6420fa81bfa99fe2d68234c603154b727759e3af82eada140a6603fb6",
+    "mv/MV13.json": "4be7f9a77707bfa48c3a3018cd75d158276cd1c771874047f26a2d4d5725aa9c",
+    "mv/MV14.json": "a8a07d6e1008926c02366277b4375f680c136091d47db3c831cea4623cea01e7",
+    "mv/MV15.json": "106a947a8663689bb8e611bd5afa57480aa983aa228cfb502f995cc0d6268904",
+    "mv/COL_GYARU.json": "f77e69fa7f7dee04eb4a908405068e461dac4cab53035ae6977704fa2a973728",
+    "mv/COL_V.json": "7cb5fcedd0b3406e2d5e913ccdaa562b0f6d6fdade76eec1bff1a740c35dc30f",
+    "mv/COL_HALF.json": "eae9b0bd221e4943924d8bc5ff166fad38ff64f8df0566f7d1b980a8719be25b",
+    "mv/COL_HEART.json": "3490670d10e38d69187aaa546c841db6eb749b67ebcd6d71d7245df8462556a6",
+    "mv/COL_WAVE.json": "6f46f6217447b651177dfd8956aed1e81b5629073f9f1bec408150a7d4dc0cdc",
+    "mv/COL_MIKU.json": "c58e26da59fca88aa19808949be5e79d39a9e7286831aa446fe9c6f9f60ad04d",
+    "mv/COL_KISS.json": "81135a9898e7582abbe3d8ae1305be4f5f4de2382036e9e8712632dd29380966",
+    "mv/COL_CHEEK.json": "56b1bbd169a081aca59274551cf57af1162b06a2458a3afca1a323130bded139",
+    "mv/COL_FLOWER.json": "0338790623a7c71f5325842a1663a71ae3d249cf3fdd5ed330284f432947dd3e",
+    "mv/COL_GDG.json": "dedbdeb935914fda23a89bc7011d3db84f1b84de9df03643f26b246ebcf1f8cd",
+    "mv/COL_ALIEN.json": "b7d4439fd44eea30d566fccad5353159e1c222b7e305509cf16cc81a487ff3a1",
+    "mv/COL_LEEK.json": "ac136238cdeb579bd593db196d5185ff9320912e0b47d634f8d6b030ee13a178",
+    "mv/EX01.json": "46176d20f74321e5f68b1d3a5e020ffa1698ad0ad60095f0b57a9c84ffbeecfe"
+  }
+}

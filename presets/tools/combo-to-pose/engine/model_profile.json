@@ -1,0 +1,553 @@
+{
+  "id": "appearance-miku-vrm1",
+  "version": "0.4.0",
+  "source": "C:\\Users\\User\\Downloads\\miku.vrm",
+  "sha256": "d82699d2a913397d9761614c917a6305a6121f8654623c1197dcf3a13381a789",
+  "vrm_version": "1.0",
+  "model_name": "Appearance Miku",
+  "axes": {
+    "x": "캐릭터 왼쪽",
+    "y": "위",
+    "z": "앞"
+  },
+  "unit": "meter",
+  "scale": 1,
+  "humanoid": {
+    "chest": {
+      "node": 132,
+      "name": "UpperBody2"
+    },
+    "head": {
+      "node": 130,
+      "name": "Head"
+    },
+    "hips": {
+      "node": 136,
+      "name": "Center"
+    },
+    "leftEye": {
+      "node": 129,
+      "name": "Eye_L"
+    },
+    "leftFoot": {
+      "node": 5,
+      "name": "Ankle_L"
+    },
+    "leftHand": {
+      "node": 73,
+      "name": "Wrist_L"
+    },
+    "leftIndexDistal": {
+      "node": 70,
+      "name": "IndexFinger3_L"
+    },
+    "leftIndexIntermediate": {
+      "node": 71,
+      "name": "IndexFinger2_L"
+    },
+    "leftIndexProximal": {
+      "node": 72,
+      "name": "IndexFinger1_L"
+    },
+    "leftLittleDistal": {
+      "node": 61,
+      "name": "LittleFinger3_L"
+    },
+    "leftLittleIntermediate": {
+      "node": 62,
+      "name": "LittleFinger2_L"
+    },
+    "leftLittleProximal": {
+      "node": 63,
+      "name": "LittleFinger1_L"
+    },
+    "leftLowerArm": {
+      "node": 76,
+      "name": "Elbow_L"
+    },
+    "leftLowerLeg": {
+      "node": 6,
+      "name": "Knee_L"
+    },
+    "leftMiddleDistal": {
+      "node": 67,
+      "name": "MiddleFinger3_L"
+    },
+    "leftMiddleIntermediate": {
+      "node": 68,
+      "name": "MiddleFinger2_L"
+    },
+    "leftMiddleProximal": {
+      "node": 69,
+      "name": "MiddleFinger1_L"
+    },
+    "leftRingDistal": {
+      "node": 64,
+      "name": "RingFinger3_L"
+    },
+    "leftRingIntermediate": {
+      "node": 65,
+      "name": "RingFinger2_L"
+    },
+    "leftRingProximal": {
+      "node": 66,
+      "name": "RingFinger1_L"
+    },
+    "leftShoulder": {
+      "node": 80,
+      "name": "Shoulder_L"
+    },
+    "leftThumbDistal": {
+      "node": 58,
+      "name": "Thumb2_L"
+    },
+    "leftThumbMetacarpal": {
+      "node": 60,
+      "name": "Thumb0_L"
+    },
+    "leftThumbProximal": {
+      "node": 59,
+      "name": "Thumb1_L"
+    },
+    "leftUpperArm": {
+      "node": 78,
+      "name": "Arm_L"
+    },
+    "leftUpperLeg": {
+      "node": 7,
+      "name": "Leg_L"
+    },
+    "neck": {
+      "node": 131,
+      "name": "Neck"
+    },
+    "rightEye": {
+      "node": 128,
+      "name": "Eye_R"
+    },
+    "rightFoot": {
+      "node": 11,
+      "name": "Ankle_R"
+    },
+    "rightHand": {
+      "node": 48,
+      "name": "Wrist_R"
+    },
+    "rightIndexDistal": {
+      "node": 45,
+      "name": "IndexFinger3_R"
+    },
+    "rightIndexIntermediate": {
+      "node": 46,
+      "name": "IndexFinger2_R"
+    },
+    "rightIndexProximal": {
+      "node": 47,
+      "name": "IndexFinger1_R"
+    },
+    "rightLittleDistal": {
+      "node": 36,
+      "name": "LittleFinger3_R"
+    },
+    "rightLittleIntermediate": {
+      "node": 37,
+      "name": "LittleFinger2_R"
+    },
+    "rightLittleProximal": {
+      "node": 38,
+      "name": "LittleFinger1_R"
+    },
+    "rightLowerArm": {
+      "node": 51,
+      "name": "Elbow_R"
+    },
+    "rightLowerLeg": {
+      "node": 12,
+      "name": "Knee_R"
+    },
+    "rightMiddleDistal": {
+      "node": 42,
+      "name": "MiddleFinger3_R"
+    },
+    "rightMiddleIntermediate": {
+      "node": 43,
+      "name": "MiddleFinger2_R"
+    },
+    "rightMiddleProximal": {
+      "node": 44,
+      "name": "MiddleFinger1_R"
+    },
+    "rightRingDistal": {
+      "node": 39,
+      "name": "RingFinger3_R"
+    },
+    "rightRingIntermediate": {
+      "node": 40,
+      "name": "RingFinger2_R"
+    },
+    "rightRingProximal": {
+      "node": 41,
+      "name": "RingFinger1_R"
+    },
+    "rightShoulder": {
+      "node": 55,
+      "name": "Shoulder_R"
+    },
+    "rightThumbDistal": {
+      "node": 33,
+      "name": "Thumb2_R"
+    },
+    "rightThumbMetacarpal": {
+      "node": 35,
+      "name": "Thumb0_R"
+    },
+    "rightThumbProximal": {
+      "node": 34,
+      "name": "Thumb1_R"
+    },
+    "rightUpperArm": {
+      "node": 53,
+      "name": "Arm_R"
+    },
+    "rightUpperLeg": {
+      "node": 13,
+      "name": "Leg_R"
+    },
+    "spine": {
+      "node": 133,
+      "name": "UpperBody"
+    }
+  },
+  "expressions": {
+    "custom": {
+      "eye_hau": {
+        "isBinary": true,
+        "morphTargetBinds": [
+          {
+            "index": 21,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "pupil": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 44,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      }
+    },
+    "preset": {
+      "aa": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 3,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "angry": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 34,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "blink": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 18,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "blinkLeft": {
+        "isBinary": false,
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "blinkRight": {
+        "isBinary": false,
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "ee": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 6,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "happy": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 19,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "ih": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 4,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "lookDown": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 40,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "lookLeft": {
+        "isBinary": false,
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "lookRight": {
+        "isBinary": false,
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "lookUp": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 39,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "neutral": {
+        "isBinary": false,
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "oh": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 7,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "ou": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 5,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "relaxed": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 22,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "sad": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 32,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      },
+      "surprised": {
+        "isBinary": false,
+        "morphTargetBinds": [
+          {
+            "index": 23,
+            "node": 138,
+            "weight": 1.0
+          }
+        ],
+        "overrideBlink": "none",
+        "overrideLookAt": "none",
+        "overrideMouth": "none"
+      }
+    }
+  },
+  "lookAt": {
+    "offsetFromHeadBone": [
+      0.0,
+      0.0,
+      -0.0
+    ],
+    "rangeMapHorizontalInner": {
+      "inputMaxValue": 90.0,
+      "outputScale": 10.0
+    },
+    "rangeMapHorizontalOuter": {
+      "inputMaxValue": 90.0,
+      "outputScale": 10.0
+    },
+    "rangeMapVerticalDown": {
+      "inputMaxValue": 90.0,
+      "outputScale": 10.0
+    },
+    "rangeMapVerticalUp": {
+      "inputMaxValue": 90.0,
+      "outputScale": 10.0
+    },
+    "type": "expression"
+  },
+  "morph_targets": [
+    {
+      "mesh": 0,
+      "names": [
+        "mmd_sdef_c",
+        "mmd_sdef_r0",
+        "mmd_sdef_r1",
+        "あ",
+        "い",
+        "う",
+        "え",
+        "お",
+        "▲",
+        "∧",
+        "ω",
+        "ω□",
+        "ワ",
+        "ゆ",
+        "わらい口",
+        "叫び",
+        "えー",
+        "にやり",
+        "まばたき",
+        "笑い",
+        "ｷﾞｭｯ",
+        "はぅ",
+        "なごみ",
+        "びっくり",
+        "じと目",
+        "ｷﾘｯ",
+        "たれ目",
+        "つり目",
+        "笑い目",
+        "なぬ！",
+        "鼻線消し",
+        "真面目",
+        "困る",
+        "にこり",
+        "怒り",
+        "平行",
+        "近",
+        "離",
+        "短",
+        "上",
+        "下",
+        "前",
+        "下睫毛太",
+        "下睫毛消",
+        "瞳小",
+        "瞳縦",
+        "HL消1",
+        "HL消2"
+      ]
+    }
+  ],
+  "compatibility": "이 모델만 검증 대상",
+  "garment_profile": {
+    "model_specific": true,
+    "bone_names": [
+      "FrontSkirt_L",
+      "FrontSkirt_R",
+      "SideSkirt_L",
+      "SideSkirt_R",
+      "BackSkirt_L",
+      "BackSkirt_R"
+    ],
+    "controlled_bones": [
+      "FrontSkirt_L",
+      "FrontSkirt_R",
+      "SideSkirt_L",
+      "SideSkirt_R"
+    ],
+    "rest_pose_source": "VRM raw local quaternion at load",
+    "snapshot_space": "raw bone parent-local absolute quaternion xyzw",
+    "method": "허벅지 기준 목표 방향으로 1본 IK 회전. 길이 보존. 뒤쪽 2본은 기본 회전 유지.",
+    "physics": false
+  }
+}

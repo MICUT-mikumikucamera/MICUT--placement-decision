@@ -1,0 +1,23 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>MiCut v0.6 · 파츠 조합 편집기</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efefef;color:#151515;font:13px system-ui;display:grid;grid-template-columns:500px 1fr;height:100vh}
+aside{background:#fff;border-right:1px solid #bbb;padding:12px 14px;overflow:auto}h1{font-size:19px;margin:0 0 2px}small{color:#666;line-height:1.5}
+.sec{border-top:1px solid #ddd;padding:6px 0}.sec>summary{font-weight:700;font-size:14px;cursor:pointer;padding:4px 0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.part{border:1px solid #ddd;border-radius:6px;padding:6px;margin:4px 0}.ph{display:flex;gap:4px;align-items:center}.ph b{font-size:12px;white-space:nowrap}.ph select{flex:1;min-width:0;font-size:12px}
+.reset{padding:2px 6px}.ctrl{margin:5px 0}.ch{display:flex;justify-content:space-between;font-size:11.5px}.val{color:#333;font-variant-numeric:tabular-nums}.val.lim{color:#9a5b00;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:2px;margin:2px 0}.btns button{padding:2px 6px;font-size:11px}button.on{background:#222;color:#fff;border-color:#222}input[type=range]{width:100%}
+button{padding:5px 8px;margin:2px;background:#fff;border:1px solid #999;border-radius:4px;cursor:pointer}button:hover{background:#ddd}button.on:hover{background:#444}
+.row{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap}.row input[type=number]{width:70px}.hint{display:block;margin:4px 0}
+main{display:grid;grid-template-rows:auto auto 1fr;overflow:auto}header{padding:8px 14px;border-bottom:1px solid #bbb;background:#fff;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#bar select,#bar input{font-size:12px;padding:4px}label.file input{display:none}label.file{border:1px solid #999;border-radius:4px;padding:5px 8px;cursor:pointer;background:#fff}
+#state{font-weight:700;padding:3px 8px;border-radius:4px}#state.good{background:#dff3df}#state.warn{background:#fff1d6}#state.bad{background:#fde0e0}
+#views{padding:6px 14px;background:#fafafa;border-bottom:1px solid #ddd}#stage{display:flex;gap:10px;padding:10px;align-items:flex-start}
+#viewport canvas{display:block;max-width:100%;height:auto!important;border:1px solid #ccc}#ref{display:none;max-width:420px}body.compare #ref{display:block}#ref img{max-width:100%;max-height:380px;display:block;margin:6px 0;border:1px solid #ccc}
+#info{max-width:440px}#summary div{font-size:12px;margin:2px 0}#notices p{font-size:12px;margin:4px 0;line-height:1.45}.limited{color:#7a5300}.problem,.error{color:#a00;font-weight:600}.diff{color:#7a3d00}.st{font-size:12px}
+#msg{color:#245;font-size:12px}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","@pixiv/three-vrm":"/node_modules/@pixiv/three-vrm/lib/three-vrm.module.js"}}</script>
+<aside><h1>MiCut 파츠 조합 편집기</h1><small>v0.6.0 · Appearance Miku VRM 1.0 · 좌우 = 캐릭터 기준<br>v0.5.0 편집기 확장판. 값은 매번 기본 자세에서 다시 계산됩니다(누적 없음).</small><div id="parts"></div><p><a href="../v0.5.0/index.html">이전 v0.5</a> · <a href="./library.json">파츠 데이터</a> · <a href="./docs/PARTS.md">파츠 문서</a></p></aside>
+<main><header id="bar"><span id="state">모델 읽는 중…</span><label><input type="checkbox" id="refToggle"> 참고 이미지 나란히</label><span id="msg"></span></header><div id="views"></div>
+<div id="stage"><div id="viewport"></div><div id="ref"></div><div id="info"><div id="summary"></div><div id="notices"></div></div></div></main>
+<script type="module" src="./ui.js"></script></html>

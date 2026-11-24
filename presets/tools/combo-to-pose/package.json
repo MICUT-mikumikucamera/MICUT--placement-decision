@@ -1,0 +1,11 @@
+{
+  "name": "micut-combo-to-pose",
+  "private": true,
+  "type": "module",
+  "description": "combo (micut-pose-combo/0.6) -> pose_ref (workshop export entry) with the preset workshop engine",
+  "dependencies": {
+    "@pixiv/three-vrm": "3.5.5",
+    "three": "0.186.1",
+    "playwright": "1.64.1"
+  }
+}

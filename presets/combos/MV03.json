@@ -1,0 +1,110 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {}
+ },
+ "torso": {
+  "T02": -0.12,
+  "T05": 25,
+  "T06": 23,
+  "T09": 24
+ },
+ "arms": {
+  "left": {
+   "id": "A13",
+   "params": {
+    "up": 0.08,
+    "fwd": -0.04,
+    "side": 0.035,
+    "reach": 0.13,
+    "elbow": -45
+   }
+  },
+  "right": {
+   "id": "A13",
+   "params": {
+    "up": 0.08,
+    "fwd": -0.098,
+    "side": 0.045,
+    "reach": 0.19,
+    "elbow": -45
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W07",
+   "params": {}
+  },
+  "right": {
+   "id": "W07",
+   "params": {}
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H02",
+   "params": {}
+  },
+  "right": {
+   "id": "H02",
+   "params": {}
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E01"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   1.5,
+   4
+  ]
+ },
+ "reference": {
+  "title": "미쿠미쿠하게 해줄게v2",
+  "figmaNode": "2:33",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-33",
+  "images": [
+   "MV03_mikumiku_v2_a.png",
+   "MV03_mikumiku_v2_b.png",
+   "MV03_mikumiku_v2_c.png"
+  ],
+  "memo": "1. 상반신을 ㅋ크게 숙이고, 엉덩이를 뒤로 뺸다. 2. 팔은 두 쪽다 엉덩이 반대쪽으로 피는데, 팔 높이가 약간 다르다. 3. 눈은 그냥 여러 개로 해도 될듯, 한쪽 눈 윙크, 게슴츠레, 초롱초롱 4. 얼굴은 카메라 보기",
+  "imageVsMemo": "이미지 한 장(a)은 한쪽 다리를 뒤로 든 자세. 메모에 다리 언급이 없어 양발 서기로 둠. 윙크는 모델 미지원 → E01 미소/E07 게슴츠레로 대체 가능"
+ },
+ "meta": {
+  "id": "MV03",
+  "name": "미쿠미쿠하게 해줄게 v2",
+  "status": "참고 이미지 비교 조정",
+  "notes": "B01 서기 + T09 고관절 접기 + A13 전방 밀기 + W07 사선 손바닥. 양쪽 팔 높이와 팔꿈치 방향을 개별 조절.",
+  "remaining": "윙크 미지원. 모델 비율과 의상 차이로 원본 완전 일치는 아님."
+ },
+ "bodyYaw": -72,
+ "head": {
+  "N02": 22,
+  "N01": -32,
+  "N03": 25
+ },
+ "legs": {
+  "left": {
+   "id": "L01",
+   "params": {
+    "footZ": 0.075,
+    "footX": -0.02
+   }
+  },
+  "right": {
+   "id": "L01",
+   "params": {
+    "footZ": 0.075,
+    "footX": -0.02
+   }
+  }
+ }
+}

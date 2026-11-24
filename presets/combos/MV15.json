@@ -1,0 +1,82 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {}
+ },
+ "arms": {
+  "left": {
+   "id": "A03",
+   "params": {
+    "up": -0.05,
+    "side": 0.06,
+    "fwd": 0.06,
+    "elbow": 60
+   }
+  },
+  "right": {
+   "id": "A03",
+   "params": {
+    "up": -0.03,
+    "side": 0.06,
+    "fwd": 0.05,
+    "elbow": 60
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W01",
+   "params": {
+    "roll": 90
+   }
+  },
+  "right": {
+   "id": "W01",
+   "params": {
+    "roll": 90
+   }
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H08",
+   "params": {}
+  },
+  "right": {
+   "id": "H08",
+   "params": {}
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E06"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "PPPP",
+  "figmaNode": "6:7",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=6-7",
+  "images": [
+   "MV15_pppp_a.png"
+  ],
+  "memo": "일반 기본 자세 표정 참고 사진 처럼 손가락 세개 펴고 팔 독특하게 펼치기",
+  "imageVsMemo": "이미지 확대 확인: 엄지·검지·중지 펴고 약지·새끼 접음(H08 수정). 팔은 어깨 높이로 팔꿈치를 바깥으로 들고 손은 얼굴 옆, 손가락이 얼굴 쪽을 향함. 혀 내민 표정 morph 없음 → E06 대체"
+ },
+ "meta": {
+  "id": "MV15",
+  "name": "PPPP",
+  "status": "시각 검수 완료",
+  "notes": "",
+  "remaining": "H08을 엄지·검지·중지로 수정(참고 이미지 확대 확인). 팔을 어깨 높이로 올리고 손가락이 얼굴 쪽. 혀 내민 표정 morph 없음(E06 대체)."
+ }
+}

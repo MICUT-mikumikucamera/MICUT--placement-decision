@@ -1,0 +1,2906 @@
+{
+  "version": "0.5.0",
+  "parts": {
+    "B_STAND": {
+      "id": "B_STAND",
+      "name": "양발로 서기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.003,
+        0
+      ],
+      "footX": 0.048,
+      "footZ": 0,
+      "kneeX": 0.055,
+      "spine": [
+        0,
+        0,
+        0
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "leftFoot",
+        "rightFoot"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE",
+        "LEG_FORWARD",
+        "LEG_SIDE"
+      ],
+      "limits": [],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "B_CHAIR": {
+      "id": "B_CHAIR",
+      "name": "의자에 앉기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.36,
+        -0.25
+      ],
+      "footX": 0.05,
+      "footZ": 0.17,
+      "kneeX": 0.053,
+      "spine": [
+        4,
+        0,
+        0
+      ],
+      "seatHeight": 0.4525,
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "seat",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "environment": [
+        "floor",
+        "seat"
+      ],
+      "allowedLegs": [
+        "LEG_BASE",
+        "LEG_FORWARD",
+        "LEG_SIDE"
+      ],
+      "limits": [],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "B_SQUAT": {
+      "id": "B_SQUAT",
+      "name": "깊게 쭈그리기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.64,
+        -0.1
+      ],
+      "footX": 0.055,
+      "footZ": 0.04,
+      "kneeX": 0.055,
+      "spine": [
+        27,
+        0,
+        0
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "leftFoot",
+        "rightFoot"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE",
+        "LEG_SIDE"
+      ],
+      "limits": [],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "B_SHIFT": {
+      "id": "B_SHIFT",
+      "name": "한쪽 다리에 체중 싣기",
+      "category": "base",
+      "hipOffset": [
+        0.035,
+        -0.008,
+        0
+      ],
+      "footX": 0.065,
+      "footZ": 0,
+      "kneeX": 0.055,
+      "spine": [
+        0,
+        0,
+        0
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "leftFoot",
+        "rightFoot"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE",
+        "LEG_FORWARD",
+        "LEG_SIDE"
+      ],
+      "limits": [
+        "무게중심 안정성 미검증"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "B_STEP": {
+      "id": "B_STEP",
+      "name": "한 발 앞으로 내딛기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.003,
+        0
+      ],
+      "footX": 0.048,
+      "footZ": 0,
+      "kneeX": 0.055,
+      "spine": [
+        0,
+        0,
+        0
+      ],
+      "step": 0.1,
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "leftFoot",
+        "rightFoot"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE",
+        "LEG_FORWARD",
+        "LEG_SIDE"
+      ],
+      "limits": [],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "B_BEND": {
+      "id": "B_BEND",
+      "name": "살짝 무릎 굽히기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.055,
+        0
+      ],
+      "footX": 0.048,
+      "footZ": 0,
+      "kneeX": 0.055,
+      "spine": [
+        5,
+        0,
+        0
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "leftFoot",
+        "rightFoot"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE",
+        "LEG_FORWARD",
+        "LEG_SIDE"
+      ],
+      "limits": [],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "B_BALANCE": {
+      "id": "B_BALANCE",
+      "name": "한 발 균형 자세 · 안정성 미검증",
+      "category": "base",
+      "hipOffset": [
+        0.045,
+        -0.015,
+        0
+      ],
+      "footX": 0.048,
+      "footZ": 0,
+      "kneeX": 0.055,
+      "spine": [
+        0,
+        0,
+        0
+      ],
+      "liftDefault": [
+        0,
+        0.14,
+        0.06
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "leftFoot"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE",
+        "LEG_FORWARD",
+        "LEG_SIDE"
+      ],
+      "limits": [
+        "무게중심 안정성 미검증"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "B_EDGE": {
+      "id": "B_EDGE",
+      "name": "좌석 가장자리에 걸터앉기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.34,
+        -0.12
+      ],
+      "footX": 0.05,
+      "footZ": 0.22,
+      "kneeX": 0.053,
+      "spine": [
+        4,
+        0,
+        0
+      ],
+      "seatHeight": 0.4725,
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "seat",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "environment": [
+        "floor",
+        "seat"
+      ],
+      "allowedLegs": [
+        "LEG_BASE",
+        "LEG_FORWARD",
+        "LEG_SIDE"
+      ],
+      "limits": [],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "B_HIGH": {
+      "id": "B_HIGH",
+      "name": "높은 좌석 · 다리 늘어뜨리기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.09,
+        -0.25
+      ],
+      "footX": 0.05,
+      "footZ": 0.16,
+      "kneeX": 0.053,
+      "spine": [
+        4,
+        0,
+        0
+      ],
+      "footY": 0.27,
+      "seatHeight": 0.7225,
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "seat"
+      ],
+      "environment": [
+        "floor",
+        "seat"
+      ],
+      "allowedLegs": [
+        "LEG_BASE",
+        "LEG_FORWARD",
+        "LEG_SIDE"
+      ],
+      "limits": [],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "LEG_BASE": {
+      "id": "LEG_BASE",
+      "name": "베이스 기본",
+      "category": "leg",
+      "implementations": {
+        "B_STAND": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_SHIFT": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_STEP": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_BEND": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_BALANCE": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_CHAIR": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_EDGE": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_HIGH": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_SQUAT": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_LOW_KNEE": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_KNEEL": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_HEELS": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_FLOOR_FORWARD": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_FLOOR_SIDE": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        },
+        "B_WALL": {
+          "offset": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "lift": false,
+      "levels": [
+        0.5,
+        1
+      ],
+      "defaultLevel": 1,
+      "unit": "정의된 발목 목표 이동량의 배수; 실제 좌표 meter",
+      "requires": [],
+      "conditions": [],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperLeg",
+        "{side}LowerLeg",
+        "{side}Foot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "LEG_FORWARD": {
+      "id": "LEG_FORWARD",
+      "name": "발을 앞으로",
+      "category": "leg",
+      "implementations": {
+        "B_STAND": {
+          "offset": [
+            0,
+            0,
+            0.1
+          ]
+        },
+        "B_SHIFT": {
+          "offset": [
+            0,
+            0,
+            0.1
+          ]
+        },
+        "B_STEP": {
+          "offset": [
+            0,
+            0,
+            0.1
+          ]
+        },
+        "B_BEND": {
+          "offset": [
+            0,
+            0,
+            0.1
+          ]
+        },
+        "B_BALANCE": {
+          "offset": [
+            0,
+            0,
+            0.1
+          ]
+        },
+        "B_CHAIR": {
+          "offset": [
+            0,
+            0,
+            0.12
+          ]
+        },
+        "B_EDGE": {
+          "offset": [
+            0,
+            0,
+            0.12
+          ]
+        },
+        "B_HIGH": {
+          "offset": [
+            0,
+            0,
+            0.12
+          ]
+        }
+      },
+      "lift": false,
+      "levels": [
+        0.5,
+        1
+      ],
+      "defaultLevel": 1,
+      "unit": "정의된 발목 목표 이동량의 배수; 실제 좌표 meter",
+      "requires": [],
+      "conditions": [],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperLeg",
+        "{side}LowerLeg",
+        "{side}Foot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "LEG_SIDE": {
+      "id": "LEG_SIDE",
+      "name": "발을 옆으로",
+      "category": "leg",
+      "implementations": {
+        "B_STAND": {
+          "offset": [
+            0.045,
+            0,
+            0
+          ],
+          "kneeOffset": 0.04
+        },
+        "B_SHIFT": {
+          "offset": [
+            0.045,
+            0,
+            0
+          ],
+          "kneeOffset": 0.04
+        },
+        "B_STEP": {
+          "offset": [
+            0.045,
+            0,
+            0
+          ],
+          "kneeOffset": 0.04
+        },
+        "B_BEND": {
+          "offset": [
+            0.045,
+            0,
+            0
+          ],
+          "kneeOffset": 0.04
+        },
+        "B_CHAIR": {
+          "offset": [
+            0.045,
+            0,
+            0
+          ],
+          "kneeOffset": 0.04
+        },
+        "B_EDGE": {
+          "offset": [
+            0.045,
+            0,
+            0
+          ],
+          "kneeOffset": 0.04
+        },
+        "B_HIGH": {
+          "offset": [
+            0.045,
+            0,
+            0
+          ],
+          "kneeOffset": 0.04
+        },
+        "B_SQUAT": {
+          "offset": [
+            0.045,
+            0,
+            0
+          ],
+          "kneeOffset": 0.04
+        }
+      },
+      "lift": false,
+      "levels": [
+        0.5,
+        1
+      ],
+      "defaultLevel": 1,
+      "unit": "정의된 발목 목표 이동량의 배수; 실제 좌표 meter",
+      "requires": [],
+      "conditions": [],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperLeg",
+        "{side}LowerLeg",
+        "{side}Foot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "LEG_LIFT_FORWARD": {
+      "id": "LEG_LIFT_FORWARD",
+      "name": "앞으로 다리 살짝 들기",
+      "category": "leg",
+      "implementations": {
+        "B_STAND": {
+          "offset": [
+            0,
+            0.1,
+            0.2
+          ],
+          "footPitch": -8
+        },
+        "B_SHIFT": {
+          "offset": [
+            0,
+            0.1,
+            0.2
+          ],
+          "footPitch": -8
+        }
+      },
+      "lift": true,
+      "levels": [
+        0.5,
+        1
+      ],
+      "defaultLevel": 1,
+      "unit": "정의된 발목 목표 이동량의 배수; 실제 좌표 meter",
+      "requires": [
+        "oppositeFoot"
+      ],
+      "conditions": [
+        "균형 미검증 · 골반 지지쪽 이동"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperLeg",
+        "{side}LowerLeg",
+        "{side}Foot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "LEG_KNEE_UP": {
+      "id": "LEG_KNEE_UP",
+      "name": "앞으로 무릎 들어 올리기",
+      "category": "leg",
+      "implementations": {
+        "B_STAND": {
+          "offset": [
+            0,
+            0.28,
+            0.08
+          ],
+          "footPitch": -8
+        },
+        "B_SHIFT": {
+          "offset": [
+            0,
+            0.28,
+            0.08
+          ],
+          "footPitch": -8
+        }
+      },
+      "lift": true,
+      "levels": [
+        0.5,
+        1
+      ],
+      "defaultLevel": 1,
+      "unit": "정의된 발목 목표 이동량의 배수; 실제 좌표 meter",
+      "requires": [
+        "oppositeFoot"
+      ],
+      "conditions": [
+        "균형 미검증 · 골반 지지쪽 이동"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperLeg",
+        "{side}LowerLeg",
+        "{side}Foot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "LEG_LIFT_SIDE": {
+      "id": "LEG_LIFT_SIDE",
+      "name": "옆으로 다리 살짝 들기",
+      "category": "leg",
+      "implementations": {
+        "B_STAND": {
+          "offset": [
+            0.24,
+            0.08,
+            0
+          ],
+          "footPitch": -5
+        },
+        "B_SHIFT": {
+          "offset": [
+            0.24,
+            0.08,
+            0
+          ],
+          "footPitch": -5
+        }
+      },
+      "lift": true,
+      "levels": [
+        0.5,
+        1
+      ],
+      "defaultLevel": 1,
+      "unit": "정의된 발목 목표 이동량의 배수; 실제 좌표 meter",
+      "requires": [
+        "oppositeFoot"
+      ],
+      "conditions": [
+        "균형 미검증 · 골반 지지쪽 이동"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperLeg",
+        "{side}LowerLeg",
+        "{side}Foot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "LEG_BACK": {
+      "id": "LEG_BACK",
+      "name": "뒤로 다리 뻗어 들기",
+      "category": "leg",
+      "implementations": {
+        "B_STAND": {
+          "offset": [
+            0,
+            0.07,
+            -0.2
+          ],
+          "footPitch": 10
+        },
+        "B_SHIFT": {
+          "offset": [
+            0,
+            0.07,
+            -0.2
+          ],
+          "footPitch": 10
+        }
+      },
+      "lift": true,
+      "levels": [
+        0.5,
+        1
+      ],
+      "defaultLevel": 1,
+      "unit": "정의된 발목 목표 이동량의 배수; 실제 좌표 meter",
+      "requires": [
+        "oppositeFoot"
+      ],
+      "conditions": [
+        "균형 미검증 · 골반 지지쪽 이동"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperLeg",
+        "{side}LowerLeg",
+        "{side}Foot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "LEG_FOLD": {
+      "id": "LEG_FOLD",
+      "name": "무릎 뒤로 접어 발 들기",
+      "category": "leg",
+      "implementations": {
+        "B_STAND": {
+          "offset": [
+            0,
+            0.23,
+            -0.17
+          ],
+          "footPitch": 15
+        },
+        "B_SHIFT": {
+          "offset": [
+            0,
+            0.23,
+            -0.17
+          ],
+          "footPitch": 15
+        }
+      },
+      "lift": true,
+      "levels": [
+        0.5,
+        1
+      ],
+      "defaultLevel": 1,
+      "unit": "정의된 발목 목표 이동량의 배수; 실제 좌표 meter",
+      "requires": [
+        "oppositeFoot"
+      ],
+      "conditions": [
+        "균형 미검증 · 골반 지지쪽 이동"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperLeg",
+        "{side}LowerLeg",
+        "{side}Foot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "T_NEUTRAL": {
+      "id": "T_NEUTRAL",
+      "name": "기본",
+      "category": "torso",
+      "euler": [
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0.5,
+        1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "chest"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "T_FORWARD": {
+      "id": "T_FORWARD",
+      "name": "살짝 숙이기",
+      "category": "torso",
+      "euler": [
+        6,
+        0,
+        0
+      ],
+      "levels": [
+        0.5,
+        1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "chest"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "T_LEFT": {
+      "id": "T_LEFT",
+      "name": "왼쪽 기울이기",
+      "category": "torso",
+      "euler": [
+        0,
+        0,
+        -5
+      ],
+      "levels": [
+        0.5,
+        1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "chest"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "T_RIGHT": {
+      "id": "T_RIGHT",
+      "name": "오른쪽 기울이기",
+      "category": "torso",
+      "euler": [
+        0,
+        0,
+        5
+      ],
+      "levels": [
+        0.5,
+        1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "chest"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "T_TWIST_LEFT": {
+      "id": "T_TWIST_LEFT",
+      "name": "왼쪽 비틀기",
+      "category": "torso",
+      "euler": [
+        0,
+        8,
+        0
+      ],
+      "levels": [
+        0.5,
+        1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "chest"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "T_TWIST_RIGHT": {
+      "id": "T_TWIST_RIGHT",
+      "name": "오른쪽 비틀기",
+      "category": "torso",
+      "euler": [
+        0,
+        -8,
+        0
+      ],
+      "levels": [
+        0.5,
+        1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "chest"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "A_DOWN": {
+      "id": "A_DOWN",
+      "name": "편안하게 내리기",
+      "category": "arm",
+      "anchor": "shoulder",
+      "offset": [
+        0.065,
+        -0.375,
+        0.025
+      ],
+      "pole": [
+        0.22,
+        -0.2,
+        -0.1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperArm",
+        "{side}LowerArm"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "A_FACE": {
+      "id": "A_FACE",
+      "name": "얼굴 옆",
+      "category": "arm",
+      "anchor": "head",
+      "offset": [
+        0.22,
+        0.07,
+        0.12
+      ],
+      "pole": [
+        0.26,
+        -0.18,
+        0.08
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperArm",
+        "{side}LowerArm"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "A_REACH": {
+      "id": "A_REACH",
+      "name": "앞으로 내밀기",
+      "category": "arm",
+      "anchor": "shoulder",
+      "offset": [
+        0.04,
+        -0.06,
+        0.35
+      ],
+      "pole": [
+        0.2,
+        -0.18,
+        0.19
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperArm",
+        "{side}LowerArm"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "A_CHEST": {
+      "id": "A_CHEST",
+      "name": "가슴 앞",
+      "category": "arm",
+      "anchor": "chest",
+      "offset": [
+        0.11,
+        0.05,
+        0.25
+      ],
+      "pole": [
+        0.25,
+        -0.16,
+        0.1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperArm",
+        "{side}LowerArm"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "A_MOUTH": {
+      "id": "A_MOUTH",
+      "name": "입 근처",
+      "category": "arm",
+      "anchor": "head",
+      "offset": [
+        0.12,
+        -0.025,
+        0.14
+      ],
+      "pole": [
+        0.24,
+        -0.18,
+        0.1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperArm",
+        "{side}LowerArm"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "A_UP": {
+      "id": "A_UP",
+      "name": "머리 위",
+      "category": "arm",
+      "anchor": "shoulder",
+      "offset": [
+        0.08,
+        0.29,
+        0.1
+      ],
+      "pole": [
+        0.24,
+        0.12,
+        0.0
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperArm",
+        "{side}LowerArm"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "A_SIDE": {
+      "id": "A_SIDE",
+      "name": "옆으로 펼치기",
+      "category": "arm",
+      "anchor": "shoulder",
+      "offset": [
+        0.36,
+        0.0,
+        0.035
+      ],
+      "pole": [
+        0.2,
+        -0.1,
+        0.05
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperArm",
+        "{side}LowerArm"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "A_CHEEK": {
+      "id": "A_CHEEK",
+      "name": "볼 옆 손끝",
+      "category": "arm",
+      "anchor": "head",
+      "offset": [
+        0.085,
+        -0.055,
+        0.11
+      ],
+      "pole": [
+        0.24,
+        -0.17,
+        0.1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperArm",
+        "{side}LowerArm"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "A_CHIN": {
+      "id": "A_CHIN",
+      "name": "턱 아래",
+      "category": "arm",
+      "anchor": "head",
+      "offset": [
+        0.09,
+        -0.085,
+        0.13
+      ],
+      "pole": [
+        0.24,
+        -0.16,
+        0.1
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "{side}UpperArm",
+        "{side}LowerArm"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "W_AUTO": {
+      "id": "W_AUTO",
+      "name": "제스처 권장 방향",
+      "category": "wrist",
+      "mode": "auto",
+      "rollDegrees": [
+        -10,
+        0,
+        10
+      ],
+      "limits": "팔별 허용 모드 검사. 손목의 해부학적 전 가동범위 모델은 미구현",
+      "version": "0.5.0",
+      "controls": [
+        "{side}Hand"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "W_FRONT": {
+      "id": "W_FRONT",
+      "name": "손바닥 카메라 쪽",
+      "category": "wrist",
+      "mode": "front",
+      "rollDegrees": [
+        -10,
+        0,
+        10
+      ],
+      "limits": "팔별 허용 모드 검사. 손목의 해부학적 전 가동범위 모델은 미구현",
+      "version": "0.5.0",
+      "controls": [
+        "{side}Hand"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "W_IN": {
+      "id": "W_IN",
+      "name": "손바닥 안쪽",
+      "category": "wrist",
+      "mode": "in",
+      "rollDegrees": [
+        -10,
+        0,
+        10
+      ],
+      "limits": "팔별 허용 모드 검사. 손목의 해부학적 전 가동범위 모델은 미구현",
+      "version": "0.5.0",
+      "controls": [
+        "{side}Hand"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "W_DOWN": {
+      "id": "W_DOWN",
+      "name": "손바닥 아래",
+      "category": "wrist",
+      "mode": "down",
+      "rollDegrees": [
+        -10,
+        0,
+        10
+      ],
+      "limits": "팔별 허용 모드 검사. 손목의 해부학적 전 가동범위 모델은 미구현",
+      "version": "0.5.0",
+      "controls": [
+        "{side}Hand"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "H_RELAX": {
+      "id": "H_RELAX",
+      "name": "힘을 뺀 손",
+      "category": "finger",
+      "fingers": {
+        "Index": [
+          12,
+          15,
+          8
+        ],
+        "Middle": [
+          18,
+          20,
+          10
+        ],
+        "Ring": [
+          24,
+          26,
+          12
+        ],
+        "Little": [
+          30,
+          30,
+          15
+        ],
+        "Thumb": [
+          8,
+          12,
+          8
+        ]
+      },
+      "spread": {},
+      "recommendedWrist": "front",
+      "version": "0.5.0",
+      "controls": [
+        "{side}ThumbMetacarpal",
+        "{side}ThumbProximal",
+        "{side}ThumbDistal",
+        "{side}IndexProximal",
+        "{side}IndexIntermediate",
+        "{side}IndexDistal",
+        "{side}MiddleProximal",
+        "{side}MiddleIntermediate",
+        "{side}MiddleDistal",
+        "{side}RingProximal",
+        "{side}RingIntermediate",
+        "{side}RingDistal",
+        "{side}LittleProximal",
+        "{side}LittleIntermediate",
+        "{side}LittleDistal"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "H_V": {
+      "id": "H_V",
+      "name": "브이",
+      "category": "finger",
+      "fingers": {
+        "Index": [
+          2,
+          3,
+          2
+        ],
+        "Middle": [
+          2,
+          3,
+          2
+        ],
+        "Ring": [
+          65,
+          85,
+          55
+        ],
+        "Little": [
+          70,
+          90,
+          60
+        ],
+        "Thumb": [
+          30,
+          40,
+          25
+        ]
+      },
+      "spread": {
+        "Index": -12,
+        "Middle": 9,
+        "Thumb": 55
+      },
+      "recommendedWrist": "front",
+      "version": "0.5.0",
+      "controls": [
+        "{side}ThumbMetacarpal",
+        "{side}ThumbProximal",
+        "{side}ThumbDistal",
+        "{side}IndexProximal",
+        "{side}IndexIntermediate",
+        "{side}IndexDistal",
+        "{side}MiddleProximal",
+        "{side}MiddleIntermediate",
+        "{side}MiddleDistal",
+        "{side}RingProximal",
+        "{side}RingIntermediate",
+        "{side}RingDistal",
+        "{side}LittleProximal",
+        "{side}LittleIntermediate",
+        "{side}LittleDistal"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "H_OPEN": {
+      "id": "H_OPEN",
+      "name": "펼친 손",
+      "category": "finger",
+      "fingers": {
+        "Index": [
+          2,
+          3,
+          2
+        ],
+        "Middle": [
+          1,
+          2,
+          1
+        ],
+        "Ring": [
+          3,
+          4,
+          2
+        ],
+        "Little": [
+          5,
+          5,
+          3
+        ],
+        "Thumb": [
+          0,
+          5,
+          3
+        ]
+      },
+      "spread": {
+        "Index": -7,
+        "Middle": 0,
+        "Ring": 6,
+        "Little": 12,
+        "Thumb": -15
+      },
+      "recommendedWrist": "front",
+      "version": "0.5.0",
+      "controls": [
+        "{side}ThumbMetacarpal",
+        "{side}ThumbProximal",
+        "{side}ThumbDistal",
+        "{side}IndexProximal",
+        "{side}IndexIntermediate",
+        "{side}IndexDistal",
+        "{side}MiddleProximal",
+        "{side}MiddleIntermediate",
+        "{side}MiddleDistal",
+        "{side}RingProximal",
+        "{side}RingIntermediate",
+        "{side}RingDistal",
+        "{side}LittleProximal",
+        "{side}LittleIntermediate",
+        "{side}LittleDistal"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "H_INDEX": {
+      "id": "H_INDEX",
+      "name": "검지만 펴기",
+      "category": "finger",
+      "fingers": {
+        "Index": [
+          0,
+          2,
+          2
+        ],
+        "Middle": [
+          70,
+          85,
+          55
+        ],
+        "Ring": [
+          75,
+          90,
+          55
+        ],
+        "Little": [
+          75,
+          90,
+          55
+        ],
+        "Thumb": [
+          30,
+          40,
+          25
+        ]
+      },
+      "spread": {
+        "Thumb": 55
+      },
+      "recommendedWrist": "front",
+      "version": "0.5.0",
+      "controls": [
+        "{side}ThumbMetacarpal",
+        "{side}ThumbProximal",
+        "{side}ThumbDistal",
+        "{side}IndexProximal",
+        "{side}IndexIntermediate",
+        "{side}IndexDistal",
+        "{side}MiddleProximal",
+        "{side}MiddleIntermediate",
+        "{side}MiddleDistal",
+        "{side}RingProximal",
+        "{side}RingIntermediate",
+        "{side}RingDistal",
+        "{side}LittleProximal",
+        "{side}LittleIntermediate",
+        "{side}LittleDistal"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "H_FIST": {
+      "id": "H_FIST",
+      "name": "주먹",
+      "category": "finger",
+      "fingers": {
+        "Index": [
+          65,
+          80,
+          55
+        ],
+        "Middle": [
+          70,
+          85,
+          55
+        ],
+        "Ring": [
+          75,
+          90,
+          55
+        ],
+        "Little": [
+          75,
+          90,
+          55
+        ],
+        "Thumb": [
+          30,
+          40,
+          25
+        ]
+      },
+      "spread": {
+        "Thumb": 55
+      },
+      "recommendedWrist": "front",
+      "version": "0.5.0",
+      "controls": [
+        "{side}ThumbMetacarpal",
+        "{side}ThumbProximal",
+        "{side}ThumbDistal",
+        "{side}IndexProximal",
+        "{side}IndexIntermediate",
+        "{side}IndexDistal",
+        "{side}MiddleProximal",
+        "{side}MiddleIntermediate",
+        "{side}MiddleDistal",
+        "{side}RingProximal",
+        "{side}RingIntermediate",
+        "{side}RingDistal",
+        "{side}LittleProximal",
+        "{side}LittleIntermediate",
+        "{side}LittleDistal"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "H_HALF": {
+      "id": "H_HALF",
+      "name": "한 손 반하트 · 형태 검토",
+      "category": "finger",
+      "fingers": {
+        "Index": [
+          35,
+          45,
+          45
+        ],
+        "Middle": [
+          8,
+          60,
+          50
+        ],
+        "Ring": [
+          12,
+          65,
+          55
+        ],
+        "Little": [
+          18,
+          70,
+          60
+        ],
+        "Thumb": [
+          0,
+          10,
+          8
+        ]
+      },
+      "spread": {
+        "Thumb": -15
+      },
+      "recommendedWrist": "in",
+      "version": "0.5.0",
+      "controls": [
+        "{side}ThumbMetacarpal",
+        "{side}ThumbProximal",
+        "{side}ThumbDistal",
+        "{side}IndexProximal",
+        "{side}IndexIntermediate",
+        "{side}IndexDistal",
+        "{side}MiddleProximal",
+        "{side}MiddleIntermediate",
+        "{side}MiddleDistal",
+        "{side}RingProximal",
+        "{side}RingIntermediate",
+        "{side}RingDistal",
+        "{side}LittleProximal",
+        "{side}LittleIntermediate",
+        "{side}LittleDistal"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1",
+      "jointEuler": {
+        "ThumbMetacarpal": [
+          76,
+          -11,
+          -27
+        ],
+        "ThumbProximal": [
+          0,
+          0,
+          -84.5
+        ],
+        "ThumbDistal": [
+          0,
+          0,
+          -57.5
+        ]
+      }
+    },
+    "H_GYARU": {
+      "id": "H_GYARU",
+      "name": "갸루 피스 · 아래로 향한 브이",
+      "category": "finger",
+      "fingers": {
+        "Index": [
+          2,
+          3,
+          2
+        ],
+        "Middle": [
+          2,
+          3,
+          2
+        ],
+        "Ring": [
+          65,
+          85,
+          55
+        ],
+        "Little": [
+          70,
+          90,
+          60
+        ],
+        "Thumb": [
+          30,
+          40,
+          25
+        ]
+      },
+      "spread": {
+        "Index": -17,
+        "Middle": 12,
+        "Thumb": 55
+      },
+      "recommendedWrist": "gyaru",
+      "version": "0.5.0",
+      "controls": [
+        "{side}ThumbMetacarpal",
+        "{side}ThumbProximal",
+        "{side}ThumbDistal",
+        "{side}IndexProximal",
+        "{side}IndexIntermediate",
+        "{side}IndexDistal",
+        "{side}MiddleProximal",
+        "{side}MiddleIntermediate",
+        "{side}MiddleDistal",
+        "{side}RingProximal",
+        "{side}RingIntermediate",
+        "{side}RingDistal",
+        "{side}LittleProximal",
+        "{side}LittleIntermediate",
+        "{side}LittleDistal"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "H_HEART": {
+      "id": "H_HEART",
+      "name": "양손 하트용 굽힘",
+      "category": "finger",
+      "fingers": {
+        "Index": [
+          35,
+          45,
+          45
+        ],
+        "Middle": [
+          15,
+          50,
+          50
+        ],
+        "Ring": [
+          20,
+          55,
+          55
+        ],
+        "Little": [
+          25,
+          60,
+          60
+        ],
+        "Thumb": [
+          0,
+          5,
+          5
+        ]
+      },
+      "spread": {
+        "Thumb": 30
+      },
+      "recommendedWrist": "in",
+      "version": "0.5.0",
+      "controls": [
+        "{side}ThumbMetacarpal",
+        "{side}ThumbProximal",
+        "{side}ThumbDistal",
+        "{side}IndexProximal",
+        "{side}IndexIntermediate",
+        "{side}IndexDistal",
+        "{side}MiddleProximal",
+        "{side}MiddleIntermediate",
+        "{side}MiddleDistal",
+        "{side}RingProximal",
+        "{side}RingIntermediate",
+        "{side}RingDistal",
+        "{side}LittleProximal",
+        "{side}LittleIntermediate",
+        "{side}LittleDistal"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "left/right",
+      "modelProfile": "appearance-miku-vrm1",
+      "jointEuler": {
+        "ThumbMetacarpal": [
+          76,
+          -11,
+          -27
+        ],
+        "ThumbProximal": [
+          0,
+          0,
+          -84.5
+        ],
+        "ThumbDistal": [
+          0,
+          0,
+          -57.5
+        ]
+      }
+    },
+    "N_NEUTRAL": {
+      "id": "N_NEUTRAL",
+      "name": "기본",
+      "category": "head",
+      "euler": [
+        0,
+        0,
+        0
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "head"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "N_TILT_LEFT": {
+      "id": "N_TILT_LEFT",
+      "name": "왼쪽 갸웃",
+      "category": "head",
+      "euler": [
+        0,
+        0,
+        -7
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "head"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "N_TILT_RIGHT": {
+      "id": "N_TILT_RIGHT",
+      "name": "오른쪽 갸웃",
+      "category": "head",
+      "euler": [
+        0,
+        0,
+        7
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "head"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "N_LEFT": {
+      "id": "N_LEFT",
+      "name": "왼쪽 돌림",
+      "category": "head",
+      "euler": [
+        0,
+        15,
+        0
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "head"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "N_RIGHT": {
+      "id": "N_RIGHT",
+      "name": "오른쪽 돌림",
+      "category": "head",
+      "euler": [
+        0,
+        -15,
+        0
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "head"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "N_UP": {
+      "id": "N_UP",
+      "name": "살짝 위",
+      "category": "head",
+      "euler": [
+        -8,
+        0,
+        0
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "head"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "N_DOWN": {
+      "id": "N_DOWN",
+      "name": "살짝 아래",
+      "category": "head",
+      "euler": [
+        8,
+        0,
+        0
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "head"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "G_CAMERA": {
+      "id": "G_CAMERA",
+      "name": "카메라 위치 목표",
+      "category": "gaze",
+      "mode": "camera",
+      "limits": "머리 추적 방식. 수평 눈 morph 연결 없음. 고개 회전은 ±25도 내에서 합성",
+      "version": "0.5.0",
+      "controls": [
+        "head"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "G_TARGET": {
+      "id": "G_TARGET",
+      "name": "지정 위치 목표",
+      "category": "gaze",
+      "mode": "target",
+      "limits": "머리 추적 방식. 수평 눈 morph 연결 없음. 고개 회전은 ±25도 내에서 합성",
+      "version": "0.5.0",
+      "controls": [
+        "head"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "G_FORWARD": {
+      "id": "G_FORWARD",
+      "name": "몸 기준 정면",
+      "category": "gaze",
+      "mode": "forward",
+      "limits": "머리 추적 방식. 수평 눈 morph 연결 없음. 고개 회전은 ±25도 내에서 합성",
+      "version": "0.5.0",
+      "controls": [
+        "head"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "E_NEUTRAL": {
+      "id": "E_NEUTRAL",
+      "name": "기본",
+      "category": "expression",
+      "values": {},
+      "supported": true,
+      "limits": "",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "E_SMILE": {
+      "id": "E_SMILE",
+      "name": "미소",
+      "category": "expression",
+      "values": {
+        "happy": 0.25
+      },
+      "supported": true,
+      "limits": "",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "E_BLINK": {
+      "id": "E_BLINK",
+      "name": "양눈 감기",
+      "category": "expression",
+      "values": {
+        "blink": 1
+      },
+      "supported": true,
+      "limits": "",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "E_KISS": {
+      "id": "E_KISS",
+      "name": "뽀뽀 대안 · 눈 감고 우 입",
+      "category": "expression",
+      "values": {
+        "blink": 1,
+        "ou": 0.8
+      },
+      "supported": true,
+      "limits": "입술 돌출 전용 morph 없음; 완전한 뽀뽀 미완성",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "E_WINK": {
+      "id": "E_WINK",
+      "name": "윙크 · 미지원",
+      "category": "expression",
+      "values": {},
+      "supported": false,
+      "limits": "",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "C_NONE": {
+      "id": "C_NONE",
+      "name": "개별 선택",
+      "category": "coop",
+      "selection": {},
+      "editPolicy": "개별 팔·손목·손가락 변경 시 세트 해제",
+      "relation": "양손 간격·손바닥 법선·얼굴 기준 위치를 결과에 기록",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1"
+    },
+    "C_GDG": {
+      "id": "C_GDG",
+      "name": "GDG · 입 양옆 < >",
+      "category": "coop",
+      "selection": {
+        "leftArm": "A_MOUTH",
+        "rightArm": "A_MOUTH",
+        "leftFinger": "H_V",
+        "rightFinger": "H_V",
+        "leftWrist": "W_AUTO",
+        "rightWrist": "W_AUTO"
+      },
+      "editPolicy": "개별 팔·손목·손가락 변경 시 세트 해제",
+      "relation": "양손 간격·손바닥 법선·얼굴 기준 위치를 결과에 기록",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "armOverride": {
+        "anchor": "head",
+        "offset": [
+          0.17,
+          0.015,
+          0.16
+        ]
+      },
+      "wristFrame": {
+        "finger": [
+          -1,
+          0,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "mirrorX": true
+      },
+      "relationRanges": {
+        "handDistance": [
+          0.28,
+          0.39
+        ]
+      }
+    },
+    "C_ALIEN": {
+      "id": "C_ALIEN",
+      "name": "외계인 더듬이",
+      "category": "coop",
+      "selection": {
+        "leftArm": "A_UP",
+        "rightArm": "A_UP",
+        "leftFinger": "H_INDEX",
+        "rightFinger": "H_INDEX",
+        "leftWrist": "W_AUTO",
+        "rightWrist": "W_AUTO"
+      },
+      "editPolicy": "개별 팔·손목·손가락 변경 시 세트 해제",
+      "relation": "양손 간격·손바닥 법선·얼굴 기준 위치를 결과에 기록",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "armOverride": {
+        "anchor": "shoulder",
+        "offset": [
+          0.065,
+          0.27,
+          0.12
+        ]
+      },
+      "wristFrame": {
+        "finger": [
+          0,
+          1,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "mirrorX": true
+      },
+      "relationRanges": {
+        "handDistance": [
+          0.25,
+          0.37
+        ]
+      }
+    },
+    "C_HEART": {
+      "id": "C_HEART",
+      "name": "완전 하트 · 형태 검토",
+      "category": "coop",
+      "selection": {
+        "leftArm": "A_CHEST",
+        "rightArm": "A_CHEST",
+        "leftFinger": "H_HEART",
+        "rightFinger": "H_HEART",
+        "leftWrist": "W_AUTO",
+        "rightWrist": "W_AUTO"
+      },
+      "editPolicy": "개별 팔·손목·손가락 변경 시 세트 해제",
+      "relation": "양손 간격·손바닥 법선·얼굴 기준 위치를 결과에 기록",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "armOverride": {
+        "anchor": "chest",
+        "offset": [
+          0.05,
+          0.04,
+          0.25
+        ]
+      },
+      "wristFrame": {
+        "finger": [
+          0,
+          1,
+          0
+        ],
+        "normal": [
+          -1,
+          0,
+          0.15
+        ],
+        "mirrorX": true
+      },
+      "relationRanges": {
+        "handDistance": [
+          0.07,
+          0.13
+        ],
+        "indexTipDistance": [
+          0,
+          0.015
+        ],
+        "thumbTipDistance": [
+          0,
+          0.015
+        ]
+      }
+    },
+    "C_FLOWER": {
+      "id": "C_FLOWER",
+      "name": "꽃받침",
+      "category": "coop",
+      "selection": {
+        "leftArm": "A_CHIN",
+        "rightArm": "A_CHIN",
+        "leftFinger": "H_OPEN",
+        "rightFinger": "H_OPEN",
+        "leftWrist": "W_AUTO",
+        "rightWrist": "W_AUTO"
+      },
+      "editPolicy": "개별 팔·손목·손가락 변경 시 세트 해제",
+      "relation": "양손 간격·손바닥 법선·얼굴 기준 위치를 결과에 기록",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "armOverride": {
+        "anchor": "head",
+        "offset": [
+          0.055,
+          -0.1,
+          0.14
+        ]
+      },
+      "wristFrame": {
+        "finger": [
+          0.6,
+          0.8,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "mirrorX": true
+      },
+      "relationRanges": {
+        "handDistance": [
+          0.08,
+          0.15
+        ]
+      }
+    },
+    "C_WELCOME": {
+      "id": "C_WELCOME",
+      "name": "양손 앞으로 환영",
+      "category": "coop",
+      "selection": {
+        "leftArm": "A_REACH",
+        "rightArm": "A_REACH",
+        "leftFinger": "H_OPEN",
+        "rightFinger": "H_OPEN",
+        "leftWrist": "W_AUTO",
+        "rightWrist": "W_AUTO"
+      },
+      "editPolicy": "개별 팔·손목·손가락 변경 시 세트 해제",
+      "relation": "양손 간격·손바닥 법선·얼굴 기준 위치를 결과에 기록",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "armOverride": {
+        "anchor": "shoulder",
+        "offset": [
+          0.11,
+          -0.03,
+          0.33
+        ]
+      },
+      "wristFrame": {
+        "finger": [
+          0,
+          1,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "mirrorX": true
+      },
+      "relationRanges": {
+        "handDistance": [
+          0.3,
+          0.45
+        ]
+      }
+    },
+    "C_RAISE": {
+      "id": "C_RAISE",
+      "name": "양팔 올리기 · 일반형",
+      "category": "coop",
+      "selection": {
+        "leftArm": "A_UP",
+        "rightArm": "A_UP",
+        "leftFinger": "H_OPEN",
+        "rightFinger": "H_OPEN",
+        "leftWrist": "W_AUTO",
+        "rightWrist": "W_AUTO"
+      },
+      "editPolicy": "개별 팔·손목·손가락 변경 시 세트 해제",
+      "relation": "양손 간격·손바닥 법선·얼굴 기준 위치를 결과에 기록",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "armOverride": {
+        "anchor": "shoulder",
+        "offset": [
+          0.11,
+          0.29,
+          0.05
+        ]
+      },
+      "wristFrame": {
+        "finger": [
+          0,
+          1,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "mirrorX": true
+      },
+      "relationRanges": {
+        "handDistance": [
+          0.3,
+          0.45
+        ]
+      }
+    },
+    "B_LOW_KNEE": {
+      "id": "B_LOW_KNEE",
+      "name": "한쪽 무릎 세워 낮게 앉기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.4,
+        0
+      ],
+      "footX": 0.048,
+      "footZ": 0,
+      "kneeX": 0.055,
+      "spine": [
+        0,
+        0,
+        0
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "leftFoot",
+        "rightKnee",
+        "rightShin"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE"
+      ],
+      "limits": [
+        "제작 프록시 기반 접촉, 무게중심 물리 검증 아님"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "directLegs": {
+        "left": [
+          -95,
+          100,
+          -5
+        ],
+        "right": [
+          0,
+          95,
+          85
+        ]
+      },
+      "contactMode": "lowerBodySurface"
+    },
+    "B_KNEEL": {
+      "id": "B_KNEEL",
+      "name": "양 무릎 꿇고 상체 세우기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.4,
+        0
+      ],
+      "footX": 0.048,
+      "footZ": 0,
+      "kneeX": 0.055,
+      "spine": [
+        0,
+        0,
+        0
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "leftKnee",
+        "rightKnee",
+        "shins"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE"
+      ],
+      "limits": [
+        "제작 프록시 기반 접촉, 무게중심 물리 검증 아님"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "directLegs": {
+        "left": [
+          0,
+          95,
+          85
+        ],
+        "right": [
+          0,
+          95,
+          85
+        ]
+      },
+      "contactMode": "lowerBodySurface"
+    },
+    "B_HEELS": {
+      "id": "B_HEELS",
+      "name": "발뒤꿈치 위에 앉기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.4,
+        0
+      ],
+      "footX": 0.048,
+      "footZ": 0,
+      "kneeX": 0.055,
+      "spine": [
+        0,
+        0,
+        0
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "knees",
+        "shins",
+        "heels"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE"
+      ],
+      "limits": [
+        "제작 프록시 기반 접촉, 무게중심 물리 검증 아님"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "directLegs": {
+        "left": [
+          -78,
+          156,
+          102
+        ],
+        "right": [
+          -78,
+          156,
+          102
+        ]
+      },
+      "contactMode": "lowerBodySurface"
+    },
+    "B_FLOOR_FORWARD": {
+      "id": "B_FLOOR_FORWARD",
+      "name": "바닥에 앉아 다리 앞으로",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.4,
+        0
+      ],
+      "footX": 0.048,
+      "footZ": 0,
+      "kneeX": 0.055,
+      "spine": [
+        0,
+        0,
+        0
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "pelvis",
+        "heels"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE"
+      ],
+      "limits": [
+        "제작 프록시 기반 접촉, 무게중심 물리 검증 아님"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "directLegs": {
+        "left": [
+          -90,
+          3,
+          0
+        ],
+        "right": [
+          -90,
+          3,
+          0
+        ]
+      },
+      "contactMode": "lowerBodySurface"
+    },
+    "B_FLOOR_SIDE": {
+      "id": "B_FLOOR_SIDE",
+      "name": "바닥에 옆으로 모아 앉기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.4,
+        0
+      ],
+      "footX": 0.048,
+      "footZ": 0,
+      "kneeX": 0.055,
+      "spine": [
+        0,
+        0,
+        0
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "pelvis",
+        "shins"
+      ],
+      "environment": [
+        "floor"
+      ],
+      "allowedLegs": [
+        "LEG_BASE"
+      ],
+      "limits": [
+        "제작 프록시 기반 접촉, 무게중심 물리 검증 아님"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "directLegs": {
+        "left": [
+          -70,
+          135,
+          115
+        ],
+        "right": [
+          -70,
+          135,
+          115
+        ]
+      },
+      "contactMode": "lowerBodySurface",
+      "sideSit": true
+    },
+    "B_WALL": {
+      "id": "B_WALL",
+      "name": "벽에 등을 기대고 서기",
+      "category": "base",
+      "hipOffset": [
+        0,
+        -0.035,
+        -0.12
+      ],
+      "footX": 0.048,
+      "footZ": 0.08,
+      "kneeX": 0.055,
+      "spine": [
+        -5,
+        0,
+        0
+      ],
+      "hipEuler": [
+        0,
+        0,
+        0
+      ],
+      "support": [
+        "feet",
+        "wallBack"
+      ],
+      "environment": [
+        "floor",
+        "wall"
+      ],
+      "allowedLegs": [
+        "LEG_BASE"
+      ],
+      "limits": [
+        "제작 프록시 기반 접촉, 무게중심 물리 검증 아님"
+      ],
+      "version": "0.5.0",
+      "controls": [
+        "hips",
+        "spine",
+        "leftUpperLeg",
+        "rightUpperLeg",
+        "leftLowerLeg",
+        "rightLowerLeg",
+        "leftFoot",
+        "rightFoot"
+      ],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "wall": true
+    },
+    "C_MIKU": {
+      "id": "C_MIKU",
+      "name": "미쿠 양팔 · 벌려 올리기 기본형",
+      "category": "coop",
+      "selection": {
+        "leftArm": "A_UP",
+        "rightArm": "A_UP",
+        "leftFinger": "H_OPEN",
+        "rightFinger": "H_OPEN",
+        "leftWrist": "W_AUTO",
+        "rightWrist": "W_AUTO"
+      },
+      "editPolicy": "개별 팔·손목·손가락 변경 시 세트 해제",
+      "relation": "양손 간격·손바닥 법선·얼굴 기준 위치를 결과에 기록",
+      "version": "0.5.0",
+      "controls": [],
+      "space": "normalized humanoid parent-local rest-relative xyzw",
+      "side": "whole",
+      "modelProfile": "appearance-miku-vrm1",
+      "armOverride": {
+        "anchor": "shoulder",
+        "offset": [
+          0.25,
+          0.23,
+          0.04
+        ]
+      },
+      "wristFrame": {
+        "finger": [
+          0,
+          1,
+          0
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "mirrorX": true
+      },
+      "relationRanges": {}
+    }
+  },
+  "garmentCorrection": {
+    "enabledByDefault": true,
+    "mode": "model-specific skirt bone target aiming",
+    "space": "world targets, raw parent-local xyzw snapshots",
+    "frontThighFraction": 0.6,
+    "frontLift": 0.065,
+    "sideThighFraction": 0.38,
+    "sideLift": 0.025,
+    "sideOutset": 0.075,
+    "limits": "정적 본 보정, 천 시뮬레이션/완전한 충돌 보장 없음"
+  },
+  "default": {
+    "base": "B_STAND",
+    "leftLeg": "LEG_BASE",
+    "rightLeg": "LEG_BASE",
+    "leftLegLevel": 1,
+    "rightLegLevel": 1,
+    "torso": "T_NEUTRAL",
+    "leftArm": "A_DOWN",
+    "rightArm": "A_DOWN",
+    "leftWrist": "W_AUTO",
+    "rightWrist": "W_AUTO",
+    "leftWristRoll": 0,
+    "rightWristRoll": 0,
+    "leftFinger": "H_RELAX",
+    "rightFinger": "H_RELAX",
+    "head": "N_NEUTRAL",
+    "gaze": "G_CAMERA",
+    "expression": "E_NEUTRAL",
+    "coop": "C_NONE",
+    "pelvisLower": 0,
+    "pelvisYaw": 0,
+    "supportSide": "left",
+    "skirt": true,
+    "gazeTarget": [
+      0,
+      1.35,
+      4
+    ],
+    "prop": "none"
+  },
+  "convention": {
+    "humanoid": "normalized / parent-local / rest-relative / xyzw",
+    "garment": "raw / parent-local / absolute / xyzw",
+    "world": "meter, +X character left,+Y up,+Z forward"
+  },
+  "policy": "support targets → pelvis/legs → torso/head target → arms → wrists/fingers → expression/garment → contacts/reach validation"
+}

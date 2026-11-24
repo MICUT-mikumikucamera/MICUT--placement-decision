@@ -1,0 +1,47 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B02",
+  "params": {
+   "supportSide": 1,
+   "shift": 0.02
+  }
+ },
+ "expression": {
+  "id": "E06"
+ },
+ "coop": {
+  "id": "C08",
+  "params": {
+   "side": -1,
+   "tilt": 25,
+   "hold": 0.3
+  }
+ },
+ "arms": {
+  "right": {
+   "id": "A11",
+   "params": {
+    "fwd": 0.15,
+    "up": 0.08,
+    "reach": -0.1
+   }
+  },
+  "left": {
+   "id": "A01",
+   "params": {
+    "side": 0.03
+   }
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "meta": {
+  "id": "COL_LEEK",
+  "name": "대파 들기 · 시크릿",
+  "status": "시각 검토용",
+  "notes": "기존 컬렉션 12종 · v0.6 파츠 조합 · v0.6.4 정교화(2026-11-18)",
+  "remaining": "C08 팔 자유화 + 오른팔 A11(옆으로 벌려 앞 15cm·위 8cm), 대파 세로·아래 30% 지점 잡기, 놀란 표정(E06) — 사용자 제공 레퍼런스 기준. 공통: B02 한쪽 다리에 체중(3cm)·고개 갸웃·밝은 표정으로 차렷 자세의 경직 완화"
+ }
+}

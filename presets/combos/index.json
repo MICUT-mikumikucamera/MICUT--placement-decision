@@ -1,0 +1,186 @@
+{
+ "version": "0.6.5",
+ "source": "Figma 미컷_주요mv_등장포즈 (mPEjfjdzZSU7OyM8vDERoS)",
+ "items": [
+  {
+   "id": "MV01",
+   "name": "모니터링",
+   "file": "MV01.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV02",
+   "name": "미쿠미쿠하게 해줄게 v1",
+   "file": "MV02.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV03",
+   "name": "미쿠미쿠하게 해줄게 v2",
+   "file": "MV03.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV04",
+   "name": "래빗홀",
+   "file": "MV04.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV05",
+   "name": "체리팝",
+   "file": "MV05.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV06",
+   "name": "멜트",
+   "file": "MV06.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV07",
+   "name": "미라클 페인트",
+   "file": "MV07.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV08",
+   "name": "심해 소녀",
+   "file": "MV08.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV09",
+   "name": "월드 이즈 마인 (메모 서기 변형)",
+   "file": "MV09.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV10",
+   "name": "연애재판",
+   "file": "MV10.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV11",
+   "name": "익명 M",
+   "file": "MV11.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV12",
+   "name": "갯나리 해저담",
+   "file": "MV12.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV13",
+   "name": "메스머라이저",
+   "file": "MV13.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV14",
+   "name": "지금 당장 윤회",
+   "file": "MV14.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "MV15",
+   "name": "PPPP",
+   "file": "MV15.json",
+   "status": "시각 검수 완료"
+  },
+  {
+   "id": "COL_GYARU",
+   "name": "갸루 피스",
+   "file": "COL_GYARU.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_V",
+   "name": "브이",
+   "file": "COL_V.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_HALF",
+   "name": "반하트",
+   "file": "COL_HALF.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_HEART",
+   "name": "완전 하트",
+   "file": "COL_HEART.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_WAVE",
+   "name": "손 인사",
+   "file": "COL_WAVE.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_MIKU",
+   "name": "미쿠 양팔",
+   "file": "COL_MIKU.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_KISS",
+   "name": "뽀뽀",
+   "file": "COL_KISS.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_CHEEK",
+   "name": "볼콕",
+   "file": "COL_CHEEK.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_FLOWER",
+   "name": "꽃받침",
+   "file": "COL_FLOWER.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_GDG",
+   "name": "GDG 포즈",
+   "file": "COL_GDG.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_ALIEN",
+   "name": "손가락으로 외계인 따라하기",
+   "file": "COL_ALIEN.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "COL_LEEK",
+   "name": "대파 들기 · 시크릿",
+   "file": "COL_LEEK.json",
+   "group": "collection",
+   "status": "시각 검토용"
+  },
+  {
+   "id": "EX01",
+   "name": "뒷짐 한 발 들기",
+   "file": "EX01.json",
+   "status": "시각 검토용"
+  }
+ ]
+}

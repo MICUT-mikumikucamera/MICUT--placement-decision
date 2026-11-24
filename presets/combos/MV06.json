@@ -1,0 +1,82 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {}
+ },
+ "torso": {
+  "T02": -0.04,
+  "T05": 6
+ },
+ "arms": {
+  "left": {
+   "id": "A11",
+   "params": {
+    "fwd": 0.15,
+    "up": -0.14,
+    "elbow": -25,
+    "reach": -0.12
+   }
+  },
+  "right": {
+   "id": "A11",
+   "params": {
+    "fwd": 0.15,
+    "up": -0.14,
+    "elbow": -25,
+    "reach": -0.12
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W01",
+   "params": {}
+  },
+  "right": {
+   "id": "W01",
+   "params": {}
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H02",
+   "params": {}
+  },
+  "right": {
+   "id": "H02",
+   "params": {}
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E01"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "멜트",
+  "figmaNode": "2:55",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-55",
+  "images": [
+   "MV06_melt_a.png"
+  ],
+  "memo": "양 팔 벌리고 허그 포즈 골바은 살짝 뒤로 얼굴은 카메라쪽",
+  "imageVsMemo": null
+ },
+ "meta": {
+  "id": "MV06",
+  "name": "멜트",
+  "status": "시각 검수 완료",
+  "notes": "",
+  "remaining": "포옹 팔 끝이 팔 길이를 2.4cm 넘어 자동 당김."
+ }
+}

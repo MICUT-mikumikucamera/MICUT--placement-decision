@@ -1,0 +1,66 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B02",
+  "params": {
+   "supportSide": 1,
+   "shift": 0.02
+  }
+ },
+ "head": {
+  "N02": 6
+ },
+ "expression": {
+  "id": "E11"
+ },
+ "arms": {
+  "left": {
+   "id": "A09",
+   "params": {
+    "side": 0.1,
+    "fwd": 0.06,
+    "elbow": 30
+   }
+  },
+  "right": {
+   "id": "A09",
+   "params": {
+    "side": 0.1,
+    "fwd": 0.06,
+    "elbow": 30
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W01",
+   "params": {
+    "faceCamera": 1
+   }
+  },
+  "right": {
+   "id": "W01",
+   "params": {
+    "faceCamera": 1
+   }
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H03"
+  },
+  "right": {
+   "id": "H03"
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "meta": {
+  "id": "COL_MIKU",
+  "name": "미쿠 양팔",
+  "status": "시각 검토용",
+  "notes": "기존 컬렉션 12종 · v0.6 파츠 조합 · v0.6.4 정교화(2026-11-18)",
+  "remaining": "v0.5 정의 \"벌려 올리기\"에 맞춰 수평 T자 → 머리 위 V자로 벌려 올림(A09 바깥 10cm, 팔꿈치 바깥 30°). 공통: B02 한쪽 다리에 체중(3cm)·고개 갸웃·밝은 표정으로 차렷 자세의 경직 완화"
+ }
+}

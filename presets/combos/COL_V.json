@@ -1,0 +1,60 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B02",
+  "params": {
+   "supportSide": 1,
+   "shift": 0.03
+  }
+ },
+ "head": {
+  "N02": -8
+ },
+ "expression": {
+  "id": "E11"
+ },
+ "coop": {
+  "id": "C07",
+  "params": {
+   "side": 1
+  }
+ },
+ "arms": {
+  "right": {
+   "id": "A03",
+   "params": {
+    "side": 0.04,
+    "fwd": 0.05,
+    "elbow": -20
+   }
+  }
+ },
+ "wrists": {
+  "right": {
+   "id": "W01",
+   "params": {
+    "faceCamera": 1,
+    "flex": -20,
+    "dev": -8
+   }
+  }
+ },
+ "fingers": {
+  "right": {
+   "id": "H05",
+   "params": {
+    "vSpread": 28
+   }
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "meta": {
+  "id": "COL_V",
+  "name": "브이",
+  "status": "시각 검토용",
+  "notes": "기존 컬렉션 12종 · v0.6 파츠 조합 · v0.6.4 정교화(2026-11-18)",
+  "remaining": "왼손 허리(C07) 추가, 오른손 브이 손목을 펴서 팔토시에 가리지 않게, 브이 벌림 28°. 공통: B02 한쪽 다리에 체중(3cm)·고개 갸웃·밝은 표정으로 차렷 자세의 경직 완화"
+ }
+}

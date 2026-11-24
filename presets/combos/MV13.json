@@ -1,0 +1,79 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {
+   "footGap": 0.05
+  }
+ },
+ "coop": {
+  "id": "C07",
+  "params": {
+   "side": 1
+  }
+ },
+ "arms": {
+  "right": {
+   "id": "A03",
+   "params": {
+    "up": 0.04,
+    "fwd": 0.04,
+    "side": -0.01,
+    "elbow": 10
+   }
+  }
+ },
+ "wrists": {
+  "right": {
+   "id": "W01",
+   "params": {
+    "faceCamera": 1,
+    "roll": 35,
+    "flex": -15
+   }
+  }
+ },
+ "fingers": {
+  "right": {
+   "id": "H05",
+   "params": {
+    "vSpread": 24
+   }
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E11"
+ },
+ "head": {
+  "N02": -8
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "메스머라이저",
+  "figmaNode": "4:11",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=4-11",
+  "images": [
+   "MV13_mesmerizer_a.png",
+   "MV13_mesmerizer_b.png"
+  ],
+  "memo": "한쪽 손을 얼굴 충성 포즈 나모지 한쪽 손은 허라에다가 대기 서는 모습은 완전 다리를 모으지 않고, 자연스럽게 약간 벌려서 서있기",
+  "imageVsMemo": "이미지 a는 눈 옆 브이(V)로 보임. 메모·요청서는 '경례(충성)' → A04+H02 경례로 구현. 브이 변형은 오른손가락만 H05로 바꾸면 됨"
+ },
+ "meta": {
+  "id": "MV13",
+  "name": "메스머라이저",
+  "status": "시각 검수 완료",
+  "notes": "오른손 눈 옆 비스듬한 브이(A03+W01+H05), 왼손 허리(C07), 다리 약간 벌림",
+  "remaining": "v0.6.5: 경례(A04+H02) → 레퍼런스대로 눈 옆 브이. 팔을 들어 손목이 눈가·관자놀이 옆에 오도록(A03 위 4cm·앞 4cm·안쪽 1cm·팔꿈치 바깥 10°), 손바닥 카메라 향함, 브이를 얼굴 쪽으로 35° 비스듬히, 손목 펴기 15°로 팔토시 밖으로. 고개 손 쪽 갸웃 8°. 윙크는 모델 미지원(E08)이라 E11"
+ }
+}

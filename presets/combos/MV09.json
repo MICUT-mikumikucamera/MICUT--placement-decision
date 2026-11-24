@@ -1,0 +1,83 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {}
+ },
+ "wall": true,
+ "legs": {
+  "left": {
+   "id": "L01",
+   "params": {
+    "footX": -0.012,
+    "footZ": 0.06
+   }
+  },
+  "right": {
+   "id": "L01",
+   "params": {
+    "footX": -0.012,
+    "footZ": 0.06
+   }
+  }
+ },
+ "torso": {
+  "T02": -0.03,
+  "T06": -4
+ },
+ "coop": {
+  "id": "C04",
+  "params": {
+   "gap": 0.05,
+   "height": 0.0
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H01",
+   "params": {
+    "amount": 1.3
+   }
+  },
+  "right": {
+   "id": "H01",
+   "params": {
+    "amount": 1.3
+   }
+  }
+ },
+ "head": {
+  "N02": 6
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E01"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "월드 이즈 마인",
+  "figmaNode": "2:73",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-73",
+  "images": [
+   "MV09_world_is_mine_a.png"
+  ],
+  "memo": "살짝 기댈 때 나오는 포즈 양 손을 가슴 팍으로 모으기 손은 약간 덜 펴진 느낌 서 있기는 하는데 약간 기대는 느낌으로 다리 오므리기",
+  "imageVsMemo": "원본 이미지는 바닥에 누운(기댄) 자세. 메모는 '서 있기는 하는데 약간 기대는 느낌' → 서기+벽 기대기 변형으로 구현. 누운 원본 자세는 구현하지 않음(기본 자세 목록에 눕기 없음)"
+ },
+ "meta": {
+  "id": "MV09",
+  "name": "월드 이즈 마인 (메모 서기 변형)",
+  "status": "시각 검수 완료",
+  "notes": "벽 접촉 조건(wall) + 양손 가슴 앞 모으기(C04) + 덜 편 손(H01 1.3).",
+  "remaining": "메모의 '서서 기대는' 변형. 원본 이미지의 누운 자세는 구현하지 않음. 벽은 제작용 프록시이며 등-벽 접촉 메시 검증 아님."
+ }
+}

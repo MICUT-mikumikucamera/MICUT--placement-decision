@@ -1,0 +1,83 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {}
+ },
+ "torso": {
+  "T06": 18,
+  "T08": -8
+ },
+ "arms": {
+  "left": {
+   "id": "A03",
+   "params": {
+    "up": -0.04,
+    "side": -0.02,
+    "fwd": 0.05,
+    "elbow": -25
+   }
+  },
+  "right": {
+   "id": "A11",
+   "params": {
+    "up": 0.1,
+    "fwd": 0.12,
+    "reach": -0.2,
+    "elbow": -20
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W05",
+   "params": {}
+  },
+  "right": {
+   "id": "W05",
+   "params": {}
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H04",
+   "params": {}
+  },
+  "right": {
+   "id": "H04",
+   "params": {}
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E02"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "미쿠미쿠하게 해줄게 v1",
+  "figmaNode": "2:22",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-22",
+  "images": [
+   "MV02_mikumiku_v1_a.png",
+   "MV02_mikumiku_v1_b.png"
+  ],
+  "memo": "1. 상체를 앞으로 숙이 모습 2. 얼굴은 정면 3. 팔은 애매하긴 한데, 춤 추듯, 비대칭으로 다르게 구부려진게 포인트 4. 다리는 안나와있어서 알 수 없지만 자연스럽게 서있게 5. 표정은 저 > < 표정",
+  "imageVsMemo": "이미지에는 마이크를 쥔 주먹. 마이크 소품은 제외(요청 목록에 없음)"
+ },
+ "meta": {
+  "id": "MV02",
+  "name": "미쿠미쿠하게 해줄게 v1",
+  "status": "시각 검수 완료",
+  "notes": "왼팔=얼굴 옆 높게, 오른팔=가슴 앞 낮게 → 비대칭.",
+  "remaining": "v0.6.5: 레퍼런스대로 비대칭 주먹 춤 — 오른팔은 옆으로 벌려 주먹을 어깨 높이로(A11 위 10cm·앞 12cm), 왼주먹은 얼굴 옆(A03). 몸통 오른쪽 비틀기 8°. 마이크 소품은 제외"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B02",
+  "params": {
+   "supportSide": 1,
+   "shift": 0.03
+  }
+ },
+ "head": {
+  "N02": 6
+ },
+ "expression": {
+  "id": "E11"
+ },
+ "arms": {
+  "left": {
+   "id": "A06",
+   "params": {
+    "side": 0.04,
+    "fwd": 0.02
+   }
+  },
+  "right": {
+   "id": "A06",
+   "params": {
+    "side": 0.04,
+    "fwd": 0.02
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W01",
+   "params": {
+    "roll": -70,
+    "faceCamera": 1
+   }
+  },
+  "right": {
+   "id": "W01",
+   "params": {
+    "roll": -70,
+    "faceCamera": 1
+   }
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H05"
+  },
+  "right": {
+   "id": "H05"
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "meta": {
+  "id": "COL_GDG",
+  "name": "GDG 포즈",
+  "status": "시각 검토용",
+  "notes": "기존 컬렉션 12종 · v0.6 파츠 조합 · v0.6.4 정교화(2026-11-18)",
+  "remaining": "기존 A06+손목 회전 구성 유지(C09 세트는 팔이 날개처럼 벌어져 미사용), 체중 이동·고개 갸웃. 공통: B02 한쪽 다리에 체중(3cm)·고개 갸웃·밝은 표정으로 차렷 자세의 경직 완화"
+ }
+}

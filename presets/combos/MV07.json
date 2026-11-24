@@ -1,0 +1,85 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {}
+ },
+ "legs": {
+  "left": {
+   "id": "L01",
+   "params": {
+    "footZ": 0.08
+   }
+  },
+  "right": {
+   "id": "L01",
+   "params": {
+    "footZ": 0.08
+   }
+  }
+ },
+ "torso": {
+  "T02": -0.12,
+  "T05": 25,
+  "T09": 30,
+  "T06": 10
+ },
+ "coop": {
+  "id": "C06",
+  "params": {
+   "side": -1
+  }
+ },
+ "arms": {
+  "left": {
+   "id": "A11",
+   "params": {
+    "up": -0.06,
+    "fwd": 0.08
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W01",
+   "params": {}
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H03",
+   "params": {}
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E02"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "미라클 페인트",
+  "figmaNode": "2:60",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-60",
+  "images": [
+   "MV07_miracle_paint_a.png"
+  ],
+  "memo": "뒤로 골반이 빠진다 그애 따라 상체 숙임 발 도 그에 맞춰서 골반 방향과 반대로 앞으로 한쪽 손은 볼 콕 한쪽 손은 손 펼치기",
+  "imageVsMemo": "이미지 표정은 > < 로 보여 E02 적용"
+ },
+ "meta": {
+  "id": "MV07",
+  "name": "미라클 페인트",
+  "status": "시각 검수 완료",
+  "notes": "오른손 볼콕(C06), 왼손 펼치기(A11+H03), 발은 앞으로(L01 footZ 8cm). v0.6.4: 골반 뒤로 12cm·골반 앞 기울임 25°·고관절 접기(T09) 30°·몸통 숙임 10°로 엉덩이를 뒤로 빼고 허리를 접음",
+  "remaining": "깊게 숙여 카메라 시선이 고개 한계(아래 40°)에 걸려 제한됨. 볼콕을 얼굴 메시에서 측정한 실제 볼 표면에 맞춤(이전 기준점은 턱 아래였음). 손 쪽으로 고개 갸웃 10°, 볼이 보이게 8° 돌림. 왼손 펼침 목표 2.7cm 당김."
+ }
+}

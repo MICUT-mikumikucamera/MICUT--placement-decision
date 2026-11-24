@@ -1,0 +1,94 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {}
+ },
+ "legs": {
+  "left": {
+   "id": "L01",
+   "params": {}
+  },
+  "right": {
+   "id": "L07",
+   "params": {
+    "cross": 0.07,
+    "gapZ": 0.05
+   }
+  }
+ },
+ "torso": {
+  "T04": 6,
+  "T07": -5
+ },
+ "coop": {
+  "id": "C07",
+  "params": {
+   "side": 1
+  }
+ },
+ "arms": {
+  "right": {
+   "id": "A03",
+   "params": {
+    "up": 0.015,
+    "side": -0.015,
+    "fwd": 0.05,
+    "elbow": -30
+   }
+  }
+ },
+ "wrists": {
+  "right": {
+   "id": "W01",
+   "params": {
+    "faceCamera": 1,
+    "roll": -75,
+    "flex": 10,
+    "pron": 45
+   }
+  }
+ },
+ "fingers": {
+  "right": {
+   "id": "H07",
+   "params": {
+    "ringGap": 0.003
+   }
+  }
+ },
+ "head": {
+  "N02": 10
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E01"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "체리팝",
+  "figmaNode": "2:49",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-49",
+  "images": [
+   "MV05_cherrypop_a.png"
+  ],
+  "memo": "한쪽 손은 허리에 안착 한쪽 손은 얼굴쪽로 고개 위로 든 손은 ok 손가락 허리는 약간 삐딱 다리꼬기",
+  "imageVsMemo": "사용자 요청에 따라 OK 고리를 눈·이마 옆으로 배치하고 손가락이 얼굴 안쪽을 향하도록 구성."
+ },
+ "meta": {
+  "id": "MV05",
+  "name": "체리팝",
+  "status": "시각 검수 완료",
+  "notes": "기존 A03 얼굴 옆 팔 + W01 손목 안쪽 회전 + H07 OK 조합. 고리가 얼굴 눈·이마 옆에 오도록 손 목표 조절.",
+  "remaining": "다리 교차 무릎 간격 6.7cm로 겹침 경고(렌더상 관통은 보이지 않음). 골반 1.4cm 자동 하강."
+ }
+}

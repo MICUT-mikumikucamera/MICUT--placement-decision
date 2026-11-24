@@ -1,0 +1,101 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {
+   "kneeBend": 0.015
+  }
+ },
+ "legs": {
+  "left": {
+   "id": "L01",
+   "params": {
+    "footX": -0.012,
+    "kneeIn": 0.03,
+    "toe": -10
+   }
+  },
+  "right": {
+   "id": "L01",
+   "params": {
+    "footX": -0.012,
+    "kneeIn": 0.03,
+    "toe": -10
+   }
+  }
+ },
+ "arms": {
+  "left": {
+   "id": "A01",
+   "params": {
+    "reach": 0.05,
+    "side": 0.01
+   }
+  },
+  "right": {
+   "id": "A09",
+   "params": {
+    "up": 0.08,
+    "side": -0.03,
+    "reach": 0.25
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W05",
+   "params": {}
+  },
+  "right": {
+   "id": "W01",
+   "params": {}
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H02",
+   "params": {
+    "open": 0.6
+   }
+  },
+  "right": {
+   "id": "H02",
+   "params": {}
+  }
+ },
+ "head": {
+  "N03": 25
+ },
+ "gaze": {
+  "target": "forward"
+ },
+ "expression": {
+  "id": "E09"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "심해 소녀",
+  "figmaNode": "2:68",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-68",
+  "images": [
+   "MV08_deep_sea_girl_a.png",
+   "MV08_deep_sea_girl_b.png"
+  ],
+  "memo": "하늘을 올려다 보는 얼굴 각도 한쪽 위로 뻗어야함 나머지 한쪽 손은, 별다른 포즈 취하지 않은채 그냥 아래로 쭉 펴져있기 다리는 매우 오므린 상태로 서 있ㄴ는 포즈",
+  "imageVsMemo": null
+ },
+ "meta": {
+  "id": "MV08",
+  "name": "심해 소녀",
+  "status": "시각 검수 완료",
+  "notes": "위를 보는 얼굴: N03 위 25° + 눈 lookUp(E09).",
+  "remaining": "v0.6.5: 메모의 \"매우 오므린 다리\"를 새 파츠로 — 양 무릎 안으로 3cm·발끝 안쪽 10°·무릎 살짝 굽힘. 위로 뻗은 팔은 완전히 편 상태(10.9cm 당김)"
+ }
+}

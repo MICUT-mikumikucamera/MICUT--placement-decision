@@ -1,0 +1,76 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {}
+ },
+ "bodyYaw": -25,
+ "arms": {
+  "left": {
+   "id": "A01",
+   "params": {}
+  },
+  "right": {
+   "id": "A10",
+   "params": {
+    "up": 0.05,
+    "side": 0.03,
+    "reach": 0.05
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W05",
+   "params": {}
+  },
+  "right": {
+   "id": "W05",
+   "params": {}
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H01",
+   "params": {}
+  },
+  "right": {
+   "id": "H06",
+   "params": {}
+  }
+ },
+ "head": {
+  "N01": -35
+ },
+ "gaze": {
+  "target": "forward"
+ },
+ "expression": {
+  "id": "E00"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "연애재판",
+  "figmaNode": "2:78",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=2-78",
+  "images": [
+   "MV10_love_trial_a.png"
+  ],
+  "memo": "얼굴 은 옆 보기 판사봉은 없고 대신 그냥 손가락으로 삿대질 하는 느낌 나머지 손은 그냥 가만히",
+  "imageVsMemo": "판사봉 소품 제외(메모)"
+ },
+ "meta": {
+  "id": "MV10",
+  "name": "연애재판",
+  "status": "시각 검수 완료",
+  "notes": "몸 -25° + 머리 -35° = 카메라 기준 얼굴 옆 방향. 오른손 검지 가리키기.",
+  "remaining": "판사봉 제외. 몸 -25° + 머리 -35°로 얼굴 옆."
+ }
+}

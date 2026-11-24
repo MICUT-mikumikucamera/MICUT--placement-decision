@@ -1,0 +1,99 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {}
+ },
+ "legs": {
+  "left": {
+   "id": "L01",
+   "params": {
+    "footX": -0.012
+   }
+  },
+  "right": {
+   "id": "L01",
+   "params": {
+    "footX": -0.012
+   }
+  }
+ },
+ "arms": {
+  "left": {
+   "id": "A08",
+   "params": {
+    "up": 0.03,
+    "side": 0.05,
+    "fwd": -0.1,
+    "elbow": -40
+   }
+  },
+  "right": {
+   "id": "A08",
+   "params": {
+    "up": 0.03,
+    "side": 0.05,
+    "fwd": -0.1,
+    "elbow": -40
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W01",
+   "params": {
+    "flex": 20
+   }
+  },
+  "right": {
+   "id": "W01",
+   "params": {
+    "flex": 20
+   }
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H04",
+   "params": {}
+  },
+  "right": {
+   "id": "H04",
+   "params": {}
+  }
+ },
+ "head": {
+  "N02": 6
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E05"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "지금 당장 윤회",
+  "figmaNode": "6:2",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=6-2",
+  "images": [
+   "MV14_rinne_a.png"
+  ],
+  "memo": "팔꿈치를 안쪽으로 모으고, 팔을 바깥쪽으로 빼기 주먹 쥐기 다리는 그냥 모아서 얼굴은 약간 부끄러운 느낌?",
+  "imageVsMemo": null
+ },
+ "meta": {
+  "id": "MV14",
+  "name": "지금 당장 윤회",
+  "status": "시각 검수 완료",
+  "notes": "A08 가슴 앞 팔을 몸 쪽으로 당기고(fwd -12.5cm) 팔꿈치 안쪽(elbow -40°), 주먹.",
+  "remaining": "v0.6.5: 손을 2.5cm 앞으로 빼 팔꿈치 굽힘 153°→145°(팔토시 겹침 경고는 남음, 렌더상 손목 일부 가림)"
+ }
+}

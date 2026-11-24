@@ -1,0 +1,97 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {
+   "footGap": 0.02
+  }
+ },
+ "torso": {
+  "T09": 16,
+  "T06": 14,
+  "T02": -0.04
+ },
+ "head": {
+  "N02": 16,
+  "N01": -6
+ },
+ "arms": {
+  "left": {
+   "id": "A02",
+   "params": {
+    "reach": 0.06,
+    "up": -0.03,
+    "side": -0.02,
+    "elbow": -40
+   }
+  },
+  "right": {
+   "id": "A02",
+   "params": {
+    "reach": 0.06,
+    "up": -0.03,
+    "side": -0.02,
+    "elbow": -40
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W02",
+   "params": {}
+  },
+  "right": {
+   "id": "W02",
+   "params": {}
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H02",
+   "params": {
+    "open": 0.9
+   }
+  },
+  "right": {
+   "id": "H02",
+   "params": {
+    "open": 0.9
+   }
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E00"
+ },
+ "camera": {
+  "view": "upper",
+  "position": [
+   0,
+   0.95,
+   4
+  ],
+  "framing": "tight-face",
+  "note": "얼굴이 화면 높이의 60% 이상"
+ },
+ "reference": {
+  "title": "모니터링",
+  "figmaNode": "1:12",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=1-12",
+  "images": [
+   "MV01_monitoring_a.png",
+   "MV01_monitoring_b.png",
+   "MV01_monitoring_c.png"
+  ],
+  "memo": "1. 약간 앞쪽으로 기울인 상체 2. 한쪽으로 꺽인 고개 , 눈 강조 3. 미쿠가 화면을 꽤 꽉 채움 4. 팔은 뒤로 쭉 빼기(엉덩이 쪽으로) 5. 손은 펴기",
+  "imageVsMemo": "이미지는 얼굴 클로즈업(어안 렌즈)이라 팔은 보이지 않음. 팔·손은 메모 기준. '눈 강조'는 표정 morph가 아니라 카메라 연출로 분리"
+ },
+ "meta": {
+  "id": "MV01",
+  "name": "모니터링",
+  "status": "시각 검수 완료",
+  "notes": "상체 앞으로 기울이고 고개 꺾기, 양팔 뒤로(A02), 손 반쯤 펴기",
+  "remaining": "v0.6.5: 팔꿈치가 옆으로 꺾이던 자세를 메모(\"팔은 뒤로 쭉 빼기, 엉덩이 쪽으로 / 손은 펴기\")대로 — A02 뻗기 +0.06·팔꿈치 안쪽/아래 40°·손 90% 펴기. 고관절 접기 16°+몸통 숙임 14°로 카메라 쪽으로 기울임, 고개 갸웃 16°"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B02",
+  "params": {
+   "supportSide": 1,
+   "shift": 0.03
+  }
+ },
+ "expression": {
+  "id": "E11"
+ },
+ "coop": {
+  "id": "C06",
+  "params": {
+   "side": -1
+  }
+ },
+ "arms": {
+  "left": {
+   "id": "A01",
+   "params": {
+    "side": 0.02
+   }
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "meta": {
+  "id": "COL_CHEEK",
+  "name": "볼콕",
+  "status": "시각 검토용",
+  "notes": "기존 컬렉션 12종 · v0.6 파츠 조합 · v0.6.4 정교화(2026-11-18)",
+  "remaining": "체중 이동·밝은 표정, 반대 손을 몸에서 살짝 띄움. 공통: B02 한쪽 다리에 체중(3cm)·고개 갸웃·밝은 표정으로 차렷 자세의 경직 완화"
+ }
+}

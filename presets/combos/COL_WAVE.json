@@ -1,0 +1,53 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B02",
+  "params": {
+   "supportSide": 1,
+   "shift": 0.03
+  }
+ },
+ "head": {
+  "N02": -6
+ },
+ "torso": {
+  "T07": 4
+ },
+ "expression": {
+  "id": "E11"
+ },
+ "arms": {
+  "right": {
+   "id": "A03",
+   "params": {
+    "up": 0.03,
+    "side": 0.06,
+    "elbow": -30
+   }
+  }
+ },
+ "wrists": {
+  "right": {
+   "id": "W01",
+   "params": {
+    "faceCamera": 1,
+    "dev": -12
+   }
+  }
+ },
+ "fingers": {
+  "right": {
+   "id": "H02"
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "meta": {
+  "id": "COL_WAVE",
+  "name": "손 인사",
+  "status": "시각 검토용",
+  "notes": "기존 컬렉션 12종 · v0.6 파츠 조합 · v0.6.4 정교화(2026-11-18)",
+  "remaining": "편 손(H02)으로 바꾸고 손을 바깥으로, 손목 좌우 기울임 -12°, 몸통 옆 기울임. 공통: B02 한쪽 다리에 체중(3cm)·고개 갸웃·밝은 표정으로 차렷 자세의 경직 완화"
+ }
+}

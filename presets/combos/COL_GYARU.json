@@ -1,0 +1,79 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B02",
+  "params": {
+   "supportSide": 1,
+   "shift": 0.02
+  }
+ },
+ "head": {
+  "N02": 8
+ },
+ "expression": {
+  "id": "E11"
+ },
+ "torso": {
+  "T06": 6
+ },
+ "arms": {
+  "left": {
+   "id": "A10",
+   "params": {
+    "side": 0.1,
+    "up": 0.04,
+    "reach": -0.2,
+    "elbow": 45
+   }
+  },
+  "right": {
+   "id": "A10",
+   "params": {
+    "side": 0.1,
+    "up": 0.04,
+    "reach": -0.2,
+    "elbow": 45
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W01",
+   "params": {
+    "roll": 90,
+    "faceCamera": 1
+   }
+  },
+  "right": {
+   "id": "W01",
+   "params": {
+    "roll": 90,
+    "faceCamera": 1
+   }
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H05",
+   "params": {
+    "vSpread": 26
+   }
+  },
+  "right": {
+   "id": "H05",
+   "params": {
+    "vSpread": 26
+   }
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "meta": {
+  "id": "COL_GYARU",
+  "name": "갸루 피스",
+  "status": "시각 검토용",
+  "notes": "기존 컬렉션 12종 · v0.6 파츠 조합 · v0.6.4 정교화(2026-11-18)",
+  "remaining": "v0.6.5: 기본 양손(사용자 레퍼런스 그림). 손을 가슴 높이로 올리고(A10 위 4cm·바깥 10cm·팔꿈치 바깥 45°) 브이가 아래로, 손바닥 카메라 향함. 한손 버전 = 왼팔·손목·손가락을 A01/W05/H01로. 윙크는 모델 미지원이라 E11"
+ }
+}

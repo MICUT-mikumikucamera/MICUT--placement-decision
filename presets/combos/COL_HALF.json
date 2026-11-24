@@ -1,0 +1,46 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B02",
+  "params": {
+   "supportSide": 1,
+   "shift": 0.03
+  }
+ },
+ "head": {
+  "N02": -8
+ },
+ "expression": {
+  "id": "E10"
+ },
+ "arms": {
+  "right": {
+   "id": "A05",
+   "params": {
+    "side": 0.04,
+    "up": -0.02
+   }
+  }
+ },
+ "wrists": {
+  "right": {
+   "id": "W05",
+   "params": {}
+  }
+ },
+ "fingers": {
+  "right": {
+   "id": "H09"
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "meta": {
+  "id": "COL_HALF",
+  "name": "반하트",
+  "status": "시각 검토용",
+  "notes": "기존 컬렉션 12종 · v0.6 파츠 조합 · v0.6.4 정교화(2026-11-18)",
+  "remaining": "정면을 향한 손바닥에서는 반하트 곡선이 옆에서만 보여 A05(볼 옆)+W05로 바꿈 → C자 윤곽이 카메라에 보임. 공통: B02 한쪽 다리에 체중(3cm)·고개 갸웃·밝은 표정으로 차렷 자세의 경직 완화"
+ }
+}

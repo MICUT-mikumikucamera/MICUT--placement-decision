@@ -1,0 +1,344 @@
+{
+ "version": "0.6.5",
+ "date": "2026-11-19",
+ "model": "appearance-miku-vrm1",
+ "modelSha256": "d82699d2a913397d9761614c917a6305a6121f8654623c1197dcf3a13381a789",
+ "files": {
+  "baked/apply-pose.mjs": {
+   "sha256": "ee0299fc2acc413d01250a4e00cf8ff420ccd4594370ad3950ef1d0ffc95e26b",
+   "bytes": 2015
+  },
+  "baked/helper-verification.json": {
+   "sha256": "bf5feeeb2777b96de8caa437742cd5e45a2163000582097c131c54638ff1969d",
+   "bytes": 1480
+  },
+  "baked/normalized-poses.json": {
+   "sha256": "eb2ef17cec6dae18b0468a5c8dc0b6ec2b6b2c5f80df7277f63914076017fe2b",
+   "bytes": 326286
+  },
+  "baked/poses.json": {
+   "sha256": "964f5b076733cd6ca18fbd462c86a59f4939f9d406542f9430eaa8446498c803",
+   "bytes": 2506171
+  },
+  "baked/verification.json": {
+   "sha256": "b3f85544cf9abe08b98bb4d1725e168d5004e174f048429b8371b484ae960c20",
+   "bytes": 10120
+  },
+  "CHANGELOG.md": {
+   "sha256": "a76c6268cc2bc845d8d2940acf7bf5ab33777ca3756ea4f305e0c932fb919f12",
+   "bytes": 2602
+  },
+  "combos/card_ids.json": {
+   "sha256": "cdf181fc604bc7066d371af8a315f988857bba9d2db26d466f4c4a483752ac4a",
+   "bytes": 824
+  },
+  "combos/COL_ALIEN.json": {
+   "sha256": "b7d4439fd44eea30d566fccad5353159e1c222b7e305509cf16cc81a487ff3a1",
+   "bytes": 1066
+  },
+  "combos/COL_CHEEK.json": {
+   "sha256": "56b1bbd169a081aca59274551cf57af1162b06a2458a3afca1a323130bded139",
+   "bytes": 749
+  },
+  "combos/COL_FLOWER.json": {
+   "sha256": "0338790623a7c71f5325842a1663a71ae3d249cf3fdd5ed330284f432947dd3e",
+   "bytes": 952
+  },
+  "combos/COL_GDG.json": {
+   "sha256": "dedbdeb935914fda23a89bc7011d3db84f1b84de9df03643f26b246ebcf1f8cd",
+   "bytes": 1184
+  },
+  "combos/COL_GYARU.json": {
+   "sha256": "f77e69fa7f7dee04eb4a908405068e461dac4cab53035ae6977704fa2a973728",
+   "bytes": 1424
+  },
+  "combos/COL_HALF.json": {
+   "sha256": "eae9b0bd221e4943924d8bc5ff166fad38ff64f8df0566f7d1b980a8719be25b",
+   "bytes": 933
+  },
+  "combos/COL_HEART.json": {
+   "sha256": "3490670d10e38d69187aaa546c841db6eb749b67ebcd6d71d7245df8462556a6",
+   "bytes": 691
+  },
+  "combos/COL_KISS.json": {
+   "sha256": "81135a9898e7582abbe3d8ae1305be4f5f4de2382036e9e8712632dd29380966",
+   "bytes": 878
+  },
+  "combos/COL_LEEK.json": {
+   "sha256": "ac136238cdeb579bd593db196d5185ff9320912e0b47d634f8d6b030ee13a178",
+   "bytes": 1018
+  },
+  "combos/COL_MIKU.json": {
+   "sha256": "c58e26da59fca88aa19808949be5e79d39a9e7286831aa446fe9c6f9f60ad04d",
+   "bytes": 1194
+  },
+  "combos/COL_V.json": {
+   "sha256": "7cb5fcedd0b3406e2d5e913ccdaa562b0f6d6fdade76eec1bff1a740c35dc30f",
+   "bytes": 1084
+  },
+  "combos/COL_WAVE.json": {
+   "sha256": "6f46f6217447b651177dfd8956aed1e81b5629073f9f1bec408150a7d4dc0cdc",
+   "bytes": 985
+  },
+  "combos/EX01.json": {
+   "sha256": "46176d20f74321e5f68b1d3a5e020ffa1698ad0ad60095f0b57a9c84ffbeecfe",
+   "bytes": 1628
+  },
+  "combos/index.json": {
+   "sha256": "d004cd39c62c87d93db8bfc74ba9503090f2fc30110063ca8cdaaf1a830373da",
+   "bytes": 3919
+  },
+  "combos/MV01.json": {
+   "sha256": "941b054693526ae24ebd81adecd478441a2e745c1521f9174078075787ba1c11",
+   "bytes": 2207
+  },
+  "combos/MV02.json": {
+   "sha256": "e6a357b7f752ab1338f345fef2a06edfdd5d4893ecd78c92431078af84ee9573",
+   "bytes": 1906
+  },
+  "combos/MV03.json": {
+   "sha256": "5f2f52749a3053ed0b37f97f76d37292b4a648b5615e843074111ba8f4439c97",
+   "bytes": 2356
+  },
+  "combos/MV04.json": {
+   "sha256": "3e62f31c4080d2872b3f6fabb018eb783014659315535348667179a28f60ce21",
+   "bytes": 1646
+  },
+  "combos/MV05.json": {
+   "sha256": "8c0aeb9abf8a44517969a3ae7501cc4bc24d2e239cab7c4d13080eef37e7b284",
+   "bytes": 1833
+  },
+  "combos/MV06.json": {
+   "sha256": "45ad597f739483f19c3f79b7a703b91221c70fa16057a8170d253cbf17fd3948",
+   "bytes": 1327
+  },
+  "combos/MV07.json": {
+   "sha256": "98537c24fc190b8fbdf223f05a30423206a9b21f4eaf43a9c2847f300087bcaa",
+   "bytes": 1937
+  },
+  "combos/MV08.json": {
+   "sha256": "2d7cfc00da6adb75c535f35d4a56036282ba83d4d28d9f293a3969f7625ac899",
+   "bytes": 1937
+  },
+  "combos/MV09.json": {
+   "sha256": "1a12c188643c26f8e9966cac16a18698edf42ef78997f624f764af84b2a0a4fe",
+   "bytes": 1902
+  },
+  "combos/MV10.json": {
+   "sha256": "bfad9590faf9c9423cd8bcb36d10e63aca9865a44fcf7cbefb1effae2b9a910f",
+   "bytes": 1419
+  },
+  "combos/MV11.json": {
+   "sha256": "adcfa64aceb9601308e6f5d05a2bd8349b6783b18f8f995987d1536a19744b48",
+   "bytes": 1090
+  },
+  "combos/MV12.json": {
+   "sha256": "99c932c6420fa81bfa99fe2d68234c603154b727759e3af82eada140a6603fb6",
+   "bytes": 2116
+  },
+  "combos/MV13.json": {
+   "sha256": "4be7f9a77707bfa48c3a3018cd75d158276cd1c771874047f26a2d4d5725aa9c",
+   "bytes": 1968
+  },
+  "combos/MV14.json": {
+   "sha256": "a8a07d6e1008926c02366277b4375f680c136091d47db3c831cea4623cea01e7",
+   "bytes": 1784
+  },
+  "combos/MV15.json": {
+   "sha256": "106a947a8663689bb8e611bd5afa57480aa983aa228cfb502f995cc0d6268904",
+   "bytes": 1691
+  },
+  "library/library.json": {
+   "sha256": "5709307af2f8aca06c9abe56ac2b283333158d587dfe179e1ff6821e30b1c8bd",
+   "bytes": 123683
+  },
+  "library/PARTS.md": {
+   "sha256": "e64479ba5a1fe77c04a477c98a6a697a96dabf5ed891916b674f1a3e87728613",
+   "bytes": 42627
+  },
+  "library/presets.json": {
+   "sha256": "ac89eded4b825f49aafa54d041b2a94639d0202145d9a5ee958f1df51c65f216",
+   "bytes": 169272
+  },
+  "previews/COL_ALIEN.png": {
+   "sha256": "86f39947f7ccd68d150d7e80294365287f8b9b44e62f59ff481c2eae84f4b2bd",
+   "bytes": 101863
+  },
+  "previews/COL_CHEEK.png": {
+   "sha256": "701513aad3e37fb91946a0b68143119ea354ebc599892237171c7b63094b5b74",
+   "bytes": 98835
+  },
+  "previews/COL_FLOWER.png": {
+   "sha256": "27e57d779f920013afef35a9715c456ef1620fb5dad0ecf7ee00055c0d6cbc2b",
+   "bytes": 93559
+  },
+  "previews/COL_GDG.png": {
+   "sha256": "4587af46be4c26f4fff76e405701e609a6b9831faefb598b12b363004cd30dcc",
+   "bytes": 95893
+  },
+  "previews/COL_GYARU.png": {
+   "sha256": "9350059a166c96f86357528a9ff02eb705157296c47d2635fd12394e4062dff8",
+   "bytes": 96918
+  },
+  "previews/COL_HALF.png": {
+   "sha256": "1affbb4d238f71cdade7c279d867740016d0d209cf36ed825ff268156ed222da",
+   "bytes": 98618
+  },
+  "previews/COL_HEART.png": {
+   "sha256": "144ae651bd5b1cc2aee31c4d3fdcf34524261d57df0005bf6b52b7fd4e27f023",
+   "bytes": 94036
+  },
+  "previews/COL_KISS.png": {
+   "sha256": "fe570c873bedb2ae7d787a2953f80ed24ced2c00cc062ed38b8adb6c91a461cb",
+   "bytes": 95518
+  },
+  "previews/COL_LEEK.png": {
+   "sha256": "7531fc5182e4fd5d00bb9afe628aa30ed5ed8db4d668ffe47b5ca3d9f6d342c8",
+   "bytes": 100809
+  },
+  "previews/COL_MIKU.png": {
+   "sha256": "9a40ee6efe79cb9ee2ccd7486d30ca7f6b5454985b7ce54e3347cc0ea8056b7d",
+   "bytes": 102926
+  },
+  "previews/COL_V.png": {
+   "sha256": "90ff5b5c49b22c9020355b85e359021ed978b67265384f422738fec1d0fa552c",
+   "bytes": 100642
+  },
+  "previews/COL_WAVE.png": {
+   "sha256": "a1e53d1eb58504cdd3cb942739932bbded657ad277519cb48cc3871f6fde6dae",
+   "bytes": 101071
+  },
+  "previews/EX01.png": {
+   "sha256": "e72dab06d38f7fb7d00be4203bc32438b6e1e83aa417c42a2e2894f5f3c485bb",
+   "bytes": 86635
+  },
+  "previews/MV01.png": {
+   "sha256": "5aa317b0c58090fc2a35b42fe1b9b7852653fa75e3e21b0bb0102df24172ff46",
+   "bytes": 92011
+  },
+  "previews/MV02.png": {
+   "sha256": "e7b03225dd6eba4624534eac4691bf2008ac66f28e76e3b7a4b7755c1dfb4508",
+   "bytes": 100183
+  },
+  "previews/MV03.png": {
+   "sha256": "6e77da9fa16fbe440c1c275121b5efc7f9a8509d4a456ef33ccac6cd33cb9363",
+   "bytes": 91499
+  },
+  "previews/MV04.png": {
+   "sha256": "3dc72b1349368628808cc3ef139f2161a5d55e974140b8f24a26d153da4f3089",
+   "bytes": 101575
+  },
+  "previews/MV05.png": {
+   "sha256": "4a3c7122533db1a954be8d0cfcb5fc789ccaacf8505ee2647b9b5cb125608dde",
+   "bytes": 93341
+  },
+  "previews/MV06.png": {
+   "sha256": "a562db1cd31d8479121fce7284eed1d3821011ed0975f38f05236506ae4ffc6c",
+   "bytes": 102577
+  },
+  "previews/MV07.png": {
+   "sha256": "19ad0ec6f90cea2d4478f7e9ca3aff7a4de1a3f5a747ff2b630d6841deaf6fb9",
+   "bytes": 88241
+  },
+  "previews/MV08.png": {
+   "sha256": "8c43bd3f0d8a64516f8533a6f772c650ef454d407801a0cc770605b183be1d3f",
+   "bytes": 96114
+  },
+  "previews/MV09.png": {
+   "sha256": "1995dd46dc4d9e99ceeae04a6e02bd0e5c6c9b6924cd72de348f3ff29e42ec13",
+   "bytes": 95753
+  },
+  "previews/MV10.png": {
+   "sha256": "9332de0f26bf50ce268d8e1657152c017c83c7477fbd0749ff43114b2d08f321",
+   "bytes": 90871
+  },
+  "previews/MV11.png": {
+   "sha256": "49d5bc50a4d8b237d4a4fe86bf0688c137ea9604695b7372ad1d2de9ac24c040",
+   "bytes": 93566
+  },
+  "previews/MV12.png": {
+   "sha256": "e16c71a2d18254f9ef247247f761ba58bb82fa2dacfa523b0cb5d44feecefb8b",
+   "bytes": 86220
+  },
+  "previews/MV13.png": {
+   "sha256": "10e597680010de175a2d6f73e511ee192e0b4c2314a7e620c4b9339242ef6758",
+   "bytes": 99818
+  },
+  "previews/MV14.png": {
+   "sha256": "623d8292efc00793213f58e32c7097866c5c01c841c23f182e169ad26fb025e3",
+   "bytes": 96257
+  },
+  "previews/MV15.png": {
+   "sha256": "c1ef10ea44dadf8c94a75dfacce5fbdc523edf1119d2c72fc844966295aea5e7",
+   "bytes": 97187
+  },
+  "README.md": {
+   "sha256": "8dca45e705e48edddba08c8043618a9ca3584b4178862ea22fd511afbb9f20b7",
+   "bytes": 9325
+  },
+  "reference/miku_body.json": {
+   "sha256": "15790653b64f710501154bc452a3e138706038e8517a9a724a7dd1eafa58dad7",
+   "bytes": 2314
+  },
+  "reference/miku_bones.json": {
+   "sha256": "151784c78a6afe3297c0f02ad39987ed64186dc9d5618bf6d2fa31020f077932",
+   "bytes": 7464
+  },
+  "references/EX01_figure_a.png": {
+   "sha256": "f5f50c894eaed10cd45cb62ebea666d9411961c6a7fe874e9a8be702430eafe3",
+   "bytes": 229739
+  },
+  "tools/combo-to-pose/.gitignore": {
+   "sha256": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97",
+   "bytes": 14
+  },
+  "tools/combo-to-pose/combo_to_pose.mjs": {
+   "sha256": "93afb9b6ff0e28edb5a0dfd0872c210ea1bfb6d9668d35983f307960a343a731",
+   "bytes": 11002
+  },
+  "tools/combo-to-pose/engine/engine.js": {
+   "sha256": "f106d357b3c5de495fd1aee372af788ff275681d9edfaf9e4444db11e1333bfd",
+   "bytes": 63460
+  },
+  "tools/combo-to-pose/engine/index.html": {
+   "sha256": "212505be4a61714cedb53a5ffb38959217a80f2264955788c877cbcfa9750d47",
+   "bytes": 3735
+  },
+  "tools/combo-to-pose/engine/model_profile.json": {
+   "sha256": "22e8eb1e8321716129825bfb7ba777a09ab5547c4069a4094a925b5d0504050b",
+   "bytes": 12200
+  },
+  "tools/combo-to-pose/engine/runtime_presets.json": {
+   "sha256": "d93f2a460f33d0c86b8e2277db5f949cfc9234f50672f3d7d9c6ce931f49a8d8",
+   "bytes": 65636
+  },
+  "tools/combo-to-pose/engine/scene.js": {
+   "sha256": "66330714108c9cffe32669e70e84650063a3c15580aaa9c151664ce3452531a2",
+   "bytes": 5394
+  },
+  "tools/combo-to-pose/engine/sleeve.js": {
+   "sha256": "6828e9bd6ca431e5cfa63c970d362752e15a40a50ed005d7f69277628300d3a1",
+   "bytes": 15026
+  },
+  "tools/combo-to-pose/engine/SOURCES.json": {
+   "sha256": "105cc43320ec9349c950f531bff7c266279b01cad3c1c6147ef098ca16b58045",
+   "bytes": 1371
+  },
+  "tools/combo-to-pose/engine/ui.js": {
+   "sha256": "e1bfa7cb167f33ad424c878fde7cd19fa812ea880a625e17d994e27c169679a7",
+   "bytes": 16681
+  },
+  "tools/combo-to-pose/package.json": {
+   "sha256": "01174ad5aeae5dae1da2e541418d42bab5592c61c75bd75f506f6a8212e67f10",
+   "bytes": 301
+  },
+  "tools/combo-to-pose/README.md": {
+   "sha256": "a1e4de181d3c23bb94cf469984ffae46e808f3fc3c649e8e62058206c3e49b4c",
+   "bytes": 3909
+  },
+  "VERSION": {
+   "sha256": "34bf52562bae401de106933a7565c9d3a5c8dc83c04b0b29492dd3f6f3983b7a",
+   "bytes": 6
+  }
+ }
+}

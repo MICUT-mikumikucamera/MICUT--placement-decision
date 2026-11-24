@@ -1,0 +1,64 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B04",
+  "params": {
+   "supportSide": 1,
+   "balance": 0.05
+  }
+ },
+ "coop": {
+  "id": "C10",
+  "params": {
+   "gap": 0.04
+  }
+ },
+ "head": {
+  "N02": -18,
+  "N03": 6
+ },
+ "torso": {
+  "T06": 12,
+  "T07": -5
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E03"
+ },
+ "legs": {
+  "left": {
+   "id": "L01",
+   "params": {}
+  },
+  "right": {
+   "id": "L06",
+   "params": {
+    "thigh": 0.1,
+    "knee": 0.9,
+    "heelLift": 0.18
+   }
+  }
+ },
+ "camera": {
+  "view": "high",
+  "note": "레퍼런스는 위에서 내려다본 구도. 카메라는 관절과 별개"
+ },
+ "reference": {
+  "title": "뒷짐 한 발 들기 (사용자 제공 레퍼런스, 2026-11-18)",
+  "figmaNode": null,
+  "images": [
+   "EX01_figure_a.png"
+  ],
+  "memo": "양손 등 뒤로 모으기, 한쪽 다리로 서고 반대 다리 뒤로 접어 들기, 고개 갸웃, 눈 감은 편안한 표정, 위에서 내려다보는 구도",
+  "imageVsMemo": null
+ },
+ "meta": {
+  "id": "EX01",
+  "name": "뒷짐 한 발 들기",
+  "status": "시각 검토용",
+  "notes": "v0.6.5 추가 조합(사용자 레퍼런스). 기존·신규 파츠만 조합: B04+L06+C10+N02/N03+T06/T07+E03",
+  "remaining": "캐릭터 오른다리를 뒤로 접어 듦(L06 허벅지 뒤 10cm·무릎 0.9·발 18cm 올림), 왼발 지지(B04). 양손 뒷짐(C10, 손목 가동 한계로 자동 보정). 고개 오른쪽 갸웃 18°·숙임 6°, 몸 앞 숙임 12°·오른쪽 기울임 5°. 레퍼런스의 작은 미소는 E03(눈 감기)로 근사"
+ }
+}

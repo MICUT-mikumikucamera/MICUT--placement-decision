@@ -1,0 +1,62 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B02",
+  "params": {
+   "supportSide": 1,
+   "shift": 0.03
+  }
+ },
+ "head": {
+  "N02": 8
+ },
+ "expression": {
+  "id": "E10"
+ },
+ "arms": {
+  "left": {
+   "id": "A09",
+   "params": {
+    "up": -0.08
+   }
+  },
+  "right": {
+   "id": "A09",
+   "params": {
+    "up": -0.08
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W01",
+   "params": {
+    "faceCamera": 1
+   }
+  },
+  "right": {
+   "id": "W01",
+   "params": {
+    "faceCamera": 1
+   }
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H06"
+  },
+  "right": {
+   "id": "H06"
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "meta": {
+  "id": "COL_ALIEN",
+  "name": "손가락으로 외계인 따라하기",
+  "status": "시각 검토용",
+  "notes": "기존 컬렉션 12종 · v0.6 파츠 조합 · v0.6.4 정교화(2026-11-18)",
+  "remaining": "v0.6.4: 검지가 머리를 관통하던 A04(이마 앞) → A09(머리 위, 아래 8cm)로 바꿔 검지가 머리 위 더듬이처럼 섬. 고개 갸웃 8°"
+ }
+}

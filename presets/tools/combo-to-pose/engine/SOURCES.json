@@ -1,0 +1,33 @@
+{
+  "_note": "engine/ is a copy of the PM preset workshop v0.6.0 runtime (output/vrm-preset-workshop-2026-11-12/v0.6.0). library.json and the combo list are read from this repo (library/, combos/). in_baked_export = the same file hash was recorded in baked/verification.json, i.e. the engine that produced baked/poses.json.",
+  "files": {
+    "engine.js": {
+      "sha256": "f106d357b3c5de495fd1aee372af788ff275681d9edfaf9e4444db11e1333bfd",
+      "in_baked_export": true
+    },
+    "index.html": {
+      "sha256": "212505be4a61714cedb53a5ffb38959217a80f2264955788c877cbcfa9750d47",
+      "in_baked_export": null
+    },
+    "model_profile.json": {
+      "sha256": "22e8eb1e8321716129825bfb7ba777a09ab5547c4069a4094a925b5d0504050b",
+      "in_baked_export": true
+    },
+    "runtime_presets.json": {
+      "sha256": "d93f2a460f33d0c86b8e2277db5f949cfc9234f50672f3d7d9c6ce931f49a8d8",
+      "in_baked_export": null
+    },
+    "scene.js": {
+      "sha256": "66330714108c9cffe32669e70e84650063a3c15580aaa9c151664ce3452531a2",
+      "in_baked_export": true
+    },
+    "sleeve.js": {
+      "sha256": "6828e9bd6ca431e5cfa63c970d362752e15a40a50ed005d7f69277628300d3a1",
+      "in_baked_export": true
+    },
+    "ui.js": {
+      "sha256": "e1bfa7cb167f33ad424c878fde7cd19fa812ea880a625e17d994e27c169679a7",
+      "in_baked_export": null
+    }
+  }
+}

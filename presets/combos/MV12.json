@@ -1,0 +1,117 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B13",
+  "params": {
+   "kneeBend": 0.57,
+   "footBack": 0.16,
+   "lean": 13,
+   "airHeight": 0.2,
+   "skirtFollow": 0
+  }
+ },
+ "arms": {
+  "left": {
+   "id": "A11",
+   "params": {
+    "side": -0.06,
+    "up": 0.015,
+    "fwd": 0.07,
+    "elbow": 0,
+    "reach": -0.01
+   }
+  },
+  "right": {
+   "id": "A11",
+   "params": {
+    "side": -0.06,
+    "up": 0.015,
+    "fwd": 0.07,
+    "elbow": 0,
+    "reach": -0.01
+   }
+  }
+ },
+ "wrists": {
+  "left": {
+   "id": "W04",
+   "params": {}
+  },
+  "right": {
+   "id": "W04",
+   "params": {}
+  }
+ },
+ "fingers": {
+  "left": {
+   "id": "H03",
+   "params": {}
+  },
+  "right": {
+   "id": "H03",
+   "params": {}
+  }
+ },
+ "head": {
+  "N01": 10,
+  "N03": 15,
+  "N02": -3
+ },
+ "gaze": {
+  "target": "forward"
+ },
+ "expression": {
+  "id": "E00"
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "갯나리 해저담",
+  "figmaNode": "4:3",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=4-3",
+  "images": [
+   "MV12_sea_lily_a.png"
+  ],
+  "memo": "점프하는 듯한 자세 . 두 다리가 모두 골반 아래 즈음에 닿게 팔은 약간 벌리고 어정쩌아게 고개는 야간 밑에 보기",
+  "imageVsMemo": null
+ },
+ "meta": {
+  "id": "MV12",
+  "name": "갯나리 해저담",
+  "status": "시각 검수 완료",
+  "notes": "B13 공중 자세의 skirtFollow=0으로 치마 자연 낙하. L06 뒤로 접기+heelLift로 발 높이, anklePitch로 발목 방향을 조절.",
+  "remaining": "공중 자세라 바닥 접지 검사 대상 아님. 균형·물리 미검증."
+ },
+ "bodyYaw": -72,
+ "torso": {
+  "T05": 8,
+  "T06": 9,
+  "T08": -7
+ },
+ "legs": {
+  "left": {
+   "id": "L06",
+   "params": {
+    "thigh": 0.1,
+    "knee": 1,
+    "heelLift": 0.32,
+    "anklePitch": 120
+   }
+  },
+  "right": {
+   "id": "L06",
+   "params": {
+    "thigh": 0.13,
+    "knee": 1,
+    "heelLift": 0.29,
+    "anklePitch": 120
+   }
+  }
+ }
+}

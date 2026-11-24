@@ -1,0 +1,61 @@
+{
+ "schema": "micut-pose-combo/0.6",
+ "base": {
+  "id": "B01",
+  "params": {
+   "footGap": 0.06
+  }
+ },
+ "coop": {
+  "id": "C05",
+  "params": {
+   "gap": 0.03,
+   "height": -0.01
+  }
+ },
+ "gaze": {
+  "target": "camera"
+ },
+ "expression": {
+  "id": "E00"
+ },
+ "arms": {
+  "left": {
+   "id": "A01",
+   "params": {
+    "fwd": 0.05
+   }
+  },
+  "right": {
+   "id": "A01",
+   "params": {
+    "fwd": 0.05
+   }
+  }
+ },
+ "camera": {
+  "view": "front",
+  "position": [
+   0,
+   0.95,
+   4
+  ]
+ },
+ "reference": {
+  "title": "익명 M",
+  "figmaNode": "3:2",
+  "figmaUrl": "https://www.figma.com/design/mPEjfjdzZSU7OyM8vDERoS/?node-id=3-2",
+  "images": [
+   "MV11_anonymous_m_a.png"
+  ],
+  "memo": "다리는 약간 벌리고 서기 손은 치마 앞쪽으로 꼭 모으기 그냥 서있기",
+  "imageVsMemo": null
+ },
+ "meta": {
+  "id": "MV11",
+  "name": "익명 M",
+  "status": "시각 검수 완료",
+  "notes": "",
+  "remaining": "v0.6.5: 양손을 앞으로 5cm·1cm 낮춰 전완-몸통 캡슐 겹침(2.6cm, 문제 있음) 해소"
+ }
+}

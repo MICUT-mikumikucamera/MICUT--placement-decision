@@ -1,0 +1,84 @@
+{
+ "_note": "미쿠(appearance-miku-vrm1) 실측 뼈 위치. 프리셋 작업창(three-vrm 3.5.5)에서 VRM을 로드해 측정. 단위 m, 바닥 y=0, +X=캐릭터 왼쪽, +Y 위, +Z 캐릭터 앞. 기본 조합(B01 편안한 서기, 팔 A01) 자세에서 측정. 키·형식({value, basis})이 Pose repo data/miku_body.json과 같아 파일 교체만으로 읽힘. 뼈 51개 전체 위치는 miku_bones.json.",
+ "approx": false,
+ "model": "appearance-miku-vrm1",
+ "modelSha256": "d82699d2a913397d9761614c917a6305a6121f8654623c1197dcf3a13381a789",
+ "measured": "2026-11-18",
+ "library_version": "0.6.5",
+ "height": {
+  "value": 1.5401,
+  "basis": "실측: 기본 서기 자세 스킨 메시 정점 최고점(머리카락·헤드셋 포함)"
+ },
+ "arm_length": {
+  "value": 0.4035,
+  "basis": "실측: upperArm→lowerArm + lowerArm→hand 뼈 길이(어깨 관절~손목)"
+ },
+ "upper_arm": {
+  "value": 0.2177,
+  "basis": "실측 뼈 길이"
+ },
+ "forearm": {
+  "value": 0.1858,
+  "basis": "실측 뼈 길이"
+ },
+ "thigh": {
+  "value": 0.3776,
+  "basis": "실측 뼈 길이"
+ },
+ "shin": {
+  "value": 0.3636,
+  "basis": "실측 뼈 길이"
+ },
+ "shoulder_y": {
+  "value": 1.2307,
+  "basis": "실측: upperArm 관절(팔 IK 'shoulder' 기준점) 높이"
+ },
+ "shoulder_half_width": {
+  "value": 0.0894,
+  "basis": "실측: upperArm 관절 x"
+ },
+ "head_anchor_y": {
+  "value": 1.3039,
+  "basis": "실측: head 뼈 = 팔 파츠 anchor 'head' 원점"
+ },
+ "head_center_y": {
+  "value": 1.3889,
+  "basis": "엔진 머리 캡슐 중심(head 뼈 +8.5cm)"
+ },
+ "head_radius": {
+  "value": 0.1,
+  "basis": "엔진 머리 캡슐 반지름(충돌 근사)"
+ },
+ "chest_anchor_y": {
+  "value": 1.1273,
+  "basis": "실측: chest 뼈 = anchor 'chest' 원점"
+ },
+ "hips_anchor_y": {
+  "value": 0.6291,
+  "basis": "실측: hips 뼈 = anchor 'hips' 원점"
+ },
+ "hip_joint_y": {
+  "value": 0.825,
+  "basis": "실측: upperLeg 관절"
+ },
+ "hip_half_width": {
+  "value": 0.0767,
+  "basis": "실측: upperLeg 관절 x"
+ },
+ "knee_y": {
+  "value": 0.4483,
+  "basis": "실측"
+ },
+ "ankle_y": {
+  "value": 0.0889,
+  "basis": "실측"
+ },
+ "eye_y": {
+  "value": 1.3622,
+  "basis": "실측"
+ },
+ "neck_y": {
+  "value": 1.2711,
+  "basis": "실측"
+ }
+}
